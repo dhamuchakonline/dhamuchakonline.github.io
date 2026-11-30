@@ -1,12 +1,3 @@
-c12_eng_ch15 eng 15
-c12_eng_ch16 eng 16
-c12_eng_ch17 eng 17
-c12_eng_ch19 eng 19
-c12_eng_ch20 eng 20
-c12_eng_ch5 eng 5
-c12_eng_ch6 eng 6
-c12_geo_ch1 geo 1
-c12_geo_ch10 geo 10
 c12_geo_ch12 geo 12
 c12_geo_ch13 geo 13
 c12_geo_ch15 geo 15
