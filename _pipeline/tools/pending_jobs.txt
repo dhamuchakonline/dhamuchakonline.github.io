@@ -1,11 +1,3 @@
-c12_bio_ch7 bio 7
-c12_bio_ch8 bio 8
-c12_bio_ch9 bio 9
-c12_bus_ch1 bus 1
-c12_bus_ch10 bus 10
-c12_bus_ch11 bus 11
-c12_bus_ch2 bus 2
-c12_bus_ch3 bus 3
 c12_bus_ch8 bus 8
 c12_bus_ch9 bus 9
 c12_chem_ch2 chem 2
