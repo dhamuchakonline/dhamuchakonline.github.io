@@ -1,17 +1,3 @@
-c10_math_ch7 math 7
-c10_math_ch9 math 9
-c10_sci_ch1 sci 1
-c10_sci_ch10 sci 10
-c10_sci_ch13 sci 13
-c10_sci_ch2 sci 2
-c10_sci_ch4 sci 4
-c10_sci_ch5 sci 5
-c10_sci_ch6 sci 6
-c10_sci_ch7 sci 7
-c10_sci_ch8 sci 8
-c10_sci_ch9 sci 9
-c10_sst_ch1 sst 1
-c10_sst_ch12 sst 12
 c10_sst_ch13 sst 13
 c10_sst_ch15 sst 15
 c10_sst_ch16 sst 16
