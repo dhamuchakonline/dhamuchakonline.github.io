@@ -1,11 +1,3 @@
-c12_hin_ch16 hin 16
-c12_hin_ch19 hin 19
-c12_hin_ch2 hin 2
-c12_hin_ch20 hin 20
-c12_hin_ch21 hin 21
-c12_hin_ch5 hin 5
-c12_hin_ch7 hin 7
-c12_hin_ch8 hin 8
 c12_his_ch1 his 1
 c12_his_ch10 his 10
 c12_his_ch3 his 3
