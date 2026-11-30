@@ -1,9 +1,3 @@
-c9_eng_ch8 eng 8
-c9_eng_ch9 eng 9
-c9_finearts_ch1 finearts 1
-c9_finearts_ch2 finearts 2
-c9_finearts_ch3 finearts 3
-c9_finearts_ch4 finearts 4
 c9_finearts_ch5 finearts 5
 c9_finearts_ch6 finearts 6
 c9_hin_ch12 hin 12
