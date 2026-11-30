@@ -1,15 +1,3 @@
-c10_sst_ch13 sst 13
-c10_sst_ch15 sst 15
-c10_sst_ch16 sst 16
-c10_sst_ch17 sst 17
-c10_sst_ch18 sst 18
-c10_sst_ch19 sst 19
-c10_sst_ch21 sst 21
-c10_sst_ch22 sst 22
-c10_sst_ch23 sst 23
-c10_sst_ch24 sst 24
-c10_sst_ch25 sst 25
-c10_sst_ch26 sst 26
 c10_sst_ch6 sst 6
 c10_sst_ch8 sst 8
 c10_sst_ch9 sst 9
