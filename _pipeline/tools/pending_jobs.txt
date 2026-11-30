@@ -1,5 +1,0 @@
-c10_hin_ch13 hin 13
-c10_hin_ch19 hin 19
-c10_hin_ch4 hin 4
-c10_hin_ch5 hin 5
-c10_hin_ch6 hin 6
