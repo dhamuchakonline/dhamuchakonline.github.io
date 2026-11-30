@@ -1,11 +1,3 @@
-c12_bus_ch8 bus 8
-c12_bus_ch9 bus 9
-c12_chem_ch2 chem 2
-c12_chem_ch3 chem 3
-c12_chem_ch5 chem 5
-c12_chem_ch6 chem 6
-c12_chem_ch8 chem 8
-c12_eco_ch10 eco 10
 c12_eco_ch11 eco 11
 c12_eco_ch3 eco 3
 c12_eco_ch7 eco 7
