@@ -1,9 +1,3 @@
-c9_homescience_ch1 homescience 1
-c9_homescience_ch2 homescience 2
-c9_homescience_ch3 homescience 3
-c9_homescience_ch4 homescience 4
-c9_homescience_ch5 homescience 5
-c9_homescience_ch6 homescience 6
 c9_math_ch1 math 1
 c9_math_ch10 math 10
 c9_math_ch11 math 11
