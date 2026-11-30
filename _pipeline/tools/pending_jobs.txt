@@ -1,11 +1,3 @@
-c11_his_ch2 his 2
-c11_his_ch3 his 3
-c11_his_ch4 his 4
-c11_his_ch5 his 5
-c11_his_ch7 his 7
-c11_math_ch1 math 1
-c11_math_ch10 math 10
-c11_math_ch11 math 11
 c11_math_ch13 math 13
 c11_math_ch14 math 14
 c11_math_ch2 math 2
