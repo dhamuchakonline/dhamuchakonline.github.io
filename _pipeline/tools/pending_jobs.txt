@@ -1,8 +1,3 @@
-c9_math_ch1 math 1
-c9_math_ch10 math 10
-c9_math_ch11 math 11
-c9_math_ch12 math 12
-c9_math_ch13 math 13
 c9_math_ch14 math 14
 c9_math_ch15 math 15
 c9_math_ch2 math 2
