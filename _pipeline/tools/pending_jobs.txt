@@ -1,11 +1,3 @@
-c11_geo_ch12 geo 12
-c11_geo_ch13 geo 13
-c11_geo_ch14 geo 14
-c11_geo_ch16 geo 16
-c11_geo_ch17 geo 17
-c11_geo_ch18 geo 18
-c11_geo_ch19 geo 19
-c11_geo_ch2 geo 2
 c11_geo_ch20 geo 20
 c11_geo_ch3 geo 3
 c11_geo_ch4 geo 4
