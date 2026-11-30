@@ -1,11 +1,3 @@
-c12_geo_ch6 geo 6
-c12_geo_ch7 geo 7
-c12_geo_ch8 geo 8
-c12_hin_ch1 hin 1
-c12_hin_ch10 hin 10
-c12_hin_ch12 hin 12
-c12_hin_ch13 hin 13
-c12_hin_ch14 hin 14
 c12_hin_ch16 hin 16
 c12_hin_ch19 hin 19
 c12_hin_ch2 hin 2
