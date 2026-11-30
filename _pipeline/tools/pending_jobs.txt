@@ -1,13 +1,3 @@
-c11_chem_ch2 chem 2
-c11_chem_ch4 chem 4
-c11_chem_ch6 chem 6
-c11_chem_ch7 chem 7
-c11_chem_ch8 chem 8
-c11_chem_ch9 chem 9
-c11_eco_ch1 eco 1
-c11_eco_ch11 eco 11
-c11_eco_ch12 eco 12
-c11_eco_ch14 eco 14
 c11_eco_ch15 eco 15
 c11_eco_ch4 eco 4
 c11_eco_ch5 eco 5
