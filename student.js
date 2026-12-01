@@ -678,6 +678,14 @@ async function chapterView(cls, stream, sid, id) {
     // वीडियो चलते ही ऊपर की चलती पट्टी हट जाए, रुकने पर लौट आए
     vid.addEventListener("play", () => document.body.classList.add("vplay"));
     vid.addEventListener("pause", () => document.body.classList.remove("vplay"));
+    // रुकने पर प्ले/पॉज़ का गोला और नीचे की पट्टी हट जाए ताकि बच्चा स्क्रीन देखकर नोट कर सके; स्क्रीन पर टैप करने से फिर चले
+    let cleanT = 0;
+    vid.addEventListener("pause", () => {
+      clearTimeout(cleanT);
+      cleanT = setTimeout(() => { if (vid.paused && !vid.ended && !vid.seeking) vid.controls = false; }, 350);
+    });
+    vid.addEventListener("play", () => { clearTimeout(cleanT); vid.controls = true; });
+    vid.addEventListener("click", () => { if (!vid.controls && vid.paused) vid.play(); });
     vid.addEventListener("ended", () => document.body.classList.remove("vplay"));
   }
   if (!vid) document.body.classList.remove("vplay");
