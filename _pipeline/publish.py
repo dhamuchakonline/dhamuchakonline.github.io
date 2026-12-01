@@ -55,25 +55,16 @@ oldvid = old["video"] if old else ""
 #   कक्षा 9 → class-9-a (≈850 MB तक), फिर class-9-b · 11 → class-11
 #   12 विज्ञान (भौतिकी/रसायन/जीव/गणित) → class-12 · बाक़ी (10, 12 कला/वाणिज्य/भाषा) → मुख्य साइट repo
 new_mb = web.stat().st_size / 1e6
-if cls == "9":
-    same = next((r for r in ("class-9-a", "class-9-b") if oldvid.startswith(f"/{r}/")), None)
-    if same:
-        vrepo = H / same                                 # वही चैप्टर दोबारा: उसी repo में बदलो
-    elif mb(H / "class-9-a") + new_mb < 850:
-        vrepo = H / "class-9-a"
-    else:
-        vrepo = H / "class-9-b"
-elif cls == "10":
-    # class-10 (≈950 MB तक; GitHub Pages की सीमा 1 GB), फिर class-10-b (अगर सर ने बना दिया हो)
-    same = next((r for r in ("class-10", "class-10-b") if oldvid.startswith(f"/{r}/")), None)
+POOL = {"9": ("class-9-a", "class-9-b", "class-9-c"),
+        "10": ("class-10", "class-10-b", "class-10-c"),
+        "11": ("class-11", "class-11-b", "class-11-c")}
+if cls in POOL:
+    # वही चैप्टर दोबारा: उसी repo में बदलो; नया चैप्टर: सबसे कम भरा repo (GitHub Pages सीमा 1 GB, हम ≈850 MB तक)
+    same = next((r for r in POOL[cls] if oldvid.startswith(f"/{r}/")), None)
     if same:
         vrepo = H / same
-    elif mb(H / "class-10") + new_mb < 950 or not (H / "class-10-b").exists():
-        vrepo = H / "class-10"
     else:
-        vrepo = H / "class-10-b"
-elif cls == "11":
-    vrepo = H / "class-11"
+        vrepo = min((H / r for r in POOL[cls] if (H / r).exists()), key=mb)
 elif cls == "12" and subject in ("physics", "chemistry", "biology", "maths"):
     vrepo = H / "class-12"
 else:
