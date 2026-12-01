@@ -124,3 +124,8 @@
 - फ़ोटो बग ठीक: build.py में फ़ोटो data-URI से एम्बेड (workers /home/claude/videos/build.py चलाते हैं, _pipeline की कॉपी sync रखें)।
 - वर्कर शुरू करते समय PYTHONPATH=/home/claude/videos/scripts ज़रूरी, वरना सारे जॉब तुरंत फ़ेल।
 - फ़ोटो वाले सभी चैप्टर दोबारा कतार में हैं (pending_jobs.txt)।
+
+## 1 दिसंबर
+- सब्जेक्ट कुंजी: साइट लंबी कुंजी (english, hindi, maths, science, social, biology…) इस्तेमाल करती है। छोटी कुंजी (eng, sci…) से publish करने पर डुप्लिकेट बनता है। chapters.json में 304 डुप्लिकेट मिलाकर हटाए।
+- नए repo: class-9-c, class-10-c, class-11-b, class-11-c। publish.py में POOL है (सबसे कम भरा repo)। इनका .git blobless है (git fetch --filter=blob:none), ताकि डिस्क बचे।
+- बाक़ी: main repo के videos/c12 में 1.3 GB है (सीमा 1 GB) → class-12-b बनवाकर कुछ विषय ले जाएँ (/home/claude/mig.py: move(src,dirs,dst) देखें; यह main repo के लिए अलग से लिखना होगा)।
