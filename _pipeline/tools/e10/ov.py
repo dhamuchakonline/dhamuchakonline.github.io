@@ -7,7 +7,7 @@ CR='/home/claude/dco/_pipeline/images/CREDITS.tsv'
 def get(u,t=30):
     return urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=t).read()
 def one(line):
-    name,q=line.strip().split('|')[:2]
+    time.sleep(3);name,q=line.strip().split('|')[:2]
     got=0
     try:
         u="https://api.openverse.org/v1/images/?"+urllib.parse.urlencode({"q":q,"license":"cc0,pdm,by,by-sa","page_size":20,"mature":"false"})
@@ -30,5 +30,5 @@ def one(line):
     return name,out
 if __name__=='__main__':
     L=[l for l in open(sys.argv[1]) if l.strip()]
-    with ThreadPoolExecutor(2) as ex:
+    with ThreadPoolExecutor(1) as ex:
         for n,o in ex.map(one,L):print(n,o,flush=True)
