@@ -1,0 +1,43 @@
+/* ===== आधुनिक डिजिटल रूप (6 दिसंबर 2026) — सबसे आख़िर में लगता है, बच्चों की साइट के लिए ===== */
+html body.stu{--p:#6366f1;--p2:#06b6d4;--ink:#0f172a;--mut:#64748b;--line:#e5e9f2;
+  background:#f4f6fb !important;background-image:none !important}
+html body.stu.dark{--ink:#e6eaf5;--mut:#94a3b8;--line:#1f2740;background:#0b0f1a !important;background-image:none !important}
+body.stu #starsbg{display:none !important}
+/* फ़ॉन्ट: सादा, साफ़, आधुनिक (सेरिफ़ हटाया) */
+body.stu,body.stu *{font-family:"Inter","Noto Sans Devanagari","Mukta","Segoe UI",Roboto,system-ui,-apple-system,sans-serif !important}
+body.stu h1,body.stu h2,body.stu h3,body.stu .school,body.stu .chhead h2{letter-spacing:-.01em}
+/* ऊपर की पट्टी: हल्की, साफ़ */
+html body.stu .top{background:rgba(255,255,255,.82) !important;border-bottom:1px solid var(--line);box-shadow:none !important}
+html body.stu.dark .top{background:rgba(11,15,26,.82) !important}
+body.stu .school{background:none !important;-webkit-text-fill-color:currentColor;color:var(--ink) !important;font-weight:700 !important}
+body.stu .sub{display:none}
+body.stu .logo,body.stu .brand img,body.stu .logo img{border-radius:12px}
+body.stu .back,body.stu .ghost{background:transparent !important;border:1px solid var(--line) !important;color:var(--ink) !important;border-radius:12px !important}
+body.stu #logout{background:transparent !important;color:var(--ink) !important;font-weight:600 !important;border:1px solid var(--line) !important}
+/* चलती पट्टी और घड़ी: शांत */
+body.stu .ticker{background:#0f172a !important;color:#cbd5e1 !important;font-size:12px !important;font-weight:600 !important}
+body.stu .ticker .tk-in{padding:5px 0 !important}
+body.stu header.top .clockbar{background:transparent !important;color:var(--mut) !important;font-size:11.5px !important;font-weight:600 !important;padding:4px 10px !important}
+body.stu header.top .clockbar span:last-child,body.stu header.top .clockbar .tod{color:var(--ink) !important}
+body.stu header.top{border-image:none !important;border-bottom-width:1px !important}
+/* कार्ड */
+html body.stu .card,html body.stu .tile,html body.stu .row,html body.stu .feat,html body.stu .notes{background:#fff !important;border:1px solid var(--line) !important;border-radius:18px !important;box-shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px -12px rgba(15,23,42,.12) !important}
+html body.stu.dark .card,html body.stu.dark .tile,html body.stu.dark .row,html body.stu.dark .feat,html body.stu.dark .notes{background:#121829 !important;border-color:#1f2740 !important;box-shadow:none !important}
+body.stu .notes{border-left:1px solid var(--line) !important}
+body.stu .crumb{background:transparent !important;border:1px solid var(--line);color:var(--mut) !important;font-weight:600 !important}
+/* चैप्टर का मुख्य कार्ड: गहरा, ग्लास जैसा, विषय का रंग सिर्फ़ चमक */
+html body.stu .hero{background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--c1,#6366f1) 60%,transparent),transparent 62%),linear-gradient(160deg,#0f172a,#1e293b) !important;
+  border:1px solid rgba(255,255,255,.08) !important;box-shadow:0 20px 40px -20px rgba(2,6,23,.6) !important;border-radius:22px !important}
+body.stu .hero:before,body.stu .hero:after{display:none !important}
+body.stu .hero-badge{background:rgba(255,255,255,.08) !important;border:1px solid rgba(255,255,255,.14) !important;backdrop-filter:blur(6px)}
+/* बटन */
+body.stu .btn.primary,body.stu button.primary{background:linear-gradient(135deg,#6366f1,#06b6d4) !important;color:#fff !important;border:0 !important;box-shadow:0 8px 20px -8px rgba(99,102,241,.7) !important}
+body.stu .tools .btn{background:#fff !important;color:var(--ink) !important;border:1px solid var(--line) !important;font-weight:600 !important}
+html body.stu.dark .tools .btn{background:#121829 !important;color:#e6eaf5 !important;border-color:#1f2740 !important}
+body.stu .speeds .sp{background:transparent !important;border:1px solid var(--line) !important;color:var(--mut) !important;font-weight:600 !important}
+html body.stu .speeds .sp.on,html body.stu.dark .speeds .sp.on{background:linear-gradient(135deg,#6366f1,#06b6d4) !important;color:#fff !important;border-color:transparent !important;box-shadow:none !important}
+/* दिखावटी चमक हटाई */
+@media (hover:hover){body.stu .tile:hover,body.stu .row:hover,body.stu .btn:hover,body.stu .feat:hover{box-shadow:0 10px 28px -12px rgba(99,102,241,.45) !important;border-color:#a5b4fc !important}}
+/* Light/Dark बटन: छोटा और सादा */
+html body.stu #themebtn{background:#0f172a !important;color:#fff !important;border-radius:99px !important;box-shadow:0 8px 20px -8px rgba(2,6,23,.6) !important;font-weight:600 !important}
+html body.stu.dark #themebtn{background:#e6eaf5 !important;color:#0f172a !important}
