@@ -666,7 +666,6 @@ async function chapterView(cls, stream, sid, id) {
     vid.addEventListener("ended", () => setP(100));
     vid.addEventListener("ended", () => {
       if (document.fullscreenElement) try { document.exitFullscreen(); } catch {}
-      document.body.classList.remove("vplay");
       openQuiz();
     });
     // स्पीड बटन (0.5× से 3×)
@@ -676,8 +675,7 @@ async function chapterView(cls, stream, sid, id) {
     setR(1.25); vid.addEventListener("loadedmetadata", () => setR(1.25));
     vid.addEventListener("ratechange", () => sb.querySelectorAll("button").forEach((b) => b.classList.toggle("on", +b.dataset.r === vid.playbackRate)));
     // वीडियो चलते ही ऊपर की चलती पट्टी हट जाए, रुकने पर लौट आए
-    vid.addEventListener("play", () => document.body.classList.add("vplay"));
-    vid.addEventListener("pause", () => document.body.classList.remove("vplay"));
+    document.body.classList.add("vplay"); // वीडियो वाला पन्ना खुलते ही पट्टी हट जाए, पॉज़/प्ले पर ऊपर-नीचे न हो
     // रुकने पर प्ले/पॉज़ का गोला और नीचे की पट्टी हट जाए ताकि बच्चा स्क्रीन देखकर नोट कर सके; स्क्रीन पर टैप करने से फिर चले
     let cleanT = 0;
     vid.addEventListener("pause", () => {
@@ -686,7 +684,6 @@ async function chapterView(cls, stream, sid, id) {
     });
     vid.addEventListener("play", () => { clearTimeout(cleanT); vid.controls = true; });
     vid.addEventListener("click", () => { if (!vid.controls && vid.paused) vid.play(); });
-    vid.addEventListener("ended", () => document.body.classList.remove("vplay"));
   }
   if (!vid) document.body.classList.remove("vplay");
   app.querySelectorAll("[data-swap]").forEach((b) => (b.onclick = () => { history.replaceState(null, "", b.dataset.swap); route(); }));
