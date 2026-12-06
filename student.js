@@ -38,6 +38,7 @@ function ring(pct, size = 46, stroke = 5) {
     <circle class="fg" cx="${size / 2}" cy="${size / 2}" r="${r}" stroke-width="${stroke}" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"/></svg>
     <span class="rt">${done ? "✓" : pct + "%"}</span></span>`;
 }
+function pdfLabel(c, p) { return !c.video || p >= 100 ? "📄 PDF डाउनलोड करें" : `🔒 PDF · पूरी क्लास देखने पर खुलेगा · ${p}%`; }
 function water(pct) {
   const p = Math.max(0, Math.min(100, Math.round(pct))), done = p >= 100;
   return `<span class="wat${done ? " done" : ""}" aria-label="${p}%"><i style="height:${p}%"></i><b>${done ? "✓" : p + "%"}</b></span>`;
@@ -571,7 +572,8 @@ async function chapterView(cls, stream, sid, id) {
     <button class="fsbtn" id="fs" aria-label="पूरी स्क्रीन">⛶</button>
   </div>
   ${c.video ? `<div class="speeds" id="speeds"><span>⚡ Speed</span>${[0.5,0.75,1,1.25,1.5,2,3].map((x) => `<button class="sp${x === 1 ? " on" : ""}" data-r="${x}">${x}×</button>`).join("")}</div>` : ""}
-  <div class="tools"><button class="btn" id="fs2">⛶ फ़ुल स्क्रीन</button>${notes ? `<button class="btn" id="pdfbtn" ${c.video && p0 < 100 ? "hidden" : ""}>📄 PDF</button>` : ""}${p0 >= 100 || c.video ? "" : `<button class="btn okb" id="markdone">✓ पूरा हुआ</button>`}<button class="btn quizb" id="quizbtn" ${p0 >= 100 ? "" : "hidden"}>📝 Quiz${qScore(c.id) != null ? ` · ⭐ ${qScore(c.id)}/5` : ""}</button></div>
+  ${notes ? `<button class="pdfbar${c.video && p0 < 100 ? " lock" : ""}" id="pdfbtn" style="--pp:${c.video ? p0 : 100}%"><span class="pf"></span><span class="pt" id="pdft">${pdfLabel(c, p0)}</span></button>` : ""}
+  <div class="tools">${p0 >= 100 || c.video ? "" : `<button class="btn okb" id="markdone">✓ पूरा हुआ</button>`}<button class="btn quizb" id="quizbtn" ${p0 >= 100 ? "" : "hidden"}>📝 Quiz${qScore(c.id) != null ? ` · ⭐ ${qScore(c.id)}/5` : ""}</button></div>
   ${notes ? `<section class="card notes"><div class="pdf-head">कक्षा ${esc(cls)} · ${esc(c.title)}</div><h3>📝 चैप्टर को कहानी की तरह समझें</h3><div id="ntxt"></div></section>` : ""}
   ${next ? `<div class="upnext" style="${cvars(sid)}"><div class="un-l"><small>UP NEXT · Chapter ${esc(next.number)}</small><b>${esc(next.title)}</b>${subT(next)}</div>
     <button class="un-btn" data-swap="${esc(base + encodeURIComponent(next.id))}">▶ Play Next Chapter</button></div>`
@@ -588,10 +590,13 @@ async function chapterView(cls, stream, sid, id) {
     o.p[c.id] = Math.max(old, pct); saveProg(o);
     const p = Math.min(100, Math.round(o.p[c.id]));
     document.getElementById("pring").innerHTML = water(p);
+    const pbn = document.getElementById("pdfbtn");
+    if (pbn) { pbn.style.setProperty("--pp", (c.video ? p : 100) + "%"); pbn.classList.toggle("lock", !!c.video && p < 100); document.getElementById("pdft").textContent = pdfLabel(c, p); }
     if (p >= 100) { document.getElementById("markdone")?.remove(); const qb = document.getElementById("quizbtn"); if (qb) qb.hidden = false; }
   };
   const pb = document.getElementById("pdfbtn");
   if (pb) pb.onclick = () => {
+    if (pb.classList.contains("lock")) { pb.classList.remove("shake"); void pb.offsetWidth; pb.classList.add("shake"); return; }
     const old = document.title;
     document.title = `कक्षा ${cls} - ${sub ? subjLabel(sub) : sid} - ${c.title}`.replace(/[\\/:*?"<>|]/g, " ");
     document.body.classList.add("printnotes");
@@ -614,8 +619,6 @@ async function chapterView(cls, stream, sid, id) {
       if (n < total) h = h.replace(/<\/p>$/, '<span class="cur">▍</span></p>');
       ntxt.innerHTML = h; shown = n;
       sec.style.display = n > 0 ? "" : "none";
-      const pdf = document.getElementById("pdfbtn");
-      if (pdf && n >= total) pdf.hidden = false;
     };
     const step = () => {
       if (shown >= want) { clearInterval(tm); tm = null; return; }
@@ -707,7 +710,7 @@ async function chapterView(cls, stream, sid, id) {
     } catch { p.classList.toggle("pseudo-fs"); }
   };
   document.getElementById("fs").onclick = fs;
-  document.getElementById("fs2").onclick = fs;
+  
 }
 
 function errorView(e) {

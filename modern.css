@@ -106,3 +106,14 @@ html body.stu .top-in .brand{align-items:stretch !important;text-align:center !i
 html body.stu .brand-row{justify-content:flex-start !important;width:100%}
 html body.stu .school{flex:1 !important;text-align:center !important}
 html body.stu .brand-row:after{content:"";flex:none;width:46px} /* नाम को ठीक बीच में रखने के लिए */
+
+/* ===== PDF बटन: लंबी पट्टी जो वीडियो देखने के साथ भरती है; 100% पर खुलती है ===== */
+body.stu .pdfbar{position:relative;display:block;width:100%;height:40px;margin:10px 0 0;padding:0;border:1px solid var(--line);border-radius:99px;overflow:hidden;background:rgba(100,116,139,.12);cursor:pointer;font-weight:600;font-size:13px;color:var(--ink)}
+body.stu .pdfbar .pf{position:absolute;left:0;top:0;bottom:0;width:var(--pp,0%);background:linear-gradient(90deg,#6366f1,#06b6d4);transition:width .8s ease}
+body.stu .pdfbar .pt{position:relative;display:flex;height:100%;align-items:center;justify-content:center;padding:0 12px;color:var(--ink);text-shadow:0 0 6px rgba(255,255,255,.55)}
+html body.stu.dark .pdfbar .pt{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+body.stu .pdfbar:not(.lock){border-color:#16a34a}
+body.stu .pdfbar:not(.lock) .pf{background:linear-gradient(90deg,#16a34a,#22c55e)}
+body.stu .pdfbar:not(.lock) .pt{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.35)}
+body.stu .pdfbar.shake{animation:pdfsh .4s}
+@keyframes pdfsh{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
