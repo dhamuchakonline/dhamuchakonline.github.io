@@ -478,8 +478,7 @@ function greet(list = []) {
       <span class="cl">कक्षा ${esc(me.class)}${hasStreams(me.class) && st ? " · " + st.name : ""}</span>
       <div class="msg">${all >= 100 ? "शाबाश! सब पूरा हो गया 🎉" : all > 0 ? "बढ़िया चल रहा है, आगे बढ़ते रहो! 💪" : "आज से पढ़ाई शुरू करो — पहला चैप्टर खोलो! 🚀"}</div>
     </div>${list.length ? ring(all, 78, 8) : ""}</div></section>
-  ${list.length ? `<div class="stats"><div class="stat"><b>${withV.length}</b><small>वीडियो क्लास</small></div>
-    <div class="stat"><b>${done}</b><small>पूरे चैप्टर ✓</small></div><div class="stat"><b>${started}</b><small>चल रहे</small></div></div>` : ""}`;
+  `;
 }
 
 function streamsView(cls) {
