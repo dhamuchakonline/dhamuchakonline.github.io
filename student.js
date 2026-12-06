@@ -347,12 +347,12 @@ function back() { history.back(); }
 
 function header(showBack) {
   return `<header class="top"><div class="top-in">
-    ${showBack ? `<button class="back" id="backbtn" aria-label="पीछे">←</button>` : ""}
-    <div class="brand"><div class="brand-row"><img class="logo blogo" src="bihar-shiksha.png" alt="शिक्षा विभाग, बिहार सरकार"><div class="school">${esc(SCHOOL_NAME)}</div></div>
-      <div class="sub">${esc(TAGLINE)}</div></div>
-    ${me ? `<button class="ghost" id="logout" aria-label="Logout">Logout</button>` : ""}
+    <div class="brand"><div class="brand-row"><img class="logo blogo" src="bihar-shiksha.png" alt="शिक्षा विभाग, बिहार सरकार"><div class="school">${esc(SCHOOL_NAME)}</div><img class="logo blogo blogo2" src="bihar-shiksha.png" alt="" aria-hidden="true"></div></div>
   </div>${ticker()}<div class="clockbar" id="clockbar">${clockText()}</div></header>
   ${DEMO ? `<div class="demo">डेमो मोड — Firebase जोड़ने पर असली साइट चालू होगी</div>` : ""}`;
+}
+function actrow(showBack) {
+  return `<div class="actrow">${showBack ? `<button class="back" id="backbtn" aria-label="पीछे">← पीछे</button>` : "<span></span>"}${me ? `<button class="logoutbtn" id="logout" aria-label="Logout">⏻ Logout</button>` : ""}</div>`;
 }
 
 async function doLogout() {
@@ -386,7 +386,7 @@ function visitorStats() {
 
 function render(html, showBack = true) {
   clearInterval(wmTimer);
-  app.innerHTML = header(showBack) + `<main class="wrap">${html}</main>${showBack ? `<footer class="sitefoot">${devCard()}© कॉपीराइट उत्क्रमित उच्च माध्यमिक विद्यालय, धामुचक · सर्वाधिकार सुरक्षित</footer>` : ""}`;
+  app.innerHTML = header(showBack) + `<main class="wrap">${actrow(showBack)}${html}</main>${showBack ? `<footer class="sitefoot">${devCard()}© कॉपीराइट उत्क्रमित उच्च माध्यमिक विद्यालय, धामुचक · सर्वाधिकार सुरक्षित</footer>` : ""}`;
   const lo = document.getElementById("logout");
   if (lo) lo.onclick = doLogout;
   app.querySelectorAll("[data-logout]").forEach((b) => (b.onclick = doLogout));

@@ -117,3 +117,14 @@ body.stu .pdfbar:not(.lock) .pf{background:linear-gradient(90deg,#16a34a,#22c55e
 body.stu .pdfbar:not(.lock) .pt{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.35)}
 body.stu .pdfbar.shake{animation:pdfsh .4s}
 @keyframes pdfsh{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+/* ===== ऊपर सिर्फ़: लोगो | नाम | लोगो. पीछे और Logout नीचे की पंक्ति में, Logout लाल ===== */
+html body.stu .top-in{padding:10px 12px !important}
+html body.stu .top-in .brand{width:100%;align-items:stretch !important}
+html body.stu .brand-row{justify-content:space-between !important;width:100%}
+html body.stu .brand-row:after{display:none !important}
+html body.stu img.blogo{width:48px !important;height:48px !important;order:0 !important}
+html body.stu .school{flex:1;text-align:center !important}
+.actrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}
+.actrow .back{width:auto !important;height:34px !important;padding:0 14px !important;border-radius:99px !important;font-size:13px !important;font-weight:600 !important;background:transparent !important;border:1px solid var(--line) !important;color:var(--ink) !important;display:inline-flex;align-items:center}
+html body.stu .actrow .logoutbtn{margin-left:auto;height:34px;padding:0 14px;border-radius:99px;font-size:13px;font-weight:700;background:#ef4444 !important;color:#fff !important;border:0 !important;box-shadow:0 6px 16px -8px rgba(239,68,68,.8)}
