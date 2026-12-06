@@ -79,3 +79,14 @@ html body.stu.dark input,html body.stu.dark select{background:#121829 !important
 html body.stu .top-in{gap:12px !important}
 html body.stu .top-in .brand{padding-right:6px}
 html body.stu #logout{margin-left:auto !important}
+
+/* ===== चैप्टर के ऊपर दाएँ: पानी की तरह भरता गोला (नीचे से भरे, % लिखा, 100% पर ✓) ===== */
+body.stu .chhead{align-items:center !important}
+body.stu .chhead .pwater{margin-left:auto;flex:none;padding-left:8px}
+body.stu .wat{position:relative;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;overflow:hidden;background:rgba(100,116,139,.18);border:2px solid rgba(99,102,241,.55)}
+body.stu .wat i{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,#22d3ee,#6366f1);transition:height .8s ease}
+body.stu .wat b{position:relative;font-size:14px;font-weight:800;color:var(--ink);text-shadow:0 0 4px rgba(255,255,255,.8)}
+html body.stu.dark .wat b{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+body.stu .wat.done{border-color:#16a34a;background:#16a34a}
+body.stu .wat.done i{display:none}
+body.stu .wat.done b{color:#fff;font-size:26px;text-shadow:none}
