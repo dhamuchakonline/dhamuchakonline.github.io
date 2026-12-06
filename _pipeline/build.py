@@ -17,7 +17,11 @@ if OUT.exists() and not (OUT / ".piper2").exists():
     shutil.rmtree(OUT)  # old gTTS audio/video: rebuild with Piper
 OUT.mkdir(exist_ok=True); (OUT / ".piper2").write_text("1")
 _vn = "pratham" if (sum(map(ord, name)) % 2 == 0) else "rohan"
-VOICE = PiperVoice.load(f"/home/claude/videos/voices/hi_{_vn}.onnx")
+# META["voice"] = "ur_fasih" | "ar_kareem" | "fa_amir" | "bn_google" (उर्दू/अरबी/फ़ारसी/बांग्ला); नहीं दिया तो हिंदी आवाज़
+if META.get("voice"):
+    _vn = META["voice"]; VOICE = PiperVoice.load(f"/home/claude/videos/voices/{_vn}.onnx")
+else:
+    VOICE = PiperVoice.load(f"/home/claude/videos/voices/hi_{_vn}.onnx")
 print("voice:", _vn)
 from piper import SynthesisConfig
 _wpm = 118 if _vn == "pratham" else 105
@@ -37,7 +41,10 @@ CSS = f"""
 @font-face{{font-family:B;src:url(file://{FONTS}/baloo-2/files/baloo-2-latin-600-normal.woff2);font-weight:600}}
 @font-face{{font-family:B;src:url(file://{FONTS}/baloo-2/files/baloo-2-latin-800-normal.woff2);font-weight:800}}
 *{{box-sizing:border-box;margin:0}}
-body{{width:{W}px;height:{H}px;overflow:hidden;font-family:B,sans-serif;font-weight:600;color:#1f2a44;
+@font-face{{font-family:AR;src:url(file://{FONTS}/fontsource-noto-naskh-arabic-5.3.1/files/noto-naskh-arabic-arabic-600-normal.woff2);font-weight:400 700;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}}
+@font-face{{font-family:BN;src:url(file://{FONTS}/fontsource-noto-sans-bengali-5.3.1/files/noto-sans-bengali-bengali-600-normal.woff2);font-weight:400 700;unicode-range:U+0980-09FF}}
+li,.head,.big,.q,.ans,.card p,.card h3,.eqbox,.words,.note,.sub2,.title h1,.title .en{{unicode-bidi:plaintext}}
+body{{width:{W}px;height:{H}px;overflow:hidden;font-family:B,AR,BN,sans-serif;font-weight:600;color:#1f2a44;
   background:linear-gradient(135deg,#eef4ff 0%,#f4fbf8 55%,#fff6ea 100%);position:relative}}
 .top{{position:absolute;left:0;right:0;top:0;height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 34px;
   background:linear-gradient(90deg,#4f6f9f,#5d8a9c 60%,#6b9a92);color:#fff;font-size:21px}}

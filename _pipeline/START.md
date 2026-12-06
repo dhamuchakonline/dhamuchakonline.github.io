@@ -135,3 +135,8 @@
 - पहले से बने स्क्रिप्ट में फ़ोटो जोड़ने के लिए: `tools/e10/addp.py "script:photo:label,..."` (मौजूदा फ़ोटो बने रहते हैं), फिर `tools/qh.sh script subj 0`।
 - Wikimedia Commons बहुत धीमा (429); Openverse तेज़ है पर 429 पर `time.sleep(3)` ज़रूरी।
 - सेशन रुकने पर workers मरते हैं: `/tmp/mon.sh` जैसा restart (PYTHONPATH=/home/claude/videos/scripts), अधूरे out_* जॉब दोबारा queue करें। चल रहे जॉब को qh.sh से दोबारा queue न करें (log हट जाता है)।
+
+## 6 दिसंबर रात — नए विषयों की तैयारी (उर्दू/अरबी/फ़ारसी/बांग्ला/मैथिली/भोजपुरी/उच्च गणित…)
+- आवाज़ें /home/claude/videos/voices में: ur_fasih, ar_kareem, fa_amir, bn_google (HuggingFace rhasspy/piper-voices से डाउनलोड हो जाता है); मैथिली/भोजपुरी/मगही = हिंदी आवाज़।
+- फ़ॉन्ट /home/claude/videos/fonts: noto naskh arabic (उर्दू/अरबी/फ़ारसी), noto sans bengali। build.py में META["voice"]="ur_fasih" आदि और RTL (unicode-bidi:plaintext) जोड़ दिया; नमूना स्लाइड ठीक दिखीं।
+- रुकावट: इन विषयों की बिहार की किताबों की चैप्टर-सूची (अनुक्रमणिका) नेट पर टेक्स्ट में नहीं मिली → सर से अनुक्रमणिका की फ़ोटो चाहिए (सिर्फ़ शीर्षकों की सूची; सामग्री हम अपने शब्दों में बनाएँगे)।
