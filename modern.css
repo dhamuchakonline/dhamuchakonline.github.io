@@ -100,3 +100,9 @@ html body.stu .tools .btn.okb{background:#16a34a !important;color:#fff !importan
 html body.stu .speeds{padding:6px 2px !important}
 html body.stu .speeds .sp{padding:4px 11px !important;font-size:12px !important}
 html body.stu .speeds span{font-size:12px !important}
+
+/* ===== स्कूल का नाम बीच में, लोगो बाएँ, Logout दाएँ ===== */
+html body.stu .top-in .brand{align-items:stretch !important;text-align:center !important}
+html body.stu .brand-row{justify-content:flex-start !important;width:100%}
+html body.stu .school{flex:1 !important;text-align:center !important}
+html body.stu .brand-row:after{content:"";flex:none;width:46px} /* नाम को ठीक बीच में रखने के लिए */
