@@ -749,4 +749,5 @@ document.addEventListener("fullscreenchange", () => {
   try { me = await S.restoreStudent(); } catch (e) { console.error(e); me = null; }
   if (me) setupHistory();
   route();
+  if (window.__bootDone) window.__bootDone();
 })();

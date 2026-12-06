@@ -35,7 +35,21 @@
   (function () {
     var s = document.getElementById("splash"), it = document.getElementById("intro"), done = false, started = false;
     // रिफ़्रेश करने पर वेलकम इंट्रो/स्प्लैश दोबारा न चले (उसी टैब में एक बार देख लिया तो सीधे पन्ना खुले)
-    try { if (sessionStorage.getItem("introSeen")) { if (it) it.remove(); if (s) s.remove(); window.addEventListener("load", function () { try { window.dispatchEvent(new Event("introdone")); } catch (e) {} }); return; } sessionStorage.setItem("introSeen", "1"); } catch (e) {}
+    try { if (sessionStorage.getItem("introSeen")) { if (it) it.remove(); if (s) s.remove();
+      /* रिफ़्रेश पर "लोड हो रहा है" + उल्टी गिनती (पिछली बार जितनी देर लगी थी उतनी ही गिनती) */
+      var prev = parseFloat(localStorage.getItem("bootSec")) || 3, n = Math.min(5, Math.max(1, Math.ceil(prev))), t0 = performance.now();
+      var b = document.createElement("div"); b.id = "boot";
+      b.innerHTML = '<div class="bt">लोड हो रहा है…<small>Refreshing</small></div><div class="bn" id="bn">' + n + '</div>';
+      var st = document.createElement("style");
+      st.textContent = '#boot{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#0b0f1a;color:#e6eaf5;font-family:"Noto Sans Devanagari",system-ui,sans-serif;transition:opacity .4s}#boot.out{opacity:0;pointer-events:none}#boot .bt{font-size:22px;font-weight:700;text-align:center}#boot small{display:block;margin-top:4px;font-size:14px;font-weight:500;color:#94a3b8;letter-spacing:.08em}#boot .bn{font-size:84px;font-weight:800;color:#6366f1;line-height:1;animation:bnb 1s ease-in-out infinite}@keyframes bnb{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.25;transform:scale(.9)}}';
+      document.head.appendChild(st); document.body.appendChild(b);
+      var bn = b.querySelector("#bn"), tick = setInterval(function () { if (n > 1) { n--; bn.textContent = n; } }, 1000);
+      window.__bootDone = function () {
+        if (!b.parentNode) return; clearInterval(tick);
+        try { localStorage.setItem("bootSec", String(((performance.now() - t0) / 1000).toFixed(2))); } catch (e) {}
+        bn.textContent = "1"; setTimeout(function () { b.classList.add("out"); setTimeout(function () { b.remove(); st.remove(); }, 450); }, 600);
+      };
+      window.addEventListener("load", function () { try { window.dispatchEvent(new Event("introdone")); } catch (e) {} }); return; } sessionStorage.setItem("introSeen", "1"); } catch (e) {}
     var T0 = performance.now(), INTRO = 9000, timer = null;
     document.documentElement.classList.add("intro-lock");
     var stopMove = function (e) { if (e.cancelable) e.preventDefault(); };
@@ -60,6 +74,6 @@
 </script>
 <div id="printwm" aria-hidden="true"><span>UHS धामुचक</span></div>
 <div id="app"><div class="loading">लोड हो रहा है…</div></div>
-<script type="module" src="student.js?v=20261117g"></script>
+<script type="module" src="student.js?v=20261206d"></script>
 </body>
 </html>
