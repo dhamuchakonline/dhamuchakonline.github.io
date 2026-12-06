@@ -153,3 +153,16 @@ html body.stu .actrow .logoutbtn{margin-left:auto;height:34px;padding:0 14px;bor
   .pd-foot{margin-top:16px;padding:8px;border-top:2px solid #6366f1;text-align:center;font-size:11px;font-weight:700;color:#4338ca;letter-spacing:.04em}
   #printwm span{font-size:70px !important;letter-spacing:6px !important;color:rgba(67,56,202,.09) !important;font-family:"Segoe UI",system-ui,sans-serif !important;font-weight:900 !important}
 }
+
+/* ===== ऊपर का हेडर: रंगीन, ट्रेंडी (लाइट और डार्क दोनों में) ===== */
+html body.stu header.top{background:linear-gradient(120deg,#4338ca 0%,#2563eb 50%,#0d9488 100%) !important;color:#fff !important;border:0 !important;
+  border-bottom-left-radius:22px;border-bottom-right-radius:22px;box-shadow:0 12px 28px -14px rgba(37,99,235,.65) !important;position:sticky}
+html body.stu.dark header.top{background:linear-gradient(120deg,#1e1b4b 0%,#172554 50%,#134e4a 100%) !important;box-shadow:0 12px 28px -14px rgba(0,0,0,.8) !important}
+html body.stu .top .top-in,html body.stu .top .school{color:#fff !important;-webkit-text-fill-color:#fff !important}
+html body.stu .school{text-shadow:0 1px 8px rgba(0,0,0,.25);font-weight:800 !important}
+html body.stu img.blogo{background:#fff !important;border:2px solid rgba(255,255,255,.85);box-shadow:0 4px 14px rgba(0,0,0,.28) !important}
+html body.stu header.top .clockbar{background:rgba(255,255,255,.14) !important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  margin:2px 12px 12px !important;border-radius:99px;border:1px solid rgba(255,255,255,.22);color:#e0e7ff !important;padding:5px 12px !important}
+html body.stu header.top .clockbar span,html body.stu header.top .clockbar span:last-child,html body.stu header.top .clockbar .tod{color:#fff !important}
+html body.stu header.top .clockbar span:last-child{font-variant-numeric:tabular-nums;font-weight:800}
+html body.stu header.top .ticker{background:rgba(255,255,255,.12) !important;color:#fff !important}
