@@ -129,3 +129,9 @@
 - सब्जेक्ट कुंजी: साइट लंबी कुंजी (english, hindi, maths, science, social, biology…) इस्तेमाल करती है। छोटी कुंजी (eng, sci…) से publish करने पर डुप्लिकेट बनता है। chapters.json में 304 डुप्लिकेट मिलाकर हटाए।
 - नए repo: class-9-c, class-10-c, class-11-b, class-11-c। publish.py में POOL है (सबसे कम भरा repo)। इनका .git blobless है (git fetch --filter=blob:none), ताकि डिस्क बचे।
 - बाक़ी: main repo के videos/c12 में 1.3 GB है (सीमा 1 GB) → class-12-b बनवाकर कुछ विषय ले जाएँ (/home/claude/mig.py: move(src,dirs,dst) देखें; यह main repo के लिए अलग से लिखना होगा)।
+
+## 6 दिसंबर नोट
+- फ़ोटो का तेज़ रास्ता: `_pipeline/tools/e10/ov.py <file>` (Openverse; line `name|query`, हर query से 2 फ़ोटो `<name>a/b`, CREDITS अपने-आप)। हर फ़ोटो contact sheet में देखकर ही रखें; ग़लत वाले हटाएँ।
+- पहले से बने स्क्रिप्ट में फ़ोटो जोड़ने के लिए: `tools/e10/addp.py "script:photo:label,..."` (मौजूदा फ़ोटो बने रहते हैं), फिर `tools/qh.sh script subj 0`।
+- Wikimedia Commons बहुत धीमा (429); Openverse तेज़ है पर 429 पर `time.sleep(3)` ज़रूरी।
+- सेशन रुकने पर workers मरते हैं: `/tmp/mon.sh` जैसा restart (PYTHONPATH=/home/claude/videos/scripts), अधूरे out_* जॉब दोबारा queue करें। चल रहे जॉब को qh.sh से दोबारा queue न करें (log हट जाता है)।
