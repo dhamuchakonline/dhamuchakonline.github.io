@@ -90,3 +90,13 @@ html body.stu.dark .wat b{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
 body.stu .wat.done{border-color:#16a34a;background:#16a34a}
 body.stu .wat.done i{display:none}
 body.stu .wat.done b{color:#fff;font-size:26px;text-shadow:none}
+
+/* ===== बटन छोटे, सटीक और ट्रेंडी (एक ही लाइन में) ===== */
+html body.stu .tools{display:flex !important;flex-wrap:nowrap !important;gap:8px !important;overflow-x:auto;scrollbar-width:none;margin:10px 0 !important}
+html body.stu .tools::-webkit-scrollbar{display:none}
+html body.stu .tools .btn{flex:none !important;min-height:0 !important;height:38px !important;padding:0 14px !important;border-radius:99px !important;font-size:13px !important;font-weight:600 !important;white-space:nowrap !important;line-height:1 !important;display:inline-flex;align-items:center;gap:6px}
+html body.stu .tools .btn.quizb{background:linear-gradient(135deg,#6366f1,#06b6d4) !important;color:#fff !important;border:0 !important}
+html body.stu .tools .btn.okb{background:#16a34a !important;color:#fff !important;border:0 !important}
+html body.stu .speeds{padding:6px 2px !important}
+html body.stu .speeds .sp{padding:4px 11px !important;font-size:12px !important}
+html body.stu .speeds span{font-size:12px !important}
