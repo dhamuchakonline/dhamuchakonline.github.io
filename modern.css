@@ -41,3 +41,16 @@ html body.stu .speeds .sp.on,html body.stu.dark .speeds .sp.on{background:linear
 /* Light/Dark बटन: छोटा और सादा */
 html body.stu #themebtn{background:#0f172a !important;color:#fff !important;border-radius:99px !important;box-shadow:0 8px 20px -8px rgba(2,6,23,.6) !important;font-weight:600 !important}
 html body.stu.dark #themebtn{background:#e6eaf5 !important;color:#0f172a !important}
+
+/* ===== कंप्यूटर पर पूरी चौड़ाई, और ऊपर की पट्टी में लोगो + नाम + Logout ठीक से ===== */
+html body.stu .wrap,html body.stu .top-in{max-width:1480px !important}
+@media (min-width:1100px){html body.stu .wrap{padding-left:32px !important;padding-right:32px !important}
+  html body.stu .grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr)) !important}
+  html body.stu .chlist{grid-template-columns:1fr 1fr 1fr !important}}
+html body.stu .top-in{display:flex !important;align-items:center;gap:10px;padding:8px 12px !important}
+html body.stu .top-in .brand{flex:1;min-width:0;align-items:flex-start !important;text-align:left !important}
+html body.stu .brand-row{justify-content:flex-start !important;gap:10px !important}
+html body.stu img.blogo{flex:none;width:46px !important;height:46px !important;order:-1}
+html body.stu .school{text-align:left !important;font-size:clamp(14px,3.4vw,20px) !important;line-height:1.25 !important}
+html body.stu .back,html body.stu .ghost{flex:none;width:40px !important;height:40px !important}
+html body.stu #logout{flex:none;width:auto !important;height:38px !important;padding:0 14px !important;margin-left:10px !important;white-space:nowrap;font-size:13px !important}
