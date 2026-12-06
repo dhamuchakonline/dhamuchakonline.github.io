@@ -39,6 +39,25 @@ function ring(pct, size = 46, stroke = 5) {
     <span class="rt">${done ? "✓" : pct + "%"}</span></span>`;
 }
 function pdfLabel(c, p) { return !c.video || p >= 100 ? "📄 PDF डाउनलोड करें" : `🔒 PDF · पूरी क्लास देखने पर खुलेगा · ${p}%`; }
+
+// ---------- PDF (प्रिंट) का रंगीन रूप: बैनर + रंगीन सेक्शन + फ़ोटो ----------
+const PD_COL = [["#eef2ff", "#6366f1"], ["#ecfeff", "#06b6d4"], ["#fff7e0", "#f59e0b"], ["#fdf2f8", "#ec4899"], ["#ecfdf5", "#16a34a"], ["#f5f3ff", "#8b5cf6"]];
+function buildPdfDoc(c, cls, subName) {
+  const paras = String(c.notes || "").split(/\n\s*\n/).filter((p) => p.trim());
+  const pics = (c.pics || []).slice(0, 4), n = paras.length, at = new Set(pics.map((_, j) => Math.max(0, Math.round(((j + 1) * n) / (pics.length + 1)) - 1)));
+  let pj = 0, body = "";
+  paras.forEach((p, i) => {
+    const lines = p.split("\n"), head = lines.shift().replace(/:\s*$/, ""), [bg, ac] = PD_COL[i % PD_COL.length];
+    const li = lines.filter((l) => l.trim()).map((l) => `<li>${esc(l.replace(/^\s*[•·\-]\s*/, ""))}</li>`).join("");
+    body += `<section class="pd-sec" style="--bg:${bg};--ac:${ac}"><h4>${esc(head)}</h4><ul>${li}</ul></section>`;
+    if (at.has(i) && pics[pj]) { const q = pics[pj++]; body += `<figure class="pd-fig"><img src="${esc(q.u)}" alt=""><figcaption>${esc(q.c || "")}</figcaption></figure>`; }
+  });
+  const d = document.createElement("div"); d.className = "pdfdoc";
+  d.innerHTML = `<div class="pd-banner"><img src="bihar-shiksha.png" alt=""><div><div class="pd-uhs">UHS DHAMUCHAK</div><div class="pd-sub">Smart Classroom · Class 9–12 · Free for All</div><div class="pd-loc">Rajauli, Nawada (Bihar)</div></div></div>
+    <div class="pd-title"><span class="pd-chip">Class ${esc(cls)} · ${esc(subName)}</span><h1>${esc(c.title)}</h1>${c.title_en ? `<div class="pd-en">${esc(c.title_en)}</div>` : ""}<div class="pd-ch">Chapter ${esc(c.number)}</div></div>
+    ${body}<div class="pd-foot">UHS DHAMUCHAK · dhamuchakonline.github.io · Created by Ankush Sir</div>`;
+  return d;
+}
 function water(pct) {
   const p = Math.max(0, Math.min(100, Math.round(pct))), done = p >= 100;
   return `<span class="wat${done ? " done" : ""}" aria-label="${p}%"><i style="height:${p}%"></i><b>${done ? "✓" : p + "%"}</b></span>`;
@@ -594,14 +613,18 @@ async function chapterView(cls, stream, sid, id) {
     if (pbn) { pbn.style.setProperty("--pp", (c.video ? p : 100) + "%"); pbn.classList.toggle("lock", !!c.video && p < 100); document.getElementById("pdft").textContent = pdfLabel(c, p); }
     if (p >= 100) { document.getElementById("markdone")?.remove(); const qb = document.getElementById("quizbtn"); if (qb) qb.hidden = false; }
   };
+  (c.pics || []).forEach((q) => { const im = new Image(); im.src = q.u; });
   const pb = document.getElementById("pdfbtn");
   if (pb) pb.onclick = () => {
     if (pb.classList.contains("lock")) { pb.classList.remove("shake"); void pb.offsetWidth; pb.classList.add("shake"); return; }
     const old = document.title;
     document.title = `कक्षा ${cls} - ${sub ? subjLabel(sub) : sid} - ${c.title}`.replace(/[\\/:*?"<>|]/g, " ");
+    const doc = buildPdfDoc(c, cls, sub ? subjLabel(sub) : sid); document.body.appendChild(doc);
     document.body.classList.add("printnotes");
-    const done = () => { document.body.classList.remove("printnotes"); document.title = old; window.removeEventListener("afterprint", done); };
-    window.addEventListener("afterprint", done); window.print();
+    const done = () => { document.body.classList.remove("printnotes"); doc.remove(); document.title = old; window.removeEventListener("afterprint", done); };
+    window.addEventListener("afterprint", done);
+    const imgs = [...doc.querySelectorAll("img")].filter((im) => !im.complete);
+    Promise.race([Promise.all(imgs.map((im) => new Promise((r) => { im.onload = im.onerror = r; }))), new Promise((r) => setTimeout(r, 4000))]).then(() => window.print());
   };
   // नोट्स वीडियो के साथ-साथ टाइप होंगे (जितना देखा उतना ही)
   const ntxt = document.getElementById("ntxt");

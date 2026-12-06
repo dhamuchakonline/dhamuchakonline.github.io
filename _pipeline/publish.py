@@ -92,6 +92,7 @@ if oldvid and oldvid != rel:
 
 entry = {"id": cid, "class": cls, "subject": subject, "number": number, "title": M["title"], "title_en": M["title_en"],
          "video": rel, "minutes": round(dur / 60), "notes": old["notes"] if old and old.get("keep_notes") else notes}
+if old and old.get("pics"): entry["pics"] = old["pics"]   # PDF के फ़ोटो (tools/pics.py बनाता है)
 data = [x for x in data if x["id"] != cid] + [entry]
 data.sort(key=lambda x: (int(x["class"]), x["subject"], x["number"]))
 src.write_text(json.dumps(data, ensure_ascii=False, indent=1))
