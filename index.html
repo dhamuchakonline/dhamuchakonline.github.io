@@ -33,6 +33,8 @@
 <script>
   (function () {
     var s = document.getElementById("splash"), it = document.getElementById("intro"), done = false, started = false;
+    // रिफ़्रेश करने पर वेलकम इंट्रो/स्प्लैश दोबारा न चले (उसी टैब में एक बार देख लिया तो सीधे पन्ना खुले)
+    try { if (sessionStorage.getItem("introSeen")) { if (it) it.remove(); if (s) s.remove(); return; } sessionStorage.setItem("introSeen", "1"); } catch (e) {}
     var T0 = performance.now(), INTRO = 9000, timer = null;
     document.documentElement.classList.add("intro-lock");
     var stopMove = function (e) { if (e.cancelable) e.preventDefault(); };
