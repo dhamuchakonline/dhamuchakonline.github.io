@@ -54,3 +54,28 @@ html body.stu img.blogo{flex:none;width:46px !important;height:46px !important;o
 html body.stu .school{text-align:left !important;font-size:clamp(14px,3.4vw,20px) !important;line-height:1.25 !important}
 html body.stu .back,html body.stu .ghost{flex:none;width:40px !important;height:40px !important}
 html body.stu #logout{flex:none;width:auto !important;height:38px !important;padding:0 14px !important;margin-left:10px !important;white-space:nowrap;font-size:13px !important}
+
+/* ===== होम पन्ना: वेलकम कार्ड, पिछली बार, आज का विचार, गिनती — सादा आधुनिक ===== */
+html body.stu .welcome{background:radial-gradient(110% 100% at 100% 0%,rgba(99,102,241,.55),transparent 60%),linear-gradient(160deg,#0f172a,#1e293b) !important;
+  border:1px solid rgba(255,255,255,.08) !important;box-shadow:0 20px 40px -22px rgba(2,6,23,.7) !important;border-radius:22px !important;color:#fff}
+body.stu .welcome:before,body.stu .welcome:after,body.stu .w-in:before,body.stu .w-in:after{display:none !important}
+body.stu .welcome .cl{background:rgba(255,255,255,.08) !important;border:1px solid rgba(255,255,255,.14);text-shadow:none !important;font-weight:600 !important}
+html body.stu .contcard{background:#fff !important;border:1px solid var(--line) !important;box-shadow:0 1px 2px rgba(15,23,42,.04),0 10px 24px -14px rgba(15,23,42,.18) !important;color:var(--ink) !important}
+html body.stu.dark .contcard{background:#121829 !important;border-color:#1f2740 !important;box-shadow:none !important}
+body.stu .contcard .cc-ic{background:linear-gradient(135deg,#6366f1,#06b6d4) !important;box-shadow:none !important}
+body.stu .contcard small{color:var(--mut) !important}
+body.stu .contcard b{color:var(--ink) !important}
+html body.stu .daily{background:#fff !important;border:1px solid var(--line) !important;box-shadow:none !important;color:var(--ink) !important}
+html body.stu.dark .daily{background:#121829 !important;border-color:#1f2740 !important;color:#e6eaf5 !important}
+body.stu .daily .dy-h{color:#6366f1 !important;font-weight:700 !important}
+body.stu .daily p{font-weight:600 !important}
+html body.stu .stat{background:#fff !important;border:1px solid var(--line) !important;box-shadow:none !important}
+html body.stu.dark .stat{background:#121829 !important;border-color:#1f2740 !important}
+body.stu .stat b{background:none !important;-webkit-text-fill-color:currentColor;color:var(--ink) !important}
+body.stu .stat small{color:var(--mut) !important}
+html body.stu input,html body.stu select{background:#fff !important;border:1px solid var(--line) !important;border-radius:14px !important}
+html body.stu.dark input,html body.stu.dark select{background:#121829 !important;border-color:#1f2740 !important;color:#e6eaf5 !important}
+/* Logout: बाईं तरफ़ नाम से दूर, पूरा दाएँ कोने में */
+html body.stu .top-in{gap:12px !important}
+html body.stu .top-in .brand{padding-right:6px}
+html body.stu #logout{margin-left:auto !important}
