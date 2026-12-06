@@ -190,3 +190,30 @@ html body.stu header.top .clockbar .tod{color:inherit !important}
 /* पीछे और Logout */
 html body.stu .actrow .back{white-space:nowrap !important;flex-direction:row !important;gap:4px}
 html body.stu .actrow .logoutbtn,html body.stu.dark .actrow .logoutbtn{background:#ef4444 !important;color:#fff !important;border:0 !important;box-shadow:0 6px 16px -8px rgba(239,68,68,.9) !important;white-space:nowrap}
+
+/* ===== कंप्यूटर/बड़ी स्क्रीन: बड़ा नाम, बड़ा कवर, फ़ुटर सबसे नीचे ===== */
+@media (min-width:700px){
+  html body.stu .school{font-size:clamp(24px,2.8vw,46px) !important;letter-spacing:.01em}
+  html body.stu img.blogo{width:clamp(56px,5vw,84px) !important;height:clamp(56px,5vw,84px) !important}
+  html body.stu .top .top-in{padding:12px 28px !important}
+  html body.stu header.top .clockbar span{font-size:clamp(12px,1.1vw,16px) !important;padding:5px 14px}
+}
+/* पेज हमेशा पूरी स्क्रीन: फ़ुटर सबसे नीचे चिपका */
+html body.stu #app{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+html body.stu #app>.wrap{flex:1 0 auto;width:100%;box-sizing:border-box}
+html body.stu .sitefoot{flex:none;display:flex;align-items:center;justify-content:center;gap:6px 18px;flex-wrap:wrap;padding:10px 12px 14px;margin:0}
+html body.stu .sitefoot .devcard{margin:0 !important}
+html body.stu .sitefoot{font-size:12px}
+@media (min-width:900px){html body.stu .wrap{padding-bottom:20px !important}}
+/* वीडियो का कवर: प्लेयर की चौड़ाई के हिसाब से बड़ा-छोटा */
+html body.stu .player{container-type:inline-size}
+html body.stu .cover{padding:clamp(14px,3cqw,44px) !important;justify-content:center}
+html body.stu .cover .cv-ic{width:clamp(40px,5.5cqw,84px) !important;height:clamp(40px,5.5cqw,84px) !important;font-size:clamp(24px,3.4cqw,52px) !important;border-radius:16px}
+html body.stu .cover .cv-sub{font-size:clamp(13px,2.2cqw,32px) !important}
+html body.stu .cover .cv-num{font-size:clamp(12px,1.7cqw,24px) !important}
+html body.stu .cover .cv-t{font-size:clamp(22px,5.4cqw,84px) !important;line-height:1.2 !important;font-weight:800}
+html body.stu .cover .cv-en{font-size:clamp(13px,2cqw,30px) !important}
+html body.stu .cover .cv-min{font-size:clamp(12px,1.6cqw,22px) !important}
+html body.stu .cover .cv-play{display:inline-flex !important;align-items:center;gap:clamp(8px,1.4cqw,20px);margin-top:clamp(12px,2.6cqw,40px) !important;padding:clamp(8px,1.2cqw,16px) clamp(16px,2.8cqw,44px) clamp(8px,1.2cqw,16px) clamp(8px,1.2cqw,16px) !important;border-radius:99px !important;
+  background:#fff !important;color:#4338ca !important;font-weight:800 !important;font-size:clamp(15px,2.6cqw,40px) !important;box-shadow:0 12px 30px -10px rgba(0,0,0,.5) !important}
+html body.stu .cover .cv-play .pi{width:clamp(34px,4.6cqw,72px);height:clamp(34px,4.6cqw,72px);flex:none;color:#4338ca}

@@ -585,7 +585,7 @@ async function chapterView(cls, stream, sid, id) {
     ${c.video ? `<button class="cover" id="cover" type="button" aria-label="वीडियो चलाएँ"><span class="cv-bg"></span>
       <span class="cv-top"><span class="cv-ic">${sub ? sub.icon : "📘"}</span><span class="cv-sub">${esc(sub ? subjLabel(sub) : "")}</span></span>
       <span class="cv-num">अध्याय ${esc(c.number)}</span><span class="cv-t">${esc(c.title)}</span>${c.title_en ? `<span class="cv-en">${esc(c.title_en)}</span>` : ""}
-      <span class="cv-play">▶ ${p0 > 0 && p0 < 100 ? `आगे देखें (${p0}%)` : p0 >= 100 ? "फिर से देखें" : "वीडियो चलाएँ"}</span>
+      <span class="cv-play"><svg class="pi" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="currentColor"/><path d="M19 14.5v19l16-9.5z" fill="#fff"/></svg><span>${p0 > 0 && p0 < 100 ? `वीडियो प्ले करें · ${p0}% देखा` : p0 >= 100 ? "फिर से प्ले करें" : "वीडियो प्ले करें"}</span></span>
       ${c.minutes ? `<span class="cv-min">⏱ ${esc(c.minutes)} मिनट</span>` : ""}</button>` : ""}
     <div class="wm" id="wm">${esc(me.name)} · कक्षा ${esc(me.class)}</div>
     <button class="fsbtn" id="fs" aria-label="पूरी स्क्रीन">⛶</button>
