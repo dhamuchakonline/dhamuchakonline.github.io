@@ -371,7 +371,7 @@ function header(showBack) {
   ${DEMO ? `<div class="demo">डेमो मोड — Firebase जोड़ने पर असली साइट चालू होगी</div>` : ""}`;
 }
 function actrow(showBack) {
-  return `<div class="actrow">${showBack ? `<button class="back" id="backbtn" aria-label="पीछे">← पीछे</button>` : "<span></span>"}${me ? `<button class="logoutbtn" id="logout" aria-label="Logout">⏻ Logout</button>` : ""}</div>`;
+  return `<div class="actrow">${showBack ? `<button class="back" id="backbtn" aria-label="पीछे">← पीछे</button>` : "<span></span>"}${me ? `<button class="logoutbtn" id="logout" aria-label="Logout">Logout</button>` : ""}</div>`;
 }
 
 async function doLogout() {

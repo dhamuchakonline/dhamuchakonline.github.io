@@ -166,3 +166,27 @@ html body.stu header.top .clockbar{background:rgba(255,255,255,.14) !important;b
 html body.stu header.top .clockbar span,html body.stu header.top .clockbar span:last-child,html body.stu header.top .clockbar .tod{color:#fff !important}
 html body.stu header.top .clockbar span:last-child{font-variant-numeric:tabular-nums;font-weight:800}
 html body.stu header.top .ticker{background:rgba(255,255,255,.12) !important;color:#fff !important}
+
+/* ===== हेडर नया रूप (v2): साफ़ ऐप-बार, ग्रेडिएंट लाइन, रंगीन छोटे पिल ===== */
+html body.stu header.top{background:#fff !important;color:var(--ink) !important;border-radius:0 !important;
+  box-shadow:0 10px 24px -16px rgba(30,41,59,.35) !important;border-bottom:0 !important;position:sticky;overflow:visible}
+html body.stu.dark header.top{background:#0f1424 !important;box-shadow:0 10px 24px -14px rgba(0,0,0,.9) !important}
+html body.stu header.top:after{content:"";display:block;height:4px;background:linear-gradient(90deg,#6366f1,#06b6d4,#22c55e,#f59e0b,#ec4899)}
+html body.stu .top .top-in{color:var(--ink) !important}
+html body.stu .top .school{background:linear-gradient(90deg,#4338ca,#0284c7 55%,#0d9488) !important;-webkit-background-clip:text !important;background-clip:text !important;
+  -webkit-text-fill-color:transparent !important;color:transparent !important;text-shadow:none !important;font-weight:800 !important}
+html body.stu.dark .top .school{background:linear-gradient(90deg,#a5b4fc,#67e8f9 55%,#5eead4) !important;-webkit-background-clip:text !important;background-clip:text !important}
+html body.stu img.blogo{background:#fff !important;border:2px solid #e0e7ff !important;box-shadow:0 4px 12px rgba(67,56,202,.25) !important}
+html body.stu.dark img.blogo{border-color:#312e81 !important}
+html body.stu header.top .clockbar{background:transparent !important;border:0 !important;backdrop-filter:none;margin:0 !important;padding:0 12px 10px !important;gap:6px !important;flex-wrap:nowrap !important;justify-content:center}
+html body.stu header.top .clockbar span{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:99px;font-size:11.5px !important;font-weight:700 !important;white-space:nowrap}
+html body.stu header.top .clockbar span:nth-child(1){background:#fef3c7;color:#b45309 !important}
+html body.stu header.top .clockbar span:nth-child(2){background:#e0e7ff;color:#4338ca !important}
+html body.stu header.top .clockbar span:nth-child(3){background:#ccfbf1;color:#0f766e !important}
+html body.stu.dark header.top .clockbar span:nth-child(1){background:rgba(245,158,11,.16);color:#fcd34d !important}
+html body.stu.dark header.top .clockbar span:nth-child(2){background:rgba(99,102,241,.2);color:#c7d2fe !important}
+html body.stu.dark header.top .clockbar span:nth-child(3){background:rgba(20,184,166,.18);color:#99f6e4 !important}
+html body.stu header.top .clockbar .tod{color:inherit !important}
+/* पीछे और Logout */
+html body.stu .actrow .back{white-space:nowrap !important;flex-direction:row !important;gap:4px}
+html body.stu .actrow .logoutbtn,html body.stu.dark .actrow .logoutbtn{background:#ef4444 !important;color:#fff !important;border:0 !important;box-shadow:0 6px 16px -8px rgba(239,68,68,.9) !important;white-space:nowrap}
