@@ -10,7 +10,7 @@ ICE_MELT = _wrap('''
 @keyframes iceShrink{0%{transform:translateY(0) scale(1);opacity:1}70%{opacity:.9}100%{transform:translateY(46px) scale(.05);opacity:0}}
 @keyframes iceShrink2{0%{transform:translateY(0) scale(1) rotate(-6deg);opacity:1}100%{transform:translateY(40px) scale(.04) rotate(-6deg);opacity:0}}
 .lvl{transform-box:fill-box;transform-origin:50% 100%;animation:lvl 6s linear forwards}
-@keyframes lvl{0%{transform:scaleY(1)}100%{transform:scaleY(1.17)}}
+@keyframes lvl{0%{transform:scaleY(1)}100%{transform:scaleY(1)}}
 .d1,.d2,.d3{animation:drip 1.6s ease-in infinite;opacity:0}
 .d2{animation-delay:.5s}.d3{animation-delay:1s}
 @keyframes drip{0%{transform:translateY(0);opacity:0}15%{opacity:.9}90%{opacity:.9}100%{transform:translateY(40px);opacity:0}}
