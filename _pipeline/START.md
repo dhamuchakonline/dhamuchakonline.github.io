@@ -152,3 +152,5 @@
 - build.py को /home/claude/videos/ में भी कॉपी करना ज़रूरी (वर्कर वहीं का इस्तेमाल करते हैं) — पहले पुरानी कॉपी से "rohan" आवाज़ आई थी।
 - gen/poet.py (+ c9_poems.py, c10_poems.py, c9_more.py, c10_more.py) उर्दू कविता/गद्य साँचा बनाते हैं। लेखक/तथ्य पक्के हों तभी जोड़ो; अनजान लेखक वाले पाठ अनुक्रमणिका की फ़ोटो (लेखक के नाम सहित) आने पर।
 - नमूना c11_urdu_ch2 जाँचा: स्लाइड ठीक, आवाज़ ur_fasih।
+- एनिमेशन: anim/anim_lib.py (ice_melt, paper_burn, bubbles, color_change, rust, evaporate; सब ख़ुद-बनी SVG/CSS)। build.py में scene kind "anim" (points वैकल्पिक, cap, say)। tools/add_anim.py PLAN में (script: [(scene_index, anim)]) जोड़कर चलाओ → स्क्रिप्ट में डालता है; फिर videos/scripts में कॉपी, log हटाकर jobs.txt के अंत में जोड़ो। जोड़े गए: c9_sci_ch1/2/14, c10_sci_ch1/2, c11_phy_ch10, c11_chem_ch7।
+- स्क्रीन के लंबे बिंदु: माध्यिका 4 शब्द; सिर्फ़ ~1.3% बिंदु 14+ शब्द के (कहानी/संवाद वाले) → पुराने वीडियो में स्वचालित छोटा नहीं किया। नए वीडियो में 3–5 बिंदु, छोटे।

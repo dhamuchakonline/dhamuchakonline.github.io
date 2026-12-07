@@ -23,6 +23,9 @@ PLAN = {
  "c9_sci_ch2": [(19, "paper_burn"), (19, "rust")],
  "c10_sci_ch1": [(2, "paper_burn"), (3, "bubbles"), (3, "color_change"), (17, "rust")],
  "c10_sci_ch2": [(7, "color_change")],
+ "c9_sci_ch14": [(19, "evaporate")],
+ "c11_phy_ch10": [(15, "ice_melt")],
+ "c11_chem_ch7": [(15, "rust")],
 }
 def write(name, meta, S):
     p = Path(f"/home/claude/dco/_pipeline/scripts/{name}.py")
