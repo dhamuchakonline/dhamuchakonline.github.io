@@ -8,6 +8,8 @@ import wave, shutil
 from piper import PiperVoice
 from playwright.sync_api import sync_playwright
 
+sys.path.insert(0, "/home/claude/dco/_pipeline/anim")
+from anim_lib import ANIMS
 name = sys.argv[1]
 frames_only = "--frames-only" in sys.argv
 mod = importlib.import_module(name)
@@ -90,6 +92,7 @@ td{{padding:8px 30px;border-bottom:2px solid #e3e8ee;text-align:center}} tr:firs
 .pic{{flex:1;min-width:0;text-align:center}}.pic img{{width:100%;height:auto;max-height:430px;border-radius:20px;box-shadow:0 10px 28px rgba(47,79,134,.22);border:6px solid #fff;object-fit:contain;background:#fff}}
 .pic .cap{{font-size:25px;color:#5b6b80;margin-top:10px}}
 .gal{{display:flex;gap:26px;justify-content:center;align-items:flex-start}}.gal .pic{{flex:1}}.gal .pic img{{max-height:410px}}
+.anim svg{{width:100%;height:auto;max-height:470px;display:block;margin:0 auto}}.anim .cap{{font-size:26px;color:#5b6b80;text-align:center;margin-top:6px}}
 .foot{{position:absolute;bottom:14px;right:34px;font-size:18px;color:#8090a8}}
 """
 
@@ -125,6 +128,12 @@ def slide_html(sc, reveal=True):
             body = head() + f'<div class="row">{ul}{pic(sc["img"], sc.get("cap",""))}</div>'
         else:
             body = head() + ul
+    elif k == "anim":
+        av = f'<div class="pic anim">{ANIMS[sc["anim"]][0]}' + (f'<div class="cap">{txt(sc["cap"])}</div>' if sc.get("cap") else "") + '</div>'
+        if sc.get("points"):
+            body = head() + '<div class="row"><ul class=pts>' + "".join(f"<li>{chem(p)}</li>" for p in sc["points"]) + f'</ul>{av}</div>'
+        else:
+            body = head() + av
     elif k == "photo":
         imgs = sc["img"] if isinstance(sc["img"], list) else [sc["img"]]
         caps = sc.get("cap", [""] * len(imgs))
@@ -184,7 +193,16 @@ with sync_playwright() as p:
         pg.wait_for_timeout(120)
         pg.evaluate("""() => { const w = document.querySelector('.wrap'), i = document.querySelector('.inner');
           let z = 1; while (i.scrollHeight * z > w.clientHeight && z > 0.5) { z -= 0.04; i.style.zoom = z; } }""")
-        pg.screenshot(path=str(png))
+        sc_ = SCENES[pt["i"]]
+        if sc_["kind"] == "anim":
+            secs = ANIMS[sc_["anim"]][1]; nfr = int(secs * 10)
+            for k_ in range(nfr + 1):
+                pg.evaluate(f"document.getAnimations().forEach(a=>{{a.pause();a.currentTime={k_*100}}})")
+                pg.screenshot(path=str(OUT / f"s{n:03d}_f{k_:03d}.png"))
+            pt["anim_frames"] = True
+            (OUT / f"s{n:03d}.png").write_bytes((OUT / f"s{n:03d}_f{nfr:03d}.png").read_bytes())
+        else:
+            pg.screenshot(path=str(png))
     br.close()
 print("slides:", len(parts))
 if frames_only:
@@ -230,8 +248,14 @@ for n, pt in enumerate(parts):
     total += d
     if not scene.exists():
         tmp = OUT / f"tmp_{n:03d}.mp4"
-        run(["ffmpeg", "-y", "-v", "error", "-framerate", str(FPS), "-i", str(OUT / f"s{n:03d}.png"), "-i", str(mp3),
-             "-filter_complex", f"[0:v]format=yuv420p,loop=-1:1,trim=duration={d:.3f},fade=in:0:6[v];[1:a]adelay=300|300,apad,atrim=duration={d:.3f},aresample=44100[a]",
+        if SCENES[pt["i"]]["kind"] == "anim":
+            _vin = ["-framerate", "10", "-i", str(OUT / f"s{n:03d}_f%03d.png")]
+            _vf = f"[0:v]fps={FPS},format=yuv420p,tpad=stop_mode=clone:stop_duration=600,trim=duration={d:.3f},fade=in:0:6[v];"
+        else:
+            _vin = ["-framerate", str(FPS), "-i", str(OUT / f"s{n:03d}.png")]
+            _vf = f"[0:v]format=yuv420p,loop=-1:1,trim=duration={d:.3f},fade=in:0:6[v];"
+        run(["ffmpeg", "-y", "-v", "error", *_vin, "-i", str(mp3),
+             "-filter_complex", _vf + f"[1:a]adelay=300|300,apad,atrim=duration={d:.3f},aresample=44100[a]",
              "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-crf", "20", "-preset", "veryfast", "-pix_fmt", "yuv420p",
              "-r", str(FPS), "-c:a", "aac", "-b:a", "128k", "-ac", "1", str(tmp)])
         tmp.rename(scene)
