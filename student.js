@@ -805,3 +805,18 @@ document.addEventListener("fullscreenchange", () => {
   route();
   if (window.__bootDone) window.__bootDone();
 })();
+
+// नीचे स्क्रॉल करने पर ऊपर की पट्टी धीरे-धीरे छिप जाती है, ऊपर स्क्रॉल करने पर धीरे-धीरे लौट आती है
+(() => {
+  let last = window.scrollY, tick = false;
+  window.addEventListener("scroll", () => {
+    if (tick) return; tick = true;
+    requestAnimationFrame(() => {
+      const y = window.scrollY, d = y - last;
+      if (y <= 12 || d < -6) document.body.classList.remove("hdr-hide");
+      else if (d > 6 && y > 90) document.body.classList.add("hdr-hide");
+      if (Math.abs(d) > 6 || y <= 12) last = y;
+      tick = false;
+    });
+  }, { passive: true });
+})();

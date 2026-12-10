@@ -269,3 +269,7 @@ html body.stu h2 .h2s{font-size:.62em;font-weight:600;opacity:.65;margin-left:4p
 .dspin{position:relative;display:block;width:46px;height:46px;margin:0 auto 12px;color:#6366f1}.dspin i{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:currentColor;transform:rotate(calc(var(--k)*45deg)) translateY(-19px);animation:dsp 1s linear infinite;animation-delay:calc(var(--k)*-.125s)}@keyframes dsp{0%{opacity:1;transform:rotate(calc(var(--k)*45deg)) translateY(-19px) scale(1.25)}100%{opacity:.12;transform:rotate(calc(var(--k)*45deg)) translateY(-19px) scale(.6)}}
 html body.stu .loading{text-align:center;padding:48px 12px;font-weight:600}
 body.dark .dspin{color:#a5b4fc}
+
+/* स्क्रॉल पर ऊपर की पट्टी धीरे से छिपे/आए */
+html body.stu header.top{transition:transform .8s ease,opacity .8s ease}
+html body.stu.hdr-hide header.top{transform:translateY(-110%);opacity:0;pointer-events:none}
