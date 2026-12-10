@@ -234,3 +234,17 @@ html body.stu .actrow .back{width:auto !important;min-width:84px;height:34px !im
   html body.stu .schoolpic{aspect-ratio:21/6 !important;max-height:340px}
 }
 html body.stu #logout.logoutbtn,html body.stu.dark #logout.logoutbtn{background:#ef4444 !important;color:#fff !important;border:0 !important;font-weight:700 !important;box-shadow:0 6px 16px -8px rgba(239,68,68,.9) !important}
+
+/* वीडियो वाले पन्ने पर ऊपर की पट्टी छोटी, ताकि स्क्रीन वीडियो को मिले */
+@media (min-width:700px){
+  html body.stu.vplay .school{font-size:clamp(15px,1.5vw,22px) !important;line-height:1.2 !important}
+  html body.stu.vplay img.blogo{width:34px !important;height:34px !important}
+  html body.stu.vplay .top .top-in{padding:4px 12px !important}
+  html body.stu.vplay header.top .clockbar{padding:0 12px 4px !important;font-size:11px !important}
+  html body.stu.vplay header.top:after{height:3px}
+}
+@media (max-width:699px){
+  html body.stu.vplay img.blogo{width:34px !important;height:34px !important}
+  html body.stu.vplay .school{font-size:13px !important}
+  html body.stu.vplay .top .top-in{padding:4px 10px !important}
+}

@@ -732,6 +732,28 @@ async function chapterView(cls, stream, sid, id) {
     } catch { p.classList.toggle("pseudo-fs"); }
   };
   document.getElementById("fs").onclick = fs;
+  // कीबोर्ड: Space/K = प्ले-पॉज़, ← → = 5 सेकंड आगे-पीछे, J/L = 10 सेकंड, ↑ ↓ = आवाज़, F = फुल स्क्रीन (फुल स्क्रीन में भी चलेगा)
+  if (window.__vkey) document.removeEventListener("keydown", window.__vkey, true);
+  window.__vkey = (e) => {
+    const v = document.querySelector("#player video");
+    if (!v || !document.getElementById("player")) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const t = e.target, tag = t && t.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (t && t.isContentEditable)) return;
+    if (document.querySelector(".dlg-bg, .modal, #quizbox:not([hidden])") && !document.fullscreenElement) return;
+    const k = e.key; let used = true;
+    if (k === " " || k === "k" || k === "K" || k === "Spacebar") { if (v.paused) v.play(); else v.pause(); }
+    else if (k === "ArrowRight") v.currentTime = Math.min((v.duration || 1e9), v.currentTime + 5);
+    else if (k === "ArrowLeft") v.currentTime = Math.max(0, v.currentTime - 5);
+    else if (k === "l" || k === "L") v.currentTime = Math.min((v.duration || 1e9), v.currentTime + 10);
+    else if (k === "j" || k === "J") v.currentTime = Math.max(0, v.currentTime - 10);
+    else if (k === "ArrowUp") v.volume = Math.min(1, v.volume + 0.1);
+    else if (k === "ArrowDown") v.volume = Math.max(0, v.volume - 0.1);
+    else if (k === "f" || k === "F") fs();
+    else used = false;
+    if (used) { e.preventDefault(); e.stopPropagation(); if (document.activeElement && document.activeElement !== document.body && tag === "BUTTON") document.activeElement.blur(); }
+  };
+  document.addEventListener("keydown", window.__vkey, true);
   
 }
 
