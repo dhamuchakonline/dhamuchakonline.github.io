@@ -67,6 +67,8 @@ if cls in POOL:
         vrepo = min((H / r for r in POOL[cls] if (H / r).exists()), key=mb)
 elif cls == "12" and subject in ("physics", "chemistry", "biology", "maths"):
     vrepo = H / "class-12"
+elif cls == "12" and subject in ("computer", "multimedia", "yoga"):
+    vrepo = H / "class-12-b"
 else:
     vrepo = None
 if vrepo is not None and not vrepo.exists():
