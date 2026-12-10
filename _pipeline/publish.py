@@ -90,7 +90,10 @@ if oldvid and oldvid != rel:
         if oldvid.startswith("/"):
             oldrepo = H / oldvid.split("/")[1]
 
-entry = {"id": cid, "class": cls, "subject": subject, "number": number, "title": M["title"], "title_en": M["title_en"],
+# कक्षा 10 विज्ञान: "तत्वों का आवर्त वर्गीकरण" (स्लॉट 14) किताब में अध्याय 5 है; पुराने स्लॉट 5–13 अध्याय 6–14 दिखेंगे
+disp = number
+if str(cls) == "10" and subject == "science": disp = 5 if number == 14 else (number + 1 if number >= 5 else number)
+entry = {"id": cid, "class": cls, "subject": subject, "number": disp, "title": M["title"], "title_en": M["title_en"],
          "video": rel, "minutes": round(dur / 60), "notes": old["notes"] if old and old.get("keep_notes") else notes}
 if old and old.get("pics"): entry["pics"] = old["pics"]   # PDF के फ़ोटो (tools/pics.py बनाता है)
 data = [x for x in data if x["id"] != cid] + [entry]
