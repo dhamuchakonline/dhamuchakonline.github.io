@@ -520,7 +520,7 @@ function streamsView(cls) {
 }
 
 async function subjectsView(cls, stream, isHome = false) {
-  render(`<div class="loading">विषय लोड हो रहे हैं…</div>`, !isHome);
+  render(`<div class="loading"><span class="dspin"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><i style="--k:7"></i></span>विषय लोड हो रहे हैं…</div>`, !isHome);
   let list;
   try { list = await chaptersFor(cls); } catch (e) { return errorView(e); }
   const st = streamOf(stream);
@@ -541,7 +541,7 @@ async function subjectsView(cls, stream, isHome = false) {
 async function chapterListView(cls, stream, sid) {
   const sub = subjectById(cls, sid);
   if (!sub) return go(`#c${cls}`);
-  render(`<div class="loading">चैप्टर लोड हो रहे हैं…</div>`);
+  render(`<div class="loading"><span class="dspin"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><i style="--k:7"></i></span>चैप्टर लोड हो रहे हैं…</div>`);
   let list;
   try { list = (await chaptersFor(cls)).filter((c) => c.subject === sid); } catch (e) { return errorView(e); }
   const st = streamOf(stream);
@@ -566,7 +566,7 @@ async function chapterListView(cls, stream, sid) {
 
 async function chapterView(cls, stream, sid, id) {
   const sub = subjectById(cls, sid);
-  render(`<div class="loading">लोड हो रहा है…</div>`);
+  render(`<div class="loading"><span class="dspin"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><i style="--k:7"></i></span>लोड हो रहा है…</div>`);
   let list;
   try { list = (await chaptersFor(cls)).filter((c) => c.subject === sid); } catch (e) { return errorView(e); }
   const i = list.findIndex((c) => c.id === id);

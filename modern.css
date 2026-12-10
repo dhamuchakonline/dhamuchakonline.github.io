@@ -264,3 +264,8 @@ html body.stu .empty{width:min(560px,100%) !important;box-sizing:border-box;grid
 html body.stu .welcome .hi.nm{font-size:clamp(30px,6.5vw,52px) !important;font-weight:800 !important;line-height:1.15 !important;margin:2px 0 8px !important;word-break:break-word}
 html body.stu .welcome .tod-g{font-size:clamp(14px,2.6vw,18px) !important;opacity:.9}
 html body.stu h2 .h2s{font-size:.62em;font-weight:600;opacity:.65;margin-left:4px}
+
+/* घूमते डॉट वाला लोडर */
+.dspin{position:relative;display:block;width:46px;height:46px;margin:0 auto 12px;color:#6366f1}.dspin i{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:currentColor;transform:rotate(calc(var(--k)*45deg)) translateY(-19px);animation:dsp 1s linear infinite;animation-delay:calc(var(--k)*-.125s)}@keyframes dsp{0%{opacity:1;transform:rotate(calc(var(--k)*45deg)) translateY(-19px) scale(1.25)}100%{opacity:.12;transform:rotate(calc(var(--k)*45deg)) translateY(-19px) scale(.6)}}
+html body.stu .loading{text-align:center;padding:48px 12px;font-weight:600}
+body.dark .dspin{color:#a5b4fc}
