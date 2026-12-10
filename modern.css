@@ -238,13 +238,13 @@ html body.stu #logout.logoutbtn,html body.stu.dark #logout.logoutbtn{background:
 /* वीडियो वाले पन्ने पर ऊपर की पट्टी छोटी, ताकि स्क्रीन वीडियो को मिले */
 @media (min-width:700px){
   html body.stu.vplay .school{font-size:clamp(15px,1.5vw,22px) !important;line-height:1.2 !important}
-  html body.stu.vplay img.blogo{width:34px !important;height:34px !important}
+  html body.stu.vplay img.blogo{width:56px !important;height:56px !important}
   html body.stu.vplay .top .top-in{padding:4px 12px !important}
   html body.stu.vplay header.top .clockbar{padding:0 12px 4px !important;font-size:11px !important}
   html body.stu.vplay header.top:after{height:3px}
 }
 @media (max-width:699px){
-  html body.stu.vplay img.blogo{width:34px !important;height:34px !important}
+  html body.stu.vplay img.blogo{width:44px !important;height:44px !important}
   html body.stu.vplay .school{font-size:13px !important}
   html body.stu.vplay .top .top-in{padding:4px 10px !important}
 }
