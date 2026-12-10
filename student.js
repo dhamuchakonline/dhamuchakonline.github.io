@@ -405,7 +405,7 @@ function visitorStats() {
 
 function render(html, showBack = true) {
   clearInterval(wmTimer);
-  app.innerHTML = header(showBack) + `<main class="wrap">${actrow(showBack)}${html}</main>${showBack ? `<footer class="sitefoot">${devCard()}© कॉपीराइट उत्क्रमित उच्च माध्यमिक विद्यालय, धामुचक · सर्वाधिकार सुरक्षित</footer>` : ""}`;
+  app.innerHTML = header(showBack) + `<main class="wrap">${actrow(showBack)}${html}</main>${showBack ? `<footer class="sitefoot">${devCard()}<div class="copyr"><span>©</span> कॉपीराइट उत्क्रमित उच्च माध्यमिक विद्यालय, धामुचक <i>•</i> सर्वाधिकार सुरक्षित</div></footer>` : ""}`;
   const lo = document.getElementById("logout");
   if (lo) lo.onclick = doLogout;
   app.querySelectorAll("[data-logout]").forEach((b) => (b.onclick = doLogout));
