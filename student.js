@@ -364,6 +364,8 @@ function setupHistory() {
 function go(hash) { location.hash = hash; }
 function back() { history.back(); }
 
+// नाम के हर शब्द का पहला अक्षर अपने-आप बड़ा (English नाम के लिए)
+function capName(v) { return String(v).replace(/\s+/g, " ").replace(/(^|\s)([a-z])/g, (m, a, b) => a + b.toUpperCase()); }
 function header(showBack) {
   return `<header class="top"><div class="top-in">
     <div class="brand"><div class="brand-row"><img class="logo blogo" src="bihar-shiksha.png" alt="शिक्षा विभाग, बिहार सरकार"><div class="school">${esc(SCHOOL_NAME)}</div><img class="logo blogo blogo2" src="bihar-shiksha.png" alt="" aria-hidden="true"></div></div>
@@ -442,7 +444,7 @@ function loginView(msg = "") {
     <h2>Hello Student 👋🏻</h2>
     <p class="muted">नाम, कक्षा और UDISE कोड डालें।</p>
     <form id="f">
-      <label>Enter Your Name<input name="sname" required autocomplete="name" maxlength="50"></label>
+      <label>Enter Your Full Name<input name="sname" required autocomplete="name" autocapitalize="words" placeholder="Ex: Rahul Kumar" maxlength="50"></label>
       <label>Choose your Class
         <select name="cls" required><option value="">चुनें</option>
         ${CLASSES.map((c) => `<option value="${c}">कक्षा ${c}</option>`).join("")}</select></label>
@@ -458,12 +460,16 @@ function loginView(msg = "") {
   <div class="vf-c">📧 Contact: <a href="mailto:uhsdhamuchak2000@gmail.com">uhsdhamuchak2000@gmail.com</a></div></div>`, false);
   visitorStats();
   const f = document.getElementById("f");
+  f.sname.addEventListener("input", () => {
+    const el = f.sname, a = el.selectionStart, b = el.selectionEnd, nv = el.value.replace(/(^|\s)([a-z])/g, (m, x, y) => x + y.toUpperCase());
+    if (nv !== el.value) { el.value = nv; try { el.setSelectionRange(a, b); } catch {} }
+  });
   f.onsubmit = async (e) => {
     e.preventDefault();
     const btn = f.querySelector("button");
     btn.disabled = true; btn.textContent = "जाँच हो रही है…";
     try {
-      me = await S.studentLogin(f.sname.value, f.cls.value, f.code.value);
+      me = await S.studentLogin(capName(f.sname.value), f.cls.value, f.code.value);
       setupHistory();       // login पेज history से हट जाता है
       route();
     } catch (err) {
