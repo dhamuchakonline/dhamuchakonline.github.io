@@ -12162,6 +12162,17 @@
   ]
  },
  {
+  "id": "c12_multimedia_02",
+  "class": "12",
+  "subject": "multimedia",
+  "number": 2,
+  "title": "जावास्क्रिप्ट: इवेंट और DOM",
+  "title_en": "JavaScript: Events and DOM",
+  "video": "/class-12-b/multimedia/ch02.mp4",
+  "minutes": 8,
+  "notes": "कहानी: संगीता का क्विज़:\n• संगीता ने कक्षा के लिए क्विज़ पेज बनाया\n• उत्तर पर क्लिक करते ही सही-गलत दिखा\n• जावास्क्रिप्ट से पेज बिना रीलोड बदला\n• सबको मज़ा आया\n\nDOM क्या है?:\n• Document Object Model\n• पेज का वृक्ष-रूप: तत्व = नोड\n• जावास्क्रिप्ट से पेज पढ़ना/बदलना\n• document: मुख्य ऑब्जेक्ट\n\nतत्व चुनने के तरीके:\nDOM\nविधि | काम\ngetElementById(\"x\") | आईडी से एक तत्व\ngetElementsByClassName | क्लास से कई\nquerySelector(\".a\") | पहला मेल (CSS चयनकर्ता)\nquerySelectorAll | सभी मेल\n\nसामग्री और शैली बदलना:\n• el.innerHTML = \"नया पाठ\"\n• el.textContent\n• el.style.color = \"red\"\n• el.setAttribute(\"src\", \"b.jpg\")\n\nसोचिए:\nआईडी से तत्व चुनने की विधि कौन-सी है? → getElementById\n\nइवेंट क्या है?:\n• पेज पर होने वाली घटना\n• click, dblclick, mouseover, mouseout\n• keydown, keyup; change, input; submit\n• load: पेज लोड होना\n\nइवेंट हैंडलर:\n• <button onclick=\"hello()\">\n• el.onclick = function() {...}\n• el.addEventListener(\"click\", f) — सबसे अच्छा\n• एक तत्व पर कई हैंडलर संभव\n\nउदाहरण: रंग बदलने वाला बटन:\n• <p id=\"p\">नमस्ते</p> <button id=\"b\">रंग बदलो</button>\n• b.addEventListener(\"click\", () => { p.style.color = \"blue\"; })\n• क्लिक → पाठ नीला\n• सरल इंटरैक्शन की शुरुआत\n\nफ़ॉर्म की जाँच (वैलिडेशन):\n• ख़ाली फ़ील्ड रोकना\n• ईमेल का रूप, पासवर्ड की लंबाई\n• form.onsubmit में जाँच; गलत हो तो रोकें\n• सर्वर पर भी जाँच ज़रूरी\n\nटाइमर और एनीमेशन:\n• setTimeout(f, 2000): 2 सेकंड बाद एक बार\n• setInterval(f, 1000): हर सेकंड\n• clearInterval: रोकना\n• घड़ी, स्लाइडशो बनाना\n\nडेटा सहेजना और JSON:\n• localStorage: ब्राउज़र में छोटा डेटा\n• JSON: डेटा का पाठ रूप {\"नाम\":\"राम\"}\n• JSON.stringify / JSON.parse\n• fetch(): सर्वर से डेटा लाना (परिचय)\n\nसार:\n• पेज का वृक्ष-रूप जिसे JS से बदला जा सकता है\n• getElementById, querySelector\n• पेज पर घटना; click, mouseover\n• एक तत्व पर कई हैंडलर\n\nपरीक्षा के लिए तैयारी:\n• मुख्य परिभाषाएँ याद करें\n• सूची और उदाहरण लिखकर देखें\n• अभ्यास प्रश्न दोहराएँ\n• रोज़ के जीवन से जोड़ें\n\nकहानी का समापन:\n• कहानी की सीख याद रखें\n• सीखी बात घर में अपनाएँ\n• परिवार को भी बताएँ\n• रोज़ थोड़ा-थोड़ा दोहराएँ\n\nघर का काम:\n• आज के अध्याय के मुख्य बिंदु लिखिए\n• संगीता की सीख घर पर बताइए\n• अपने घर में एक बात आज़माइए\n• अभ्यास प्रश्न बिना देखे दोबारा कीजिए\n\nअभ्यास प्रश्न:\n1. DOM क्या है? → पेज का वृक्ष-रूप जिसे JS से बदला जा सकता है\n2. दो DOM चयन विधियाँ लिखिए। → getElementById, querySelector\n3. इवेंट क्या है? दो उदाहरण दीजिए। → पेज पर घटना; click, mouseover\n4. addEventListener का लाभ लिखिए। → एक तत्व पर कई हैंडलर\n5. setTimeout और setInterval में अंतर लिखिए। → एक बार बनाम बार-बार\n6. फ़ॉर्म वैलिडेशन क्यों ज़रूरी है? → गलत/ख़ाली डेटा रोकने के लिए"
+ },
+ {
   "id": "c12_physics_01",
   "class": "12",
   "subject": "physics",
