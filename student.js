@@ -497,10 +497,9 @@ function greet(list = []) {
   const started = list.filter((c) => { const p = pctOf(c.id); return p > 0 && p < 100; }).length;
   const all = avg(list);
   return `<section class="welcome"><div class="w-in"><div class="w-txt">
-      <div class="tod-g">${dayPart().ic} ${dayPart().g}, ${esc(me.name)}!</div>
-      <div class="hi">आज क्या पढ़ेंगे? 📖</div>
+      <div class="tod-g">${dayPart().ic} ${dayPart().g}</div>
+      <div class="hi nm">${esc(me.name)}</div>
       <span class="cl">कक्षा ${esc(me.class)}${hasStreams(me.class) && st ? " · " + st.name : ""}</span>
-      <div class="msg">${all >= 100 ? "शाबाश! सब पूरा हो गया 🎉" : all > 0 ? "बढ़िया चल रहा है, आगे बढ़ते रहो! 💪" : "आज से पढ़ाई शुरू करो — पहला चैप्टर खोलो! 🚀"}</div>
     </div>${list.length ? ring(all, 78, 8) : ""}</div></section>
   `;
 }
@@ -526,7 +525,7 @@ async function subjectsView(cls, stream, isHome = false) {
       ${n ? `<div class="bar"><i style="width:${p}%"></i></div><div class="pc"><span>${d}/${n} पूरे</span><span>${p >= 100 ? "✓ पूरा" : p + "%"}</span></div>` : ""}</a>`;
   };
   render(`${isHome ? (FEST ? `<div class="festban">${FEST.ic} ${esc(FEST.txt)} ${FEST.ic}</div>` : "") + continueCard(list) + greet(list) + dailyCard() + searchBox() : `<div class="crumb">कक्षा ${esc(cls)}${st ? " › " + st.name + " (" + st.en + ")" : ""}</div>`}
-  <h2>📚 कौन सा विषय पढ़ना है?</h2>
+  <h2>🎬 वीडियो क्लास <span class="h2s">— विषय चुनें और वीडियो देखें</span></h2>
   ${subjectGroups(cls, stream).map((g) => `<h3 class="gtitle">${esc(g.title)}</h3>
     <div class="grid">${g.items.map(tile).join("")}</div>`).join("")}
   ${isHome ? `${schoolPic(true)}${devCard()}<div class="logout-row"><button class="btn red" data-logout>Logout करें</button></div>` : ""}`, !isHome);

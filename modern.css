@@ -259,3 +259,8 @@ html body.stu .copyr{display:inline-flex;align-items:center;gap:8px;flex-wrap:wr
 html body.stu .copyr span{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,#6366f1,#06b6d4);color:#fff;font-size:12px;font-weight:800}
 html body.stu .copyr i{font-style:normal;opacity:.5}
 html body.stu .empty{width:min(560px,100%) !important;box-sizing:border-box;grid-column:1/-1;justify-self:center;margin-left:auto !important;margin-right:auto !important}
+
+/* नाम बड़ा, बाकी हल्का */
+html body.stu .welcome .hi.nm{font-size:clamp(30px,6.5vw,52px) !important;font-weight:800 !important;line-height:1.15 !important;margin:2px 0 8px !important;word-break:break-word}
+html body.stu .welcome .tod-g{font-size:clamp(14px,2.6vw,18px) !important;opacity:.9}
+html body.stu h2 .h2s{font-size:.62em;font-weight:600;opacity:.65;margin-left:4px}
