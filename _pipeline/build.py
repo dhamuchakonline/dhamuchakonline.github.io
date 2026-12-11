@@ -28,6 +28,10 @@ print("voice:", _vn)
 from piper import SynthesisConfig
 _wpm = 118 if _vn == "pratham" else 105
 FONTS = "/home/claude/videos/fonts"
+CHAR = os.path.exists("/home/claude/dco/_pipeline/char/on")
+CHARCSS = ".wrap{right:410px!important;top:118px!important}.row .pic img{max-height:340px}"
+ITEMS_JS = """() => { const q='.pts li, table tr, .words, .eqbox, .note, .big, .sub2, .q, .ans, .cmp .card, .bal .pan, .anim, .gal .pic';
+  return [...document.querySelectorAll(q)].map(e=>{const r=e.getBoundingClientRect(); return {y:r.top+r.height/2, x1:r.right, text:(e.innerText||'').trim().slice(0,200)}}); }"""
 W, H, FPS = 1280, 720, 30
 
 def chem(s):
@@ -156,7 +160,7 @@ def slide_html(sc, reveal=True):
         body = head() + f'<div class="eqbox">{chem(sc["eq"])}</div><table>{rows}</table>'
     else:
         raise ValueError(k)
-    return f'<!doctype html><html><head><meta charset=utf-8><style>{CSS}</style></head><body>{deco}{top}<div class="wrap"><div class="inner">{body}</div></div><div class="foot">dhamuchakonline.github.io</div></body></html>'
+    return f'<!doctype html><html><head><meta charset=utf-8><style>{CSS}{CHARCSS if (CHAR and k not in ('title','end')) else ''}</style></head><body>{deco}{top}<div class="wrap"><div class="inner">{body}</div></div><div class="foot">dhamuchakonline.github.io</div></body></html>'
 
 def run(cmd):
     r = subprocess.run(cmd, capture_output=True, text=True)
@@ -194,6 +198,7 @@ with sync_playwright() as p:
         pg.evaluate("""() => { const w = document.querySelector('.wrap'), i = document.querySelector('.inner');
           let z = 1; while (i.scrollHeight * z > w.clientHeight && z > 0.5) { z -= 0.04; i.style.zoom = z; } }""")
         sc_ = SCENES[pt["i"]]
+        pt["items"] = pg.evaluate(ITEMS_JS) if (CHAR and sc_["kind"] not in ("title", "end")) else []
         if sc_["kind"] == "anim":
             secs = ANIMS[sc_["anim"]][1]; nfr = int(secs * 10)
             for k_ in range(nfr + 1):
@@ -227,6 +232,7 @@ print(f"words {_W} pauses {_P:.0f}s sec/word {_spw:.3f} length_scale {_scale:.2f
 CFG = SynthesisConfig(length_scale=_scale)
 lst = []
 total = 0
+TL = []
 for n, pt in enumerate(parts):
     mp3, scene = OUT / f"a{n:03d}.mp3", OUT / f"v{n:03d}.mp4"
     wav = OUT / f"a{n:03d}.wav"
@@ -244,7 +250,15 @@ for n, pt in enumerate(parts):
         else:
             raise SystemExit("tts failed")
     mp3 = wav
-    d = dur(mp3) + pt["pause"] + 0.4
+    _alen = dur(mp3)
+    d = _alen + pt["pause"] + 0.4
+    if CHAR:
+        sys.path.insert(0, "/home/claude/dco/_pipeline"); import char_overlay as _co
+        _m = _co.map_sentences(pt["say"], pt["items"]) if pt["items"] else []
+        _tw = sum(w for w, _ in _m) or 1; _c = 0; _ss = []
+        for w, ix in _m:
+            _ss.append(dict(t0=_alen * _c / _tw, t1=_alen * (_c + w) / _tw, idx=ix)); _c += w
+        TL.append(dict(start=total, dur=d, audio=_alen, kind=SCENES[pt["i"]]["kind"], items=pt["items"], sents=_ss))
     total += d
     if not scene.exists():
         tmp = OUT / f"tmp_{n:03d}.mp4"
@@ -265,6 +279,11 @@ final = Path(f"/home/claude/videos/{name}.mp4")
 run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(OUT / "list.txt"), "-c", "copy", "-movflags", "+faststart", str(final)])
 print(f"done {final} {total/60:.1f} min, {final.stat().st_size/1e6:.1f} MB")
 small = Path(f"/home/claude/videos/{name}_web.mp4")
-run(["ffmpeg", "-y", "-v", "error", "-i", str(final), "-c:v", "libx264", "-crf", ("30" if name.startswith(("c9", "c11", "c12")) else "28"), "-preset", "veryfast", "-tune", "stillimage",
+if CHAR:
+    (OUT / "timeline.json").write_text(json.dumps(TL, ensure_ascii=False))
+    _hi = name.startswith(("c9", "c11", "c12"))
+    _co.make(final, TL, small, "30" if _hi else "28", "40k" if _hi else "48k")
+else:
+  run(["ffmpeg", "-y", "-v", "error", "-i", str(final), "-c:v", "libx264", "-crf", ("30" if name.startswith(("c9", "c11", "c12")) else "28"), "-preset", "veryfast", "-tune", "stillimage",
      "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", ("40k" if name.startswith(("c9", "c11", "c12")) else "48k"), "-ac", "1", "-movflags", "+faststart", str(small)])
 print(f"web {small} {small.stat().st_size/1e6:.1f} MB")
