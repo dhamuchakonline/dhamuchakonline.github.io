@@ -4,6 +4,14 @@
   let lang = "hi";
   try { lang = localStorage.getItem(KEY) || "hi"; } catch (e) {}
   const D = {
+"✨ इस साइट पर आपको क्या-क्या मिलेगा?":"✨ What will you get on this site?",
+"🎬 हर अध्याय की वीडियो क्लास":"🎬 Video class for every chapter","कक्षा 9–12 · सभी विषय · आसान भाषा में":"Classes 9–12 · all subjects · in simple language",
+"📄 हर चैप्टर की PDF":"📄 PDF for every chapter","इंडेक्स जैसे साफ़ नोट्स, रंगीन और प्रिंट योग्य":"Clean index-style notes, colourful and printable",
+"📝 अभ्यास प्रश्न और सार":"📝 Practice questions & summary","परीक्षा की तैयारी के लिए":"For exam preparation",
+"🧠 हर चैप्टर का क्विज़":"🧠 Quiz for every chapter","खुद को जाँचें, तुरंत नतीजा":"Test yourself, instant result",
+"🆓 100% फ्री":"🆓 100% Free","कोई फ़ीस नहीं, कोई छिपा खर्च नहीं":"No fees, no hidden cost",
+"📱 मोबाइल पर कभी भी":"📱 Anytime on mobile","जहाँ छोड़ा था, वहीं से आगे शुरू":"Continue right where you left off",
+"🌐 भाषा / Language:":"🌐 भाषा / Language:","🌐 हिन्दी / English":"🌐 Hindi / English","ऊपर के बटन से भाषा बदलें":"Change language with the button above",
 "उत्क्रमित उच्च माध्यमिक विद्यालय, धामुचक":"Upgraded Higher Secondary School, Dhamuchak",
 "उत्क्रमित उच्च माध्यमिक (+2) विद्यालय, धामुचक":"Upgraded Higher Secondary (+2) School, Dhamuchak",
 "स्मार्ट क्लासरूम — उत्क्रमित उच्च माध्यमिक विद्यालय, धामुचक":"Smart Classroom — Upgraded Higher Secondary School, Dhamuchak",
@@ -109,6 +117,7 @@
   const orig = new WeakMap();
   function node(n) {
     if (n.nodeType === 3) {
+      if (n.parentNode && n.parentNode.closest && n.parentNode.closest(".langsw")) return;
       const o = n.__o !== undefined ? n.__o : n.nodeValue;
       if (n.__o === undefined && !reD.test(o)) return;
       if (n.__o !== undefined && n.__t !== n.nodeValue) { n.__o = n.nodeValue; }   // पाठ बदल गया
@@ -130,21 +139,19 @@
   function run(root) { if (busy) return; busy = true; try { node(root || document.body); } finally { busy = false; } }
   const mo = new MutationObserver((ms) => {
     if (busy) return; busy = true;
-    try { for (const m of ms) { if (m.type === "characterData") node(m.target); else for (const n of m.addedNodes) node(n); if (m.type === "attributes") node(m.target); } }
+    try { mark(); for (const m of ms) { if (m.type === "characterData") node(m.target); else for (const n of m.addedNodes) node(n); if (m.type === "attributes") node(m.target); } }
     finally { busy = false; }
   });
+  function mark() { document.querySelectorAll(".langsw button").forEach((b) => b.classList.toggle("on", b.dataset.l === lang)); }
   function setLang(l) {
     lang = l; try { localStorage.setItem(KEY, l); } catch (e) {}
     document.documentElement.lang = l === "en" ? "en" : "hi";
     run(); document.title = l === "en" ? T(document.title) : (document.__ot || document.title);
-    const b = document.getElementById("langBtn"); if (b) b.textContent = l === "en" ? "हिन्दी" : "English";
+    mark();
   }
   function init() {
     document.__ot = document.title;
-    const b = document.createElement("button"); b.id = "langBtn"; b.type = "button"; b.setAttribute("aria-label", "Language");
-    b.textContent = lang === "en" ? "हिन्दी" : "English";
-    b.onclick = () => setLang(lang === "en" ? "hi" : "en");
-    document.body.appendChild(b);
+    document.addEventListener("click", (e) => { const t = e.target.closest && e.target.closest(".langsw button"); if (t) setLang(t.dataset.l); });
     mo.observe(document.body, { childList: true, subtree: true, characterData: true });
     fetch("chapters.json").then((r) => r.json()).then((d) => { d.forEach((c) => { if (c.title && c.title_en) titles[c.title] = c.title_en; }); if (lang === "en") run(); }).catch(() => {});
     import("./config.js").then((m) => { const all = (g) => (Array.isArray(g) ? g : Object.values(g || {})).flat(Infinity); const add = (x) => { if (x && x.name && x.en && reD.test(x.name)) subj[x.name] = x.en; };

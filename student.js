@@ -369,7 +369,7 @@ function capName(v) { return String(v).replace(/\s+/g, " ").replace(/(^|\s)([a-z
 function header(showBack) {
   return `<header class="top"><div class="top-in">
     <div class="brand"><div class="brand-row"><img class="logo blogo" src="bihar-shiksha.png" alt="शिक्षा विभाग, बिहार सरकार"><div class="school">${esc(SCHOOL_NAME)}</div><img class="logo blogo blogo2" src="bihar-shiksha.png" alt="" aria-hidden="true"></div></div>
-  </div>${ticker()}<div class="clockbar" id="clockbar">${clockText()}</div></header>
+  </div>${ticker()}<div class="clockbar" id="clockbar">${clockText()}</div><div class="langsw" role="group" aria-label="Language"><span>🌐 भाषा / Language:</span><button type="button" data-l="hi">हिन्दी</button><button type="button" data-l="en">English</button></div></header>
   ${DEMO ? `<div class="demo">डेमो मोड — Firebase जोड़ने पर असली साइट चालू होगी</div>` : ""}`;
 }
 function actrow(showBack) {
@@ -435,7 +435,16 @@ function loginView(msg = "") {
       <img class="hero-logo" src="bihar-shiksha.png" alt="">
       <span class="hero-badge">🎓 100% फ्री · कक्षा 9–12</span>
       <h3 class="hero-t">घर बैठे पढ़ाई,<br>अपने स्कूल के साथ</h3>
-      <ul class="hero-f"><li>🎬 हर अध्याय की वीडियो क्लास</li><li>📝 अभ्यास प्रश्न और सार</li><li>📄 हर चैप्टर की PDF (इंडेक्स जैसी नोट्स)</li><li>📱 मोबाइल पर कभी भी</li></ul>
+      <div class="hero-h">✨ इस साइट पर आपको क्या-क्या मिलेगा?</div>
+      <ul class="hero-f">
+        <li><b>🎬 हर अध्याय की वीडियो क्लास</b><small>कक्षा 9–12 · सभी विषय · आसान भाषा में</small></li>
+        <li><b>📄 हर चैप्टर की PDF</b><small>इंडेक्स जैसे साफ़ नोट्स, रंगीन और प्रिंट योग्य</small></li>
+        <li><b>📝 अभ्यास प्रश्न और सार</b><small>परीक्षा की तैयारी के लिए</small></li>
+        <li><b>🧠 हर चैप्टर का क्विज़</b><small>खुद को जाँचें, तुरंत नतीजा</small></li>
+        <li><b>🆓 100% फ्री</b><small>कोई फ़ीस नहीं, कोई छिपा खर्च नहीं</small></li>
+        <li><b>📱 मोबाइल पर कभी भी</b><small>जहाँ छोड़ा था, वहीं से आगे शुरू</small></li>
+        <li><b>🌐 हिन्दी / English</b><small>ऊपर के बटन से भाषा बदलें</small></li>
+      </ul>
       <div class="hero-go"><span class="go-side">लॉगिन यहाँ करें <b class="hand">👉</b></span><span class="go-down">लॉगिन नीचे करें <b class="hand">👇</b></span></div>
     </div>
   </section>
