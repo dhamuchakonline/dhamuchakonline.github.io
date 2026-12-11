@@ -28,7 +28,7 @@
 "अपना संकाय (Stream) चुनें":"Choose your stream","— विषय चुनें और वीडियो देखें":"— choose a subject and watch videos",
 "कोई भी चैप्टर खोजें…":"Search any chapter…","कुछ नहीं मिला 🤔 दूसरा शब्द लिखकर देखो":"Nothing found 🤔 try another word",
 "डार्क / लाइट मोड":"Dark / Light mode","जहाँ छोड़ा था वहीं से शुरू करो":"Continue from where you left","पिछली बार यहाँ थे ·":"Last time you were at ·",
-"वीडियो चलाएँ":"Play video","वीडियो प्ले करें":"Play video","▶ वीडियो":"▶ Video","📝 नोट्स":"📝 Notes","📝 अभ्यास प्रश्न और सार":"📝 Practice questions & summary",
+"वीडियो चलाएँ":"Play video","वीडियो प्ले करें":"Play video","▶ वीडियो":"▶ Video","📝 नोट्स":"📝 Notes","📄 हर चैप्टर की PDF (इंडेक्स जैसी नोट्स)":"📄 PDF of every chapter (index-style notes)","📝 अभ्यास प्रश्न और सार":"📝 Practice questions & summary",
 "✓ पूरा":"✓ Done","✓ पूरा हुआ":"✓ Completed","📄 PDF डाउनलोड करें":"📄 Download PDF","जवाब देखें 👀":"Show answer 👀",
 "🧠 आज का सवाल":"🧠 Question of the day","💡 आज का विचार":"💡 Thought of the day","आज का संदेश":"Today's message","पंकज सर":"Pankaj Sir",
 "(प्रधानाध्यापक) ·":"(Headmaster) ·","🏫 प्रस्तुति:":"🏫 Presented by:","अपने स्कूल के साथ":"With your school","घर बैठे पढ़ाई,":"Study from home,",
