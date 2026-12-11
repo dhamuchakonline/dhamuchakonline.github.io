@@ -69,12 +69,16 @@ elif cls == "12" and subject in ("physics", "chemistry", "biology", "maths"):
     vrepo = H / "class-12"
 elif cls == "12" and subject in ("computer", "multimedia", "yoga"):
     vrepo = H / "class-12-b"
+elif cls == "12":
+    POOL12 = ("class-12", "class-12-b", "class-11-c")   # 12 कला/वाणिज्य/भाषा: मुख्य repo भर गया (≈940 MB), इसलिए इनमें
+    same = next((r for r in POOL12 if oldvid.startswith(f"/{r}/")), None)
+    vrepo = H / same if same else min((H / r for r in POOL12 if (H / r).exists()), key=mb)
 else:
     vrepo = None
 if vrepo is not None and not vrepo.exists():
     raise SystemExit(f"repo {vrepo} clone नहीं है")
 if vrepo is not None:
-    vrel = f"{subject}/ch{number:02d}.mp4"
+    vrel = (f"c12_{subject}" if cls == "12" and vrepo.name == "class-11-c" else subject) + f"/ch{number:02d}.mp4"
     (vrepo / vrel).parent.mkdir(parents=True, exist_ok=True)
     shutil.copy(web, vrepo / vrel)
     rel = f"/{vrepo.name}/{vrel}"
