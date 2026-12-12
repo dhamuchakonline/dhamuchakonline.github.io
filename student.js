@@ -263,8 +263,8 @@ async function startQuiz({ cls, c, next, onNext }) {
 
 
 // ---------- English Test Series + Word Meaning (हर पेज पर प्रचार) ----------
-const ENG_TEST = "https://claude.ai/artifact/9VjiNXWxH3iU165ENJsCb7";
-const ENG_VOCAB = "https://claude.ai/artifact/MLoVVZRV7DLbWEiyejYRTv";
+const ENG_TEST = "https://enguhsdhamuchak.netlify.app";
+const ENG_VOCAB = "https://vocabuhsdhamuchak.netlify.app";
 const engPromo = () => `<section class="engpromo"><div class="ep-h">📘 English सीखें — बिल्कुल फ्री</div>
   <a class="ep-btn ep-t" href="${ENG_TEST}" target="_blank" rel="noopener"><span class="ep-i">📝</span><span class="ep-x"><b>English Test Series</b><small>कक्षा 9–12 · चैप्टर के टेस्ट, ग्रामर, पुराने बोर्ड प्रश्न</small></span><span class="ep-go">Click Here ›</span></a>
   <a class="ep-btn ep-v" href="${ENG_VOCAB}" target="_blank" rel="noopener"><span class="ep-i">📖</span><span class="ep-x"><b>English Word Meaning</b><small>Vocabulary — शब्दों के अर्थ आसान भाषा में</small></span><span class="ep-go">Click Here ›</span></a>
