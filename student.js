@@ -261,6 +261,17 @@ async function startQuiz({ cls, c, next, onNext }) {
   show();
 }
 
+
+// ---------- English Test Series + Word Meaning (हर पेज पर प्रचार) ----------
+const ENG_TEST = "https://claude.ai/artifact/9VjiNXWxH3iU165ENJsCb7";
+const ENG_VOCAB = "https://claude.ai/artifact/MLoVVZRV7DLbWEiyejYRTv";
+const engPromo = () => `<section class="engpromo"><div class="ep-h">📘 English सीखें — बिल्कुल फ्री</div>
+  <a class="ep-btn ep-t" href="${ENG_TEST}" target="_blank" rel="noopener"><span class="ep-i">📝</span><span class="ep-x"><b>English Test Series</b><small>कक्षा 9–12 · चैप्टर के टेस्ट, ग्रामर, पुराने बोर्ड प्रश्न</small></span><span class="ep-go">Click Here ›</span></a>
+  <a class="ep-btn ep-v" href="${ENG_VOCAB}" target="_blank" rel="noopener"><span class="ep-i">📖</span><span class="ep-x"><b>English Word Meaning</b><small>Vocabulary — शब्दों के अर्थ आसान भाषा में</small></span><span class="ep-go">Click Here ›</span></a>
+  <p class="ep-n">अगर ऊपर के बटन से न खुले, तो नीचे का लिंक कॉपी करके ब्राउज़र में पेस्ट करें:</p>
+  <div class="ep-u"><span>Test Series:</span> <code>${ENG_TEST}</code></div>
+  <div class="ep-u"><span>Word Meaning:</span> <code>${ENG_VOCAB}</code></div></section>`;
+
 // ---------- वेबसाइट बनाने वाले का कार्ड ----------
 const devCard = () => `<div class="devcard"><div class="dv-av">👨‍🏫</div><div class="dv-t">
   <small>Website Created &amp; Managed by:</small><b>Ankush Sir</b><span>English Teacher · UHS Dhamuchak</span>
@@ -407,7 +418,7 @@ function visitorStats() {
 
 function render(html, showBack = true) {
   clearInterval(wmTimer);
-  app.innerHTML = header(showBack) + `<main class="wrap">${actrow(showBack)}${html}</main>${showBack ? `<footer class="sitefoot">${devCard()}<div class="copyr"><span>©</span> कॉपीराइट उत्क्रमित उच्च माध्यमिक विद्यालय, धामुचक <i>•</i> सर्वाधिकार सुरक्षित</div></footer>` : ""}`;
+  app.innerHTML = header(showBack) + `<main class="wrap">${actrow(showBack)}${html}</main>${showBack ? `<footer class="sitefoot">${engPromo()}${devCard()}<div class="copyr"><span>©</span> कॉपीराइट उत्क्रमित उच्च माध्यमिक विद्यालय, धामुचक <i>•</i> सर्वाधिकार सुरक्षित</div></footer>` : ""}`;
   const lo = document.getElementById("logout");
   if (lo) lo.onclick = doLogout;
   app.querySelectorAll("[data-logout]").forEach((b) => (b.onclick = doLogout));
@@ -464,7 +475,7 @@ function loginView(msg = "") {
     <div class="sir"><div class="av">👨‍🏫</div><p><b>पंकज सर</b> (प्रधानाध्यापक) · <small>आज का संदेश</small><br>${esc(hmLine())}</p></div>
     ${DEMO ? `<p class="hint">डेमो के लिए: कोई भी नाम, कोई भी कक्षा, UDISE कोड 10010203040<br><a href="teacher.html">→ टीचर पैनल का डेमो देखें</a></p>` : ""}
   </section></div>
-  <p class="credit">🏫 प्रस्तुति: <b>उत्क्रमित उच्च माध्यमिक विद्यालय, धामुचक</b></p>${devCard()}
+  ${engPromo()}<p class="credit">🏫 प्रस्तुति: <b>उत्क्रमित उच्च माध्यमिक विद्यालय, धामुचक</b></p>${devCard()}
   <div class="visfoot" id="visfoot"><div class="vf-row"><span class="vf-i"><b id="vOn">–</b><small>Online Now</small></span><span class="vf-i"><b id="vTot">–</b><small>Total Visitors</small></span></div>
   <div class="vf-c">📧 Contact: <a href="mailto:uhsdhamuchak2000@gmail.com">uhsdhamuchak2000@gmail.com</a></div></div>`, false);
   visitorStats();
@@ -539,7 +550,7 @@ async function subjectsView(cls, stream, isHome = false) {
       <div class="t">${esc(s.name)}</div><div class="en">${esc(s.en)}</div><div class="c">${countLabel(n)}</div>
       ${n ? `<div class="bar"><i style="width:${p}%"></i></div><div class="pc"><span>${d}/${n} पूरे</span><span>${p >= 100 ? "✓ पूरा" : p + "%"}</span></div>` : ""}</a>`;
   };
-  render(`${isHome ? (FEST ? `<div class="festban">${FEST.ic} ${esc(FEST.txt)} ${FEST.ic}</div>` : "") + continueCard(list) + greet(list) + dailyCard() + searchBox() : `<div class="crumb">कक्षा ${esc(cls)}${st ? " › " + st.name + " (" + st.en + ")" : ""}</div>`}
+  render(`${isHome ? (FEST ? `<div class="festban">${FEST.ic} ${esc(FEST.txt)} ${FEST.ic}</div>` : "") + continueCard(list) + greet(list) + dailyCard() + searchBox() + engPromo() : `<div class="crumb">कक्षा ${esc(cls)}${st ? " › " + st.name + " (" + st.en + ")" : ""}</div>`}
   <h2>🎬 वीडियो क्लास <span class="h2s">— विषय चुनें और वीडियो देखें</span></h2>
   ${subjectGroups(cls, stream).map((g) => `<h3 class="gtitle">${esc(g.title)}</h3>
     <div class="grid">${g.items.map(tile).join("")}</div>`).join("")}

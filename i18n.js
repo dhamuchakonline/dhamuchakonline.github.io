@@ -4,7 +4,7 @@
   let lang = "hi";
   try { lang = localStorage.getItem(KEY) || "hi"; } catch (e) {}
   const D = {
-"✨ इस साइट पर आपको क्या-क्या मिलेगा?":"✨ What will you get on this site?",
+"📘 English सीखें — बिल्कुल फ्री":"📘 Learn English — completely free","कक्षा 9–12 · चैप्टर के टेस्ट, ग्रामर, पुराने बोर्ड प्रश्न":"Class 9–12 · chapter tests, grammar, old board questions","Vocabulary — शब्दों के अर्थ आसान भाषा में":"Vocabulary — word meanings in simple language","अगर ऊपर के बटन से न खुले, तो नीचे का लिंक कॉपी करके ब्राउज़र में पेस्ट करें:":"If the button above does not open, copy the link below and paste it in your browser:","✨ इस साइट पर आपको क्या-क्या मिलेगा?":"✨ What will you get on this site?",
 "🎬 हर अध्याय की वीडियो क्लास":"🎬 Video class for every chapter","कक्षा 9–12 · सभी विषय · आसान भाषा में":"Classes 9–12 · all subjects · in simple language",
 "📄 हर चैप्टर की PDF":"📄 PDF for every chapter","इंडेक्स जैसे साफ़ नोट्स, रंगीन और प्रिंट योग्य":"Clean index-style notes, colourful and printable",
 "📝 अभ्यास प्रश्न और सार":"📝 Practice questions & summary","परीक्षा की तैयारी के लिए":"For exam preparation",
