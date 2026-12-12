@@ -15,9 +15,16 @@ frames_only = "--frames-only" in sys.argv
 mod = importlib.import_module(name)
 META, SCENES = mod.META, mod.S
 OUT = Path(f"/home/claude/videos/out_{name}")
-if OUT.exists() and not (OUT / ".piper2").exists():
-    shutil.rmtree(OUT)  # old gTTS audio/video: rebuild with Piper
-OUT.mkdir(exist_ok=True); (OUT / ".piper2").write_text("1")
+KOK = os.path.exists(os.environ.get("KOKORO_FLAG", "/home/claude/videos/voices/KOKORO_ON")) and not mod.META.get("voice")
+_mk = ".kok" if KOK else ".piper2"
+if OUT.exists() and not (OUT / _mk).exists():
+    shutil.rmtree(OUT)  # आवाज़ बदली: पुरानी ऑडियो/वीडियो दोबारा बनेगी
+OUT.mkdir(exist_ok=True); (OUT / _mk).write_text("1")
+if KOK:
+    from kokoro_onnx import Kokoro
+    import numpy as _np, soundfile as _sf
+    _K = Kokoro("/home/claude/kk/kokoro-v1.0.onnx", "/home/claude/kk/voices-v1.0.bin")
+    _KV = open(os.environ.get("KOKORO_FLAG", "/home/claude/videos/voices/KOKORO_ON")).read().strip() or "hf_alpha"
 _vn = "pratham" if (sum(map(ord, name)) % 2 == 0) else "rohan"
 # META["voice"] = "ur_fasih" | "ar_kareem" | "fa_amir" | "bn_google" (उर्दू/अरबी/फ़ारसी/बांग्ला); नहीं दिया तो हिंदी आवाज़
 if META.get("voice"):
@@ -240,7 +247,15 @@ for n, pt in enumerate(parts):
         for t in range(6):
             try:
                 raw = OUT / f"r{n:03d}.wav"
-                with wave.open(str(raw), "wb") as wf:
+                if KOK:
+                    _parts = [x.strip() for x in re.split(r"(?<=[।?!])", pt["say"]) if x.strip()]
+                    _aud = []
+                    for _x in _parts:
+                        _a, _sr = _K.create(_x, voice=_KV, speed=1.0, lang="hi")
+                        _aud += [_a, _np.zeros(int(_sr * 0.22), dtype=_a.dtype)]
+                    _sf.write(str(raw), _np.concatenate(_aud), _sr)
+                else:
+                  with wave.open(str(raw), "wb") as wf:
                     VOICE.synthesize_wav(pt["say"], wf, CFG)
                 run(["ffmpeg", "-y", "-v", "error", "-i", str(raw), "-ar", "44100", "-ac", "1", str(wav)]); break
             except (Exception, SystemExit) as e:
