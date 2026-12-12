@@ -78,7 +78,8 @@ def map_sentences(say, items):
 
 def make(final, timeline, out, crf="28", abr="48k"):
     tl = json.loads(Path(timeline).read_text()) if not isinstance(timeline, list) else timeline
-    pk = Pack()
+    _wf = HERE / "char" / "who"
+    pk = Pack(_wf.read_text().strip() if _wf.exists() else "male")
     # आवाज़ का उतार-चढ़ाव (मुँह के लिए)
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(final), "-vn", "-ac", "1", "-ar", "16000", "-f", "s16le", "-"], capture_output=True).stdout
     a = np.frombuffer(raw, np.int16).astype(np.float32); sp = 16000 // FR
