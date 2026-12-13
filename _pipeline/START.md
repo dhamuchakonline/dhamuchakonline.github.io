@@ -160,3 +160,14 @@
 - पुराने स्लॉट 5–13 अब साइट पर अध्याय 6–14 दिखते हैं (`publish.py` में `disp`)। id/फ़ाइल नाम वही रहे।
 - स्क्रिप्ट 4–13 में अध्याय नंबर और "अगली क्लास" वाली लाइन ठीक की; इन्हें दोबारा बनाने को कतार में डाला (पुराने वीडियो में अभी पुराना नंबर है)।
 - मॉनिटर स्क्रिप्ट /tmp/mon.sh से पुराने mp4 मिटाने वाली लाइन हटाई (वह बने हुए वीडियो मिटा देती थी)।
+
+## 13 दिसंबर शाम — हैंडओवर (नई आवाज़ + महिला शिक्षिका से सारे वीडियो दोबारा बनाना)
+- सर का आदेश: **क्लास 9 से 12 तक सारे वीडियो** Kokoro आवाज़ `hf_alpha` और महिला शिक्षिका के साथ दोबारा बनें। सर को हर बार पूछना/बोलना न पड़े; अपने-आप चले।
+- कतार: `_pipeline/pending_jobs.txt` (793 पंक्तियाँ `नाम विषय-कुंजी नंबर`, क्लास 9→12 क्रम; सबसे आगे c9_math, c9_sci)। इसे `/home/claude/videos/jobs.txt` में कॉपी करो। पहले से बने (log में "EXIT 0") वर्कर खुद छोड़ देता है।
+- अब तक दोबारा बने: क्लास 9 — computer 8, dance 6, eng 10; क्लास 10 — लगभग 91 (SST आदि); क्लास 11 — 1; क्लास 12 — 0। बाकी सब पर अभी पुरानी पुरुष आवाज़ है।
+- सेटअप (नई मशीन पर): (1) `pip install --break-system-packages kokoro-onnx soundfile`; (2) Kokoro मॉडल `/home/claude/kk/kokoro-v1.0.onnx` (325 MB) और `voices-v1.0.bin` (28 MB) GitHub releases (thewh1teagle/kokoro-onnx, model-files-v1.0) से — सर पहले इसकी अनुमति दे चुके हैं; (3) `mkdir -p /home/claude/videos/voices; echo hf_alpha > /home/claude/videos/voices/KOKORO_ON`; (4) `echo female > /home/claude/dco/_pipeline/char/who`; (5) `_pipeline/build.py` को `/home/claude/videos/` में कॉपी; (6) scripts को `/home/claude/videos/scripts/` में; `worker.sh`, `phase2.sh`, `cleanup.sh`, run.sh भी `_pipeline/` या `/home/claude/videos/` से। (7) class-* repos clone (publish.py के लिए)।
+- वर्कर: `cd /home/claude/videos; rm -f jobs.stop; for k in 1 2 3; do PYTHONPATH=/home/claude/videos/scripts setsid nohup bash worker.sh >/dev/null 2>&1 </dev/null & done; (setsid nohup ./phase2.sh >/tmp/phase2.log 2>&1 </dev/null &)`। फिर ~590 सेकंड के `sleep` वाले foreground loop से सेशन जागा रखो (वरना मशीन बंद होकर वर्कर मर जाते हैं)।
+- मशीन में सिर्फ़ 2 CPU; 3 वर्कर से ज़्यादा न चलाओ। हर वीडियो ~20–25 मिनट। डिस्क 6 GB से कम हो तो `cleanup.sh` चलाओ।
+- सर की शिकायतें: बाक़ी वीडियो में अब भी पुरुष आवाज़ है; काम बार-बार रुका। इसलिए पहले क्लास 9 पूरी करो, और सर को हर बार साफ़ आँकड़े दो (कितने बने/कितने बाक़ी) — बढ़ा-चढ़ाकर मत बताओ।
+- रुका हुआ (सर ने कहा "बाद में"): संस्कृत, मैथिली, उर्दू की अन्य क्लास की चैप्टर-सूचियाँ।
+- साइट: login/home/footer में English Test Series (https://enguhsdhamuchak.netlify.app) और Word Meaning (https://vocabuhsdhamuchak.netlify.app) के "Click Here" बॉक्स लग चुके हैं।
