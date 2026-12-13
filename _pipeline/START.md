@@ -171,3 +171,8 @@
 - सर की शिकायतें: बाक़ी वीडियो में अब भी पुरुष आवाज़ है; काम बार-बार रुका। इसलिए पहले क्लास 9 पूरी करो, और सर को हर बार साफ़ आँकड़े दो (कितने बने/कितने बाक़ी) — बढ़ा-चढ़ाकर मत बताओ।
 - रुका हुआ (सर ने कहा "बाद में"): संस्कृत, मैथिली, उर्दू की अन्य क्लास की चैप्टर-सूचियाँ।
 - साइट: login/home/footer में English Test Series (https://enguhsdhamuchak.netlify.app) और Word Meaning (https://vocabuhsdhamuchak.netlify.app) के "Click Here" बॉक्स लग चुके हैं।
+
+## 13 दिसंबर रात — प्रगति (21:50)
+- नई आवाज़ + महिला शिक्षिका वाले बन चुके (दोबारा न बनाएँ): c9_math_ch10 c9_math_ch12 c9_math_ch13 c9_math_ch14 c9_math_ch2 c9_math_ch3 c9_math_ch4 c9_math_ch7 c9_math_ch8 c9_math_ch9 c9_sci_ch11 c9_sci_ch12 c9_sci_ch13 c9_sci_ch2 c9_sci_ch3 c9_sci_ch4 c9_sci_ch7 c9_sci_ch9 
+- रोके हुए: फ़ोटो गायब वाले 192 (img/ में फ़ाइलें नहीं; repo में भी नहीं) और उर्दू 29 (piper ur आवाज़ नहीं)। सूची: scripts की img फ़ाइलें और _urdu_ नाम से छाँटें।
+- चलाते समय build.py की /home/claude/videos वाली कॉपी में Kokoro चालू होने पर piper आवाज़ लोड करना बंद किया गया है।
