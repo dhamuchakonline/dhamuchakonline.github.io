@@ -4966,7 +4966,12 @@
     "u": "/class-9/pdfimg/c10_maths_03_1.jpg",
     "c": "कैलकुलेटर · फ़ोटो: PxHere (CC0)"
    }
-  ]
+  ],
+  "extra": {
+   "title": "रिवीज़न वीडियो: रैखिक और द्विघात समीकरण (अध्याय 3 व 4)",
+   "video": "/class-10-c/revision/maths_algebra.mp4"
+  },
+  "speed": 1
  },
  {
   "id": "c10_maths_04",
@@ -4983,7 +4988,12 @@
     "u": "/class-9/pdfimg/c10_maths_04_1.jpg",
     "c": "मेहराब · फ़ोटो: PxHere (CC0)"
    }
-  ]
+  ],
+  "extra": {
+   "title": "रिवीज़न वीडियो: रैखिक और द्विघात समीकरण (अध्याय 3 व 4)",
+   "video": "/class-10-c/revision/maths_algebra.mp4"
+  },
+  "speed": 1
  },
  {
   "id": "c10_maths_05",
