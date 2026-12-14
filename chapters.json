@@ -5025,7 +5025,8 @@
   "extra": {
    "title": "रिवीज़न वीडियो: त्रिभुज और वृत्त (अध्याय 6 व 10)",
    "video": "/class-10-c/revision/maths_geometry.mp4"
-  }
+  },
+  "speed": 1
  },
  {
   "id": "c10_maths_07",
@@ -5057,7 +5058,8 @@
   "extra": {
    "title": "रिवीज़न वीडियो: त्रिकोणमिति (अध्याय 8 व 9)",
    "video": "/class-10-c/revision/maths_trig.mp4"
-  }
+  },
+  "speed": 1
  },
  {
   "id": "c10_maths_09",
@@ -5078,7 +5080,8 @@
   "extra": {
    "title": "रिवीज़न वीडियो: त्रिकोणमिति (अध्याय 8 व 9)",
    "video": "/class-10-c/revision/maths_trig.mp4"
-  }
+  },
+  "speed": 1
  },
  {
   "id": "c10_maths_10",
@@ -5103,7 +5106,8 @@
   "extra": {
    "title": "रिवीज़न वीडियो: त्रिभुज और वृत्त (अध्याय 6 व 10)",
    "video": "/class-10-c/revision/maths_geometry.mp4"
-  }
+  },
+  "speed": 1
  },
  {
   "id": "c10_maths_11",

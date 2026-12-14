@@ -725,7 +725,8 @@ async function chapterView(cls, stream, sid, id) {
     const setR = (r) => { vid.playbackRate = r; sb.querySelectorAll("button").forEach((b) => b.classList.toggle("on", +b.dataset.r === r)); };
     sb.querySelectorAll("button").forEach((b) => (b.onclick = () => setR(+b.dataset.r)));
     const r0 = +c.speed || 1.25; // सर के भेजे वीडियो 1x पर
-    setR(r0); vid.addEventListener("loadedmetadata", () => setR(r0));
+    vid.defaultPlaybackRate = r0; setR(r0); vid.addEventListener("loadedmetadata", () => setR(r0));
+    vid.addEventListener("play", () => setR(r0), { once: true }); // कुछ फ़ोन चलते समय रफ़्तार बदल देते हैं
     vid.addEventListener("ratechange", () => sb.querySelectorAll("button").forEach((b) => b.classList.toggle("on", +b.dataset.r === vid.playbackRate)));
     // वीडियो चलते ही ऊपर की चलती पट्टी हट जाए, रुकने पर लौट आए
     document.body.classList.add("vplay"); // वीडियो वाला पन्ना खुलते ही पट्टी हट जाए, पॉज़/प्ले पर ऊपर-नीचे न हो
