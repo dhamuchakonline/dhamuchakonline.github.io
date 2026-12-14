@@ -6,6 +6,7 @@ import importlib, json, re, shutil, subprocess, sys
 from pathlib import Path
 
 name, subject, number = sys.argv[1], sys.argv[2], int(sys.argv[3])
+subject = dict(eng="english", hin="hindi", san="sanskrit", sci="science", sst="social", math="maths", bio="biology", bus="business", chem="chemistry", eco="economics", geo="geography", his="history", phy="physics", pol="polsci").get(subject, subject)  # साइट वाले विषय-नाम
 mod = importlib.import_module(name)
 M, S = mod.META, mod.S
 cls = re.sub(r"\D", "", M["cls"])
@@ -127,3 +128,4 @@ print(f"published {cid}: {round(dur/60)} min · total videos {size:.0f} MB")
 # जगह बचाने के लिए कच्ची फ़ाइलें हटाओ
 shutil.rmtree(Path(f"/home/claude/videos/out_{name}"), ignore_errors=True)
 Path(f"/home/claude/videos/{name}.mp4").unlink(missing_ok=True)
+web.unlink(missing_ok=True)
