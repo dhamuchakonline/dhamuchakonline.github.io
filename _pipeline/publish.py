@@ -102,6 +102,7 @@ disp = number
 if str(cls) == "10" and subject == "science": disp = {14: 5, 13: 15, 15: 14, 16: 16}.get(number) or (number + 1 if number >= 5 else number)
 entry = {"id": cid, "class": cls, "subject": subject, "number": disp, "title": M["title"], "title_en": M["title_en"],
          "video": rel, "minutes": round(dur / 60), "notes": old["notes"] if old and old.get("keep_notes") else notes}
+if old and old.get("extra"): entry["extra"] = old["extra"]   # सर का भेजा रिवीज़न वीडियो
 if old and old.get("pics"): entry["pics"] = old["pics"]   # PDF के फ़ोटो (tools/pics.py बनाता है)
 data = [x for x in data if x["id"] != cid] + [entry]
 data.sort(key=lambda x: (int(x["class"]), x["subject"], x["number"]))
