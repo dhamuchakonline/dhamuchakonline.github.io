@@ -441,22 +441,14 @@ const schoolPic = (small) => `<figure class="schoolpic${small ? " sm" : ""}"><im
 function loginView(msg = "") {
   render(`<div class="login-wrap">
   ${schoolPic()}
-  <section class="hero">
-    <div class="hero-in">
-      <img class="hero-logo" src="bihar-shiksha.png" alt="">
-      <span class="hero-badge">🎓 100% फ्री · कक्षा 9–12</span>
-      <h3 class="hero-t">घर बैठे पढ़ाई,<br>अपने स्कूल के साथ</h3>
-      <div class="hero-h">✨ इस साइट पर आपको क्या-क्या मिलेगा?</div>
-      <ul class="hero-f">
-        <li><b>🎬 हर अध्याय की वीडियो क्लास</b><small>कक्षा 9–12 · सभी विषय · आसान भाषा में</small></li>
-        <li><b>📄 हर चैप्टर की PDF</b><small>इंडेक्स जैसे साफ़ नोट्स, रंगीन और प्रिंट योग्य</small></li>
-        <li><b>📝 अभ्यास प्रश्न और सार</b><small>परीक्षा की तैयारी के लिए</small></li>
-        <li><b>🧠 हर चैप्टर का क्विज़</b><small>खुद को जाँचें, तुरंत नतीजा</small></li>
-        <li><b>🆓 100% फ्री</b><small>कोई फ़ीस नहीं, कोई छिपा खर्च नहीं</small></li>
-        <li><b>📱 मोबाइल पर कभी भी</b><small>जहाँ छोड़ा था, वहीं से आगे शुरू</small></li>
-        <li><b>🌐 हिन्दी / English</b><small>ऊपर के बटन से भाषा बदलें</small></li>
-      </ul>
-      <div class="hero-go"><span class="go-side">लॉगिन यहाँ करें <b class="hand">👉</b></span><span class="go-down">लॉगिन नीचे करें <b class="hand">👇</b></span></div>
+  <section class="hero hero-slides">
+    <div class="slides" id="slides">
+      <img src="slides/s1.jpg?v=1" alt="हर अध्याय की वीडियो क्लास" width="1280" height="720" class="on">
+      <img src="slides/s2.jpg?v=1" alt="हर चैप्टर की PDF" width="1280" height="720">
+      <img src="slides/s3.jpg?v=1" alt="अभ्यास प्रश्न और सार" width="1280" height="720">
+      <img src="slides/s4.jpg?v=1" alt="हर चैप्टर का क्विज़" width="1280" height="720">
+      <img src="slides/s5.jpg?v=1" alt="100% फ्री" width="1280" height="720">
+      <img src="slides/s6.jpg?v=1" alt="हिन्दी / English" width="1280" height="720">
     </div>
   </section>
   ${FEST ? `<div class="festban">${FEST.ic} ${esc(FEST.txt)} ${FEST.ic}</div>` : ""}
@@ -480,6 +472,12 @@ function loginView(msg = "") {
   <div class="vf-c">📧 Contact: <a href="mailto:uhsdhamuchak2000@gmail.com">uhsdhamuchak2000@gmail.com</a></div></div>`, false);
   visitorStats();
   const f = document.getElementById("f");
+  // तस्वीरें बारी-बारी से बदलें
+  const sl = document.querySelectorAll("#slides img"); let si = 0;
+  const tm = setInterval(() => {
+    if (!sl[0].isConnected) return clearInterval(tm);
+    sl[si].classList.remove("on"); si = (si + 1) % sl.length; sl[si].classList.add("on");
+  }, 3500);
   f.sname.addEventListener("input", () => {
     const el = f.sname, a = el.selectionStart, b = el.selectionEnd, nv = el.value.replace(/(^|\s)([a-z])/g, (m, x, y) => x + y.toUpperCase());
     if (nv !== el.value) { el.value = nv; try { el.setSelectionRange(a, b); } catch {} }
