@@ -600,7 +600,7 @@ async function chapterView(cls, stream, sid, id) {
   <div class="chhead"><div class="num">${esc(c.number)}</div><div><h2>${esc(c.title)}${subT(c)}</h2><div class="s">अध्याय ${esc(c.number)}${c.minutes ? ` · ${esc(c.minutes)} मिनट` : ""}</div></div><span id="pring" class="pwater">${water(p0)}</span></div>
   <div class="player" id="player">
     ${c.video
-      ? `<video src="${esc(c.video)}" controls controlsList="nodownload nofullscreen" disablepictureinpicture playsinline preload="metadata" oncontextmenu="return false"></video>`
+      ? `<video src="${esc(c.video)}" controlsList="nodownload nofullscreen" disablepictureinpicture playsinline preload="metadata" oncontextmenu="return false"></video>`
       : c.youtubeId
       ? `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(c.youtubeId)}?rel=0&modestbranding=1&playsinline=1&fs=0"
           title="${esc(c.title)}" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"></iframe>`
@@ -610,10 +610,10 @@ async function chapterView(cls, stream, sid, id) {
       <span class="cv-num">अध्याय ${esc(c.number)}</span><span class="cv-t">${esc(c.title)}</span>${c.title_en ? `<span class="cv-en">${esc(c.title_en)}</span>` : ""}
       <span class="cv-play"><svg class="pi" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="currentColor"/><path d="M19 14.5v19l16-9.5z" fill="#fff"/></svg><span>${p0 > 0 && p0 < 100 ? `वीडियो प्ले करें · ${p0}% देखा` : p0 >= 100 ? "फिर से प्ले करें" : "वीडियो प्ले करें"}</span></span>
       ${c.minutes ? `<span class="cv-min">⏱ ${esc(c.minutes)} मिनट</span>` : ""}</button>` : ""}
+    ${c.video ? `<div class="vtap" id="vtap"><div class="vc" id="vc"><button type="button" class="vb" id="vback" aria-label="10 सेकंड पीछे">⏪<small>10</small></button><button type="button" class="vb vpp" id="vpp" aria-label="प्ले या पॉज़">▶</button><button type="button" class="vb" id="vfwd" aria-label="10 सेकंड आगे"><small>10</small>⏩</button><div class="vtime" id="vtime">0:00 / 0:00</div><div class="vline"><i id="vlinei"></i></div></div><div class="vflash l" id="vfl">⏪ 10</div><div class="vflash r" id="vfr">10 ⏩</div></div>` : ""}
     <div class="wm" id="wm">${esc(me.name)} · कक्षा ${esc(me.class)}</div>
     <button class="fsbtn" id="fs" aria-label="पूरी स्क्रीन">⛶</button>
   </div>
-  ${c.video ? `<div class="seekrow" id="seekrow"><button type="button" class="sk" data-d="-10" aria-label="10 सेकंड पीछे">⏪ 10</button><span class="st" id="skcur">0:00</span><input type="range" id="skbar" min="0" max="1000" value="0" aria-label="वीडियो आगे-पीछे करें"><span class="st" id="skdur">0:00</span><button type="button" class="sk" data-d="10" aria-label="10 सेकंड आगे">10 ⏩</button></div>` : ""}
   ${c.video ? `<div class="speeds" id="speeds"><span>⚡ Speed</span>${[0.5,0.75,1,1.25,1.5,2,3].map((x) => `<button class="sp${x === 1 ? " on" : ""}" data-r="${x}">${x}×</button>`).join("")}</div>` : ""}
   ${c.extra ? `<div class="extra" style="margin:14px 0"><h4>⚡ ${esc(c.extra.title)}</h4><video src="${esc(c.extra.video)}" controls controlsList="nodownload" disablepictureinpicture playsinline preload="metadata" oncontextmenu="return false" onplay="document.querySelector('#player video')?.pause()" style="width:100%;border-radius:12px"></video></div>` : ""}
   ${notes ? `<button class="pdfbar${c.video && p0 < 100 ? " lock" : ""}" id="pdfbtn" style="--pp:${c.video ? p0 : 100}%"><span class="pf"></span><span class="pt" id="pdft">${pdfLabel(c, p0)}</span></button>` : ""}
@@ -695,11 +695,11 @@ async function chapterView(cls, stream, sid, id) {
   // क्लास ख़त्म होते ही वीडियो शुरुआत पर लौटे और "वीडियो प्ले करें" वाला कवर फिर दिखे (आख़िरी सीन अटका न रहे)
   const showCover = () => {
     if (!covHTML || !cvid || document.getElementById("cover")) return;
-    try { cvid.pause(); cvid.currentTime = 0; cvid.controls = false; } catch {}
+    try { cvid.pause(); cvid.currentTime = 0; } catch {}
     const box = document.getElementById("player"); const t = document.createElement("div"); t.innerHTML = covHTML;
     const nc = t.firstElementChild; const lab = nc.querySelector(".cv-play span:last-child"); if (lab) lab.textContent = "वीडियो फिर से देखें";
     nc.classList.remove("gone"); box.insertBefore(nc, box.firstChild);
-    nc.onclick = () => { nc.classList.add("gone"); try { cvid.controls = true; cvid.play(); } catch {} setTimeout(() => nc.remove(), 450); };
+    nc.onclick = () => { nc.classList.add("gone"); try { cvid.play(); } catch {} setTimeout(() => nc.remove(), 450); };
   };
   if (cov && cvid) {
     cov.onclick = () => { cov.classList.add("gone"); try { cvid.play(); } catch {} setTimeout(() => cov.remove(), 450); };
@@ -730,16 +730,32 @@ async function chapterView(cls, stream, sid, id) {
       showCover();
       openQuiz();
     });
-    // आगे-पीछे करने की अपनी पट्टी (डेस्कटॉप मोड में फ़ोन पर असली पट्टी से पेज ज़ूम हो जाता था)
+    // स्क्रीन पर टैप: प्ले/पॉज़ और समय दिखे (चलते ही 1 सेकंड में ग़ायब); डबल-टैप से 10 सेकंड आगे-पीछे
     {
-      const bar = document.getElementById("skbar"), cur = document.getElementById("skcur"), dur = document.getElementById("skdur"), row = document.getElementById("seekrow");
+      const tap = document.getElementById("vtap"), vc = document.getElementById("vc"), pp = document.getElementById("vpp"), tm = document.getElementById("vtime"), li = document.getElementById("vlinei");
       const fmt = (t) => { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); };
-      let drag = false;
-      const upd = () => { const d = vid.duration || 0; dur.textContent = fmt(d); cur.textContent = fmt(vid.currentTime); if (!drag && d) bar.value = Math.round(vid.currentTime / d * 1000); bar.style.setProperty("--pp", (bar.value / 10) + "%"); };
-      ["timeupdate", "loadedmetadata", "durationchange", "seeked"].forEach((e) => vid.addEventListener(e, upd));
-      bar.addEventListener("input", () => { drag = true; const d = vid.duration || 0; cur.textContent = fmt(bar.value / 1000 * d); bar.style.setProperty("--pp", (bar.value / 10) + "%"); });
-      bar.addEventListener("change", () => { const d = vid.duration || 0; if (d) vid.currentTime = bar.value / 1000 * d; drag = false; });
-      row.querySelectorAll(".sk").forEach((b) => (b.onclick = () => { const d = vid.duration || 0; vid.currentTime = Math.min(d || 1e9, Math.max(0, vid.currentTime + +b.dataset.d)); }));
+      let hideT = 0, oneT = 0, lastTap = 0;
+      const upd = () => { const d = vid.duration || 0; tm.textContent = fmt(vid.currentTime) + " / " + fmt(d); li.style.width = (d ? vid.currentTime / d * 100 : 0) + "%"; pp.textContent = vid.paused ? "▶" : "⏸"; };
+      const hide = () => { clearTimeout(hideT); vc.classList.remove("show"); };
+      const show = (ms) => { upd(); vc.classList.add("show"); clearTimeout(hideT); if (ms) hideT = setTimeout(hide, ms); };
+      const seek = (d) => { const t = vid.duration || 1e9; vid.currentTime = Math.min(t, Math.max(0, vid.currentTime + d)); upd(); };
+      const flash = (el) => { el.classList.remove("go"); void el.offsetWidth; el.classList.add("go"); };
+      ["timeupdate", "loadedmetadata", "durationchange", "seeked"].forEach((e) => vid.addEventListener(e, () => { if (vc.classList.contains("show")) upd(); }));
+      vid.addEventListener("play", () => { upd(); show(1000); });   // चलते ही अगले सेकंड हट जाए
+      vid.addEventListener("pause", () => { if (!vid.ended) show(1200); });
+      pp.onclick = (e) => { e.stopPropagation(); if (vid.paused) vid.play(); else vid.pause(); upd(); };
+      document.getElementById("vback").onclick = (e) => { e.stopPropagation(); seek(-10); flash(document.getElementById("vfl")); show(2500); };
+      document.getElementById("vfwd").onclick = (e) => { e.stopPropagation(); seek(10); flash(document.getElementById("vfr")); show(2500); };
+      tap.addEventListener("click", (e) => {
+        const now = Date.now(), r = tap.getBoundingClientRect(), x = (e.clientX - r.left) / r.width;
+        if (now - lastTap < 320) { // डबल-टैप
+          lastTap = 0; clearTimeout(oneT);
+          if (x < 0.4) { seek(-10); flash(document.getElementById("vfl")); } else if (x > 0.6) { seek(10); flash(document.getElementById("vfr")); }
+          return;
+        }
+        lastTap = now; clearTimeout(oneT);
+        oneT = setTimeout(() => { if (vc.classList.contains("show")) hide(); else show(vid.paused ? 0 : 2500); }, 330);
+      });
       upd();
     }
     // स्पीड बटन (0.5× से 3×)
@@ -752,14 +768,6 @@ async function chapterView(cls, stream, sid, id) {
     vid.addEventListener("ratechange", () => sb.querySelectorAll("button").forEach((b) => b.classList.toggle("on", +b.dataset.r === vid.playbackRate)));
     // वीडियो चलते ही ऊपर की चलती पट्टी हट जाए, रुकने पर लौट आए
     document.body.classList.add("vplay"); // वीडियो वाला पन्ना खुलते ही पट्टी हट जाए, पॉज़/प्ले पर ऊपर-नीचे न हो
-    // रुकने पर प्ले/पॉज़ का गोला और नीचे की पट्टी हट जाए ताकि बच्चा स्क्रीन देखकर नोट कर सके; स्क्रीन पर टैप करने से फिर चले
-    let cleanT = 0;
-    vid.addEventListener("pause", () => {
-      clearTimeout(cleanT);
-      cleanT = setTimeout(() => { if (vid.paused && !vid.ended && !vid.seeking) vid.controls = false; }, 350);
-    });
-    vid.addEventListener("play", () => { clearTimeout(cleanT); vid.controls = true; });
-    vid.addEventListener("click", () => { if (!vid.controls && vid.paused) vid.play(); });
   }
   if (!vid) document.body.classList.remove("vplay");
   app.querySelectorAll("[data-swap]").forEach((b) => (b.onclick = () => { history.replaceState(null, "", b.dataset.swap); route(); }));

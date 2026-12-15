@@ -769,15 +769,20 @@ body.stu.dark .school .sd{color:#fde68a;background:rgba(245,158,11,.14);border-c
 
 /* ===== वीडियो आगे-पीछे की अपनी पट्टी (फ़ोन के डेस्कटॉप मोड में भी चले, पेज ज़ूम न हो) ===== */
 .player video{touch-action:manipulation}
-.stu .seekrow{display:flex;align-items:center;gap:8px;padding:10px 2px 0}
-.stu .seekrow .sk{flex:none;border:1px solid var(--line);background:#fff;border-radius:12px;padding:9px 12px;font-weight:800;font-size:14px;color:var(--ink);touch-action:manipulation;cursor:pointer}
-.stu .seekrow .st{flex:none;font-size:12.5px;font-weight:700;color:var(--mut);min-width:38px;text-align:center;font-variant-numeric:tabular-nums}
-.stu .seekrow input[type=range]{flex:1;min-width:0;height:34px;margin:0;touch-action:none;-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer}
-.stu .seekrow input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:99px;background:linear-gradient(90deg,var(--p),var(--p2)) 0/var(--pp,0%) 100% no-repeat,#d9dcf0}
-.stu .seekrow input[type=range]::-moz-range-track{height:8px;border-radius:99px;background:#d9dcf0}
-.stu .seekrow input[type=range]::-moz-range-progress{height:8px;border-radius:99px;background:linear-gradient(90deg,var(--p),var(--p2))}
-.stu .seekrow input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:4px solid var(--p);margin-top:-9px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
-.stu .seekrow input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:4px solid var(--p)}
-body.dark .seekrow .sk{background:#151830;color:#e7e9f5;border-color:#2b2f4a}
-body.dark .seekrow input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90deg,#818cf8,#38bdf8) 0/var(--pp,0%) 100% no-repeat,#2b2f4a}
-@media (min-width:720px){.stu .seekrow .sk{padding:11px 16px;font-size:15px}}
+
+/* स्क्रीन-टैप वाले कंट्रोल: चलते ही ग़ायब, टैप पर प्ले/पॉज़ + समय */
+.player .vtap{position:absolute;inset:0;z-index:2;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:pointer}
+.player .vc{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:clamp(14px,6cqw,60px);background:rgba(10,10,30,.38);opacity:0;pointer-events:none;transition:opacity .22s}
+.player .vc.show{opacity:1;pointer-events:auto}
+.player .vb{border:0;border-radius:50%;width:clamp(48px,11cqw,84px);height:clamp(48px,11cqw,84px);background:rgba(255,255,255,.92);color:#1e1b4b;font-size:clamp(20px,5cqw,34px);font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;box-shadow:0 6px 18px rgba(0,0,0,.35);cursor:pointer}
+.player .vb small{font-size:clamp(10px,2.2cqw,15px);font-weight:800;margin:1px 0}
+.player .vb.vpp{width:clamp(64px,15cqw,110px);height:clamp(64px,15cqw,110px);font-size:clamp(28px,7cqw,50px);background:linear-gradient(135deg,var(--p,#6366f1),var(--p2,#38bdf8));color:#fff}
+.player .vtime{position:absolute;left:12px;bottom:34px;padding:4px 10px;border-radius:99px;background:rgba(0,0,0,.55);color:#fff;font-size:clamp(12px,2.4cqw,16px);font-weight:700;font-variant-numeric:tabular-nums}
+.player .vline{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(255,255,255,.28)}
+.player .vline i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--p,#6366f1),var(--p2,#38bdf8))}
+.player .vflash{position:absolute;top:50%;transform:translateY(-50%) scale(.8);padding:12px 18px;border-radius:99px;background:rgba(0,0,0,.6);color:#fff;font-weight:800;font-size:clamp(14px,3.4cqw,22px);opacity:0;pointer-events:none}
+.player .vflash.l{left:8%}.player .vflash.r{right:8%}
+.player .vflash.go{animation:vfl .7s ease-out}
+@keyframes vfl{0%{opacity:0;transform:translateY(-50%) scale(.8)}20%{opacity:1;transform:translateY(-50%) scale(1)}100%{opacity:0;transform:translateY(-50%) scale(1)}}
+html body.stu .player .fsbtn{bottom:12px !important;z-index:3}
+.player .wm{z-index:3;pointer-events:none}
