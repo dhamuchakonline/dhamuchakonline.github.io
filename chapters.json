@@ -2428,6 +2428,18 @@
   ]
  },
  {
+  "id": "c9_science_16",
+  "class": "9",
+  "subject": "science",
+  "number": 16,
+  "title": "विज्ञान प्रैक्टिकल (बिहार बोर्ड)",
+  "title_en": "Science Practical · Bihar Board · 20 Marks",
+  "video": "/class-9-c/revision/science_practical.mp4",
+  "minutes": 8,
+  "notes": "",
+  "speed": 1
+ },
+ {
   "id": "c9_social_01",
   "class": "9",
   "subject": "social",
