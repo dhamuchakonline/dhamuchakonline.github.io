@@ -752,3 +752,18 @@ body.stu:not(.dark) .tile:not(.soon){background:linear-gradient(165deg,color-mix
 body.stu:not(.dark) .tile:before{opacity:.34;height:78px}
 body.stu:not(.dark) .tile .bar{background:color-mix(in srgb,var(--c1) 18%,#fff)}
 body.stu.dark .tile:not(.soon){background:linear-gradient(165deg,color-mix(in srgb,var(--c1) 34%,#151830) 0%,color-mix(in srgb,var(--c2) 14%,#151830) 55%,#151830 100%)!important;border-color:color-mix(in srgb,var(--c1) 45%,#151830)!important}
+
+/* ===== हेडर: स्कूल का नाम बड़ा और साफ़ ===== */
+.stu .top{background:linear-gradient(180deg,#fff 0%,#eef2ff 100%)!important;border-bottom:3px solid #4338ca}
+body.dark .top{background:linear-gradient(180deg,#14173a 0%,#0e1030 100%)!important;border-bottom-color:#6366f1}
+.stu .brand-row{gap:14px;width:100%}
+.stu .school{display:flex;flex-direction:column;align-items:center;gap:3px;flex:1;min-width:0;background:none!important;color:inherit!important;-webkit-text-fill-color:initial}
+.stu .school .sn{font-weight:900;font-size:clamp(19px,5.2vw,44px);line-height:1.2;letter-spacing:.01em;background:linear-gradient(90deg,#3730a3,#2563eb 50%,#0f766e);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 0 rgba(67,56,202,.12))}
+.stu .school .sd{font-weight:700;font-size:clamp(10.5px,2.4vw,16px);color:#7c2d12;background:linear-gradient(90deg,#fef3c7,#ffedd5);border:1px solid #fdba74;border-radius:99px;padding:2px 14px;-webkit-text-fill-color:#7c2d12}
+body.stu.dark .school .sn{background:linear-gradient(90deg,#c7d2fe,#7dd3fc 50%,#5eead4);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+body.stu.dark .school .sd{color:#fde68a;background:rgba(245,158,11,.14);border-color:rgba(245,158,11,.45);-webkit-text-fill-color:#fde68a}
+.stu .logo.blogo{width:clamp(44px,10vw,92px);height:clamp(44px,10vw,92px);border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px #fff,0 0 0 5px #4338ca,0 8px 18px -6px rgba(67,56,202,.5)}
+/* ===== English वाला डिब्बा: पूरी चौड़ाई ===== */
+.engpromo{max-width:none!important;width:100%;margin:18px 0!important;box-sizing:border-box}
+.engpromo .ep-h{font-size:clamp(17px,2.6vw,22px)}
+@media (min-width:720px){.engpromo{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}.engpromo>*:not(.ep-btn){grid-column:1/-1}.engpromo .ep-btn{margin:0;padding:16px 18px}.engpromo .ep-btn b{font-size:18px}}
