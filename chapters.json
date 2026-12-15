@@ -2437,7 +2437,8 @@
   "video": "/class-9-c/revision/science_practical.mp4",
   "minutes": 8,
   "notes": "",
-  "speed": 1
+  "speed": 1,
+  "group": "practical"
  },
  {
   "id": "c9_social_01",
@@ -5923,7 +5924,8 @@
   "video": "/class-10-c/revision/science_theory_practical.mp4",
   "minutes": 7,
   "notes": "",
-  "speed": 1
+  "speed": 1,
+  "group": "practical"
  },
  {
   "id": "c10_social_01",
@@ -7710,6 +7712,19 @@
     "c": "कोयला · फ़ोटो: PxHere (CC0)"
    }
   ]
+ },
+ {
+  "id": "c11_chemistry_15",
+  "class": "11",
+  "subject": "chemistry",
+  "number": 15,
+  "title": "रसायन विज्ञान: बिहार बोर्ड (कोड 118), थ्योरी और प्रैक्टिकल",
+  "title_en": "Chemistry · BSEB Code 118 · Theory & Practical",
+  "video": "/class-11-b/revision/chemistry_bseb.mp4",
+  "minutes": 6,
+  "notes": "",
+  "speed": 1,
+  "group": "practical"
  },
  {
   "id": "c11_computer_01",
@@ -10450,7 +10465,8 @@
   "video": "/class-11-b/revision/physics_bseb.mp4",
   "minutes": 5,
   "notes": "",
-  "speed": 1
+  "speed": 1,
+  "group": "practical"
  },
  {
   "id": "c11_polsci_01",

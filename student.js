@@ -577,7 +577,7 @@ async function chapterListView(cls, stream, sid) {
   <section class="subhead" style="${cvars(sid)}"><div class="ic"><span class="ai" data-s="${sid}">${sub.icon}</span></div>
     <div class="tx"><div class="t">${esc(subjLabel(sub))}</div><div class="s">${list.length} चैप्टर · ${sd} पूरे</div></div>${list.length ? ring(sp, 62, 7) : ""}</section>
   <div class="chlist" style="${cvars(sid)}">
-  ${list.length ? list.map(row).join("")
+  ${list.length ? (() => { const g = list.filter((c) => !c.group), h = list.filter((c) => c.group === "practical"); return g.map(row).join("") + (h.length ? `<div class="grphead">🧪 प्रैक्टिकल</div>` + h.map(row).join("") : ""); })()
     : `<div class="empty">इस विषय के चैप्टर अभी नहीं जुड़े हैं।<br>टीचर जल्द ही जोड़ेंगे।</div>`}
   </div>`);
 }
