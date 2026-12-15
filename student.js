@@ -691,6 +691,16 @@ async function chapterView(cls, stream, sid, id) {
     }
   }
   const cov = document.getElementById("cover"), cvid = document.querySelector("#player video");
+  const covHTML = cov ? cov.outerHTML : "";
+  // क्लास ख़त्म होते ही वीडियो शुरुआत पर लौटे और "वीडियो प्ले करें" वाला कवर फिर दिखे (आख़िरी सीन अटका न रहे)
+  const showCover = () => {
+    if (!covHTML || !cvid || document.getElementById("cover")) return;
+    try { cvid.pause(); cvid.currentTime = 0; cvid.controls = false; } catch {}
+    const box = document.getElementById("player"); const t = document.createElement("div"); t.innerHTML = covHTML;
+    const nc = t.firstElementChild; const lab = nc.querySelector(".cv-play span:last-child"); if (lab) lab.textContent = "वीडियो फिर से देखें";
+    nc.classList.remove("gone"); box.insertBefore(nc, box.firstChild);
+    nc.onclick = () => { nc.classList.add("gone"); try { cvid.controls = true; cvid.play(); } catch {} setTimeout(() => nc.remove(), 450); };
+  };
   if (cov && cvid) {
     cov.onclick = () => { cov.classList.add("gone"); try { cvid.play(); } catch {} setTimeout(() => cov.remove(), 450); };
     cvid.addEventListener("play", () => { if (cov.isConnected) { cov.classList.add("gone"); setTimeout(() => cov.remove(), 450); } }, { once: true });
@@ -717,6 +727,7 @@ async function chapterView(cls, stream, sid, id) {
     vid.addEventListener("ended", () => setP(100));
     vid.addEventListener("ended", () => {
       if (document.fullscreenElement) try { document.exitFullscreen(); } catch {}
+      showCover();
       openQuiz();
     });
     // आगे-पीछे करने की अपनी पट्टी (डेस्कटॉप मोड में फ़ोन पर असली पट्टी से पेज ज़ूम हो जाता था)
