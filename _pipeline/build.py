@@ -27,7 +27,9 @@ if KOK:
     _KV = open(os.environ.get("KOKORO_FLAG", "/home/claude/videos/voices/KOKORO_ON")).read().strip() or "hf_alpha"
 _vn = "pratham" if (sum(map(ord, name)) % 2 == 0) else "rohan"
 # META["voice"] = "ur_fasih" | "ar_kareem" | "fa_amir" | "bn_google" (उर्दू/अरबी/फ़ारसी/बांग्ला); नहीं दिया तो हिंदी आवाज़
-if META.get("voice"):
+if KOK:
+    VOICE = None
+elif META.get("voice"):
     _vn = META["voice"]; VOICE = PiperVoice.load(f"/home/claude/videos/voices/{_vn}.onnx")
 else:
     VOICE = PiperVoice.load(f"/home/claude/videos/voices/hi_{_vn}.onnx")
@@ -225,7 +227,7 @@ _W = sum(len(pt["say"].split()) for pt in parts); _P = sum(pt["pause"] + 0.4 for
 _big = [pt for pt in parts if len(pt["say"].split()) >= 25]
 _smp = _big[:: max(1, len(_big) // 8)][:8] or parts[:3]
 _sec = 0.0; _sw = 0
-for pt in _smp:
+for pt in ([] if KOK else _smp):
     _bio = __import__("io").BytesIO()
     with wave.open(_bio, "wb") as _wf:
         VOICE.synthesize_wav(pt["say"], _wf)
@@ -234,7 +236,7 @@ for pt in _smp:
         _sec += _rf.getnframes() / _rf.getframerate()
     _sw += len(pt["say"].split())
 _spw = _sec / max(_sw, 1)
-_scale = max(0.85, min(1.08, (18.8 * 60 - _P) / (_W * _spw)))
+_scale = 1.0 if KOK else max(0.85, min(1.08, (18.8 * 60 - _P) / (_W * _spw)))
 print(f"words {_W} pauses {_P:.0f}s sec/word {_spw:.3f} length_scale {_scale:.2f}")
 CFG = SynthesisConfig(length_scale=_scale)
 lst = []
@@ -249,10 +251,12 @@ for n, pt in enumerate(parts):
                 raw = OUT / f"r{n:03d}.wav"
                 if KOK:
                     _parts = [x.strip() for x in re.split(r"(?<=[।?!])", pt["say"]) if x.strip()]
-                    _aud = []
+                    _aud = []; _lastt = 0.0
                     for _x in _parts:
                         _a, _sr = _K.create(_x, voice=_KV, speed=1.0, lang="hi")
+                        _lastt = sum(len(_z) for _z in _aud) / _sr
                         _aud += [_a, _np.zeros(int(_sr * 0.22), dtype=_a.dtype)]
+                    (OUT / f"a{n:03d}.last").write_text(f"{_lastt:.3f}")
                     _sf.write(str(raw), _np.concatenate(_aud), _sr)
                 else:
                   with wave.open(str(raw), "wb") as wf:
@@ -283,8 +287,20 @@ for n, pt in enumerate(parts):
         else:
             _vin = ["-framerate", str(FPS), "-i", str(OUT / f"s{n:03d}.png")]
             _vf = f"[0:v]format=yuv420p,loop=-1:1,trim=duration={d:.3f},fade=in:0:6[v];"
-        run(["ffmpeg", "-y", "-v", "error", *_vin, "-i", str(mp3),
-             "-filter_complex", _vf + f"[1:a]adelay=300|300,apad,atrim=duration={d:.3f},aresample=44100[a]",
+        _MUS = "/home/claude/videos/music/intro.mp3"
+        _usem = (n == 0 and SCENES[pt["i"]]["kind"] == "title" and os.path.exists(_MUS))
+        if _usem:
+            _lf = OUT / f"a{n:03d}.last"
+            _T = (float(_lf.read_text()) if _lf.exists() else max(0.0, _alen - 2.4)) + 0.3
+            _fd = min(4.0, max(1.5, d - _T - 0.1))
+            _fc = (_vf + f"[1:a]adelay=300|300,apad,atrim=duration={d:.3f},aresample=44100[va];"
+                   f"[2:a]volume=0.6,afade=t=in:d=1.2,afade=t=out:st={_T:.3f}:d={_fd:.3f},atrim=duration={d:.3f},aresample=44100[ma];"
+                   f"[va][ma]amix=inputs=2:duration=first:normalize=0[a]")
+            _extra = ["-stream_loop", "-1", "-i", _MUS]
+        else:
+            _fc = _vf + f"[1:a]adelay=300|300,apad,atrim=duration={d:.3f},aresample=44100[a]"; _extra = []
+        run(["ffmpeg", "-y", "-v", "error", *_vin, "-i", str(mp3), *_extra,
+             "-filter_complex", _fc,
              "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-crf", "20", "-preset", "veryfast", "-pix_fmt", "yuv420p",
              "-r", str(FPS), "-c:a", "aac", "-b:a", "128k", "-ac", "1", str(tmp)])
         tmp.rename(scene)
