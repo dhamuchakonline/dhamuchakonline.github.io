@@ -289,7 +289,15 @@ for n, pt in enumerate(parts):
             _vf = f"[0:v]format=yuv420p,loop=-1:1,trim=duration={d:.3f},fade=in:0:6[v];"
         _MUS = "/home/claude/videos/music/intro.mp3"
         _usem = (n == 0 and SCENES[pt["i"]]["kind"] == "title" and os.path.exists(_MUS))
-        if _usem:
+        _usee = (n == len(parts) - 1 and n > 0 and os.path.exists(_MUS))
+        if _usee:
+            _S = max(0.0, d - 8.0); _L = d - _S
+            _fc = (_vf + f"[1:a]adelay=300|300,apad,atrim=duration={d:.3f},aresample=44100[va];"
+                   f"[2:a]volume=0.6,afade=t=in:d=2.5,afade=t=out:st={max(0.0,_L-2.0):.3f}:d=2.0,atrim=duration={_L:.3f},"
+                   f"adelay={int(_S*1000)}|{int(_S*1000)},apad,atrim=duration={d:.3f},aresample=44100[ma];"
+                   f"[va][ma]amix=inputs=2:duration=first:normalize=0[a]")
+            _extra = ["-stream_loop", "-1", "-i", _MUS]
+        elif _usem:
             _lf = OUT / f"a{n:03d}.last"
             _T = (float(_lf.read_text()) if _lf.exists() else max(0.0, _alen - 2.4)) + 0.3
             _fd = min(4.0, max(1.5, d - _T - 0.1))
