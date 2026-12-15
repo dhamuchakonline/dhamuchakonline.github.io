@@ -296,15 +296,15 @@ for n, pt in enumerate(parts):
                    f"[2:a]volume=0.6,afade=t=in:d=2.5,afade=t=out:st={max(0.0,_L-2.0):.3f}:d=2.0,atrim=duration={_L:.3f},"
                    f"adelay={int(_S*1000)}|{int(_S*1000)},apad,atrim=duration={d:.3f},aresample=44100[ma];"
                    f"[va][ma]amix=inputs=2:duration=first:normalize=0[a]")
-            _extra = ["-stream_loop", "-1", "-i", _MUS]
+            _extra = ["-ss", "1.9", "-stream_loop", "-1", "-i", _MUS]
         elif _usem:
             _lf = OUT / f"a{n:03d}.last"
             _T = (float(_lf.read_text()) if _lf.exists() else max(0.0, _alen - 2.4)) + 0.3
             _fd = min(4.0, max(1.5, d - _T - 0.1))
             _fc = (_vf + f"[1:a]adelay=300|300,apad,atrim=duration={d:.3f},aresample=44100[va];"
-                   f"[2:a]volume=0.6,afade=t=in:d=1.2,afade=t=out:st={_T:.3f}:d={_fd:.3f},atrim=duration={d:.3f},aresample=44100[ma];"
+                   f"[2:a]volume=0.6,afade=t=in:d=0.3,afade=t=out:st={_T:.3f}:d={_fd:.3f},atrim=duration={d:.3f},aresample=44100[ma];"
                    f"[va][ma]amix=inputs=2:duration=first:normalize=0[a]")
-            _extra = ["-stream_loop", "-1", "-i", _MUS]
+            _extra = ["-ss", "1.9", "-stream_loop", "-1", "-i", _MUS]
         else:
             _fc = _vf + f"[1:a]adelay=300|300,apad,atrim=duration={d:.3f},aresample=44100[a]"; _extra = []
         run(["ffmpeg", "-y", "-v", "error", *_vin, "-i", str(mp3), *_extra,
