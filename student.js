@@ -613,6 +613,7 @@ async function chapterView(cls, stream, sid, id) {
     <div class="wm" id="wm">${esc(me.name)} · कक्षा ${esc(me.class)}</div>
     <button class="fsbtn" id="fs" aria-label="पूरी स्क्रीन">⛶</button>
   </div>
+  ${c.video ? `<div class="seekrow" id="seekrow"><button type="button" class="sk" data-d="-10" aria-label="10 सेकंड पीछे">⏪ 10</button><span class="st" id="skcur">0:00</span><input type="range" id="skbar" min="0" max="1000" value="0" aria-label="वीडियो आगे-पीछे करें"><span class="st" id="skdur">0:00</span><button type="button" class="sk" data-d="10" aria-label="10 सेकंड आगे">10 ⏩</button></div>` : ""}
   ${c.video ? `<div class="speeds" id="speeds"><span>⚡ Speed</span>${[0.5,0.75,1,1.25,1.5,2,3].map((x) => `<button class="sp${x === 1 ? " on" : ""}" data-r="${x}">${x}×</button>`).join("")}</div>` : ""}
   ${c.extra ? `<div class="extra" style="margin:14px 0"><h4>⚡ ${esc(c.extra.title)}</h4><video src="${esc(c.extra.video)}" controls controlsList="nodownload" disablepictureinpicture playsinline preload="metadata" oncontextmenu="return false" onplay="document.querySelector('#player video')?.pause()" style="width:100%;border-radius:12px"></video></div>` : ""}
   ${notes ? `<button class="pdfbar${c.video && p0 < 100 ? " lock" : ""}" id="pdfbtn" style="--pp:${c.video ? p0 : 100}%"><span class="pf"></span><span class="pt" id="pdft">${pdfLabel(c, p0)}</span></button>` : ""}
@@ -718,6 +719,18 @@ async function chapterView(cls, stream, sid, id) {
       if (document.fullscreenElement) try { document.exitFullscreen(); } catch {}
       openQuiz();
     });
+    // आगे-पीछे करने की अपनी पट्टी (डेस्कटॉप मोड में फ़ोन पर असली पट्टी से पेज ज़ूम हो जाता था)
+    {
+      const bar = document.getElementById("skbar"), cur = document.getElementById("skcur"), dur = document.getElementById("skdur"), row = document.getElementById("seekrow");
+      const fmt = (t) => { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); };
+      let drag = false;
+      const upd = () => { const d = vid.duration || 0; dur.textContent = fmt(d); cur.textContent = fmt(vid.currentTime); if (!drag && d) bar.value = Math.round(vid.currentTime / d * 1000); bar.style.setProperty("--pp", (bar.value / 10) + "%"); };
+      ["timeupdate", "loadedmetadata", "durationchange", "seeked"].forEach((e) => vid.addEventListener(e, upd));
+      bar.addEventListener("input", () => { drag = true; const d = vid.duration || 0; cur.textContent = fmt(bar.value / 1000 * d); bar.style.setProperty("--pp", (bar.value / 10) + "%"); });
+      bar.addEventListener("change", () => { const d = vid.duration || 0; if (d) vid.currentTime = bar.value / 1000 * d; drag = false; });
+      row.querySelectorAll(".sk").forEach((b) => (b.onclick = () => { const d = vid.duration || 0; vid.currentTime = Math.min(d || 1e9, Math.max(0, vid.currentTime + +b.dataset.d)); }));
+      upd();
+    }
     // स्पीड बटन (0.5× से 3×)
     const sb = document.getElementById("speeds");
     const setR = (r) => { vid.playbackRate = r; sb.querySelectorAll("button").forEach((b) => b.classList.toggle("on", +b.dataset.r === r)); };

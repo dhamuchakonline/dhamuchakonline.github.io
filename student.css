@@ -767,3 +767,18 @@ body.stu.dark .school .sd{color:#fde68a;background:rgba(245,158,11,.14);border-c
 .engpromo{max-width:none!important;width:100%;margin:18px 0!important;box-sizing:border-box}
 .engpromo .ep-h{font-size:clamp(17px,2.6vw,22px)}
 @media (min-width:720px){.engpromo{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}.engpromo>*:not(.ep-btn){grid-column:1/-1}.engpromo .ep-btn{margin:0;padding:16px 18px}.engpromo .ep-btn b{font-size:18px}}
+
+/* ===== वीडियो आगे-पीछे की अपनी पट्टी (फ़ोन के डेस्कटॉप मोड में भी चले, पेज ज़ूम न हो) ===== */
+.player video{touch-action:manipulation}
+.stu .seekrow{display:flex;align-items:center;gap:8px;padding:10px 2px 0}
+.stu .seekrow .sk{flex:none;border:1px solid var(--line);background:#fff;border-radius:12px;padding:9px 12px;font-weight:800;font-size:14px;color:var(--ink);touch-action:manipulation;cursor:pointer}
+.stu .seekrow .st{flex:none;font-size:12.5px;font-weight:700;color:var(--mut);min-width:38px;text-align:center;font-variant-numeric:tabular-nums}
+.stu .seekrow input[type=range]{flex:1;min-width:0;height:34px;margin:0;touch-action:none;-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer}
+.stu .seekrow input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:99px;background:linear-gradient(90deg,var(--p),var(--p2)) 0/var(--pp,0%) 100% no-repeat,#d9dcf0}
+.stu .seekrow input[type=range]::-moz-range-track{height:8px;border-radius:99px;background:#d9dcf0}
+.stu .seekrow input[type=range]::-moz-range-progress{height:8px;border-radius:99px;background:linear-gradient(90deg,var(--p),var(--p2))}
+.stu .seekrow input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:4px solid var(--p);margin-top:-9px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.stu .seekrow input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:4px solid var(--p)}
+body.dark .seekrow .sk{background:#151830;color:#e7e9f5;border-color:#2b2f4a}
+body.dark .seekrow input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90deg,#818cf8,#38bdf8) 0/var(--pp,0%) 100% no-repeat,#2b2f4a}
+@media (min-width:720px){.stu .seekrow .sk{padding:11px 16px;font-size:15px}}
