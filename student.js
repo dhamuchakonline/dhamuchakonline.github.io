@@ -511,6 +511,10 @@ function loginView(msg = "") {
     document.getElementById("chips").classList.remove("need");
   });
   f.cls.setCustomValidity("Click on your Class 👆");
+  [[f.sname, "Write your Name 👆"], [f.code, "Write School UDISE Code 👆"]].forEach(([el, m]) => {
+    el.addEventListener("invalid", () => el.setCustomValidity(el.value ? "" : m));
+    el.addEventListener("input", () => el.setCustomValidity(""));
+  });
   f.cls.addEventListener("invalid", () => { const c = document.getElementById("chips"); c.classList.add("need"); c.scrollIntoView({ block: "center", behavior: "smooth" }); });
   f.onsubmit = async (e) => {
     e.preventDefault();
