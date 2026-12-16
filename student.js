@@ -816,7 +816,7 @@ async function chapterView(cls, stream, sid, id) {
 
   // नाम वाला निशान वीडियो पर घूमता रहेगा (screen record करने वाले की पहचान के लिए)
   const wm = document.getElementById("wm");
-  wm.style.top = "8px"; wm.style.left = "10px"; // एक कोने में टिका रहेगा, चलेगा नहीं
+  wm.style.top = ""; wm.style.left = ""; // CSS से नाम धीरे-धीरे पूरे वीडियो पर घूमता है
   // पूरी स्क्रीन हमारे बॉक्स की होगी (कंप्यूटर और फ़ोन दोनों), ताकि नाम वाला निशान दिखता रहे
   const fs = async () => {
     const p = document.getElementById("player");
