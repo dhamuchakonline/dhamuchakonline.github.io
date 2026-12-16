@@ -521,7 +521,12 @@ function loginView(msg = "") {
       setupHistory();       // login पेज history से हट जाता है
       route();
     } catch (err) {
-      loginView(err.message);
+      btn.disabled = false; btn.textContent = "पढ़ाई शुरू करें →";
+      const er = f.querySelector(".err"); if (er) er.textContent = err.message || "";
+      const card = f.closest(".login"); card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
+      try { navigator.vibrate && navigator.vibrate([200, 80, 200, 80, 200]); } catch {}
+      f.code.classList.add("bad"); f.code.focus(); f.code.select();
+      f.code.addEventListener("input", () => f.code.classList.remove("bad"), { once: true });
     }
   };
 }

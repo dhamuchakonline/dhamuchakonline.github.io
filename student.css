@@ -815,3 +815,8 @@ body.stu.dark .login input{border-color:#4338ca}
 .chip{position:relative}.chip.on:after{right:-4px;top:-4px;margin:0}
 .chips.need{animation:shk .4s}
 @keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+.stu .login.shake{animation:lgshake .6s both}
+@keyframes lgshake{10%,90%{transform:translateX(-3px)}20%,80%{transform:translateX(6px)}30%,50%,70%{transform:translateX(-10px)}40%,60%{transform:translateX(10px)}}
+.stu .login input.bad{border-color:#ef4444!important;background:rgba(239,68,68,.1)!important;box-shadow:0 0 0 4px rgba(239,68,68,.25)}
+.stu .login .err{color:#ef4444;font-weight:800}
