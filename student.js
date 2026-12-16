@@ -476,13 +476,13 @@ function loginView(msg = "") {
   ${FEST ? `<div class="festban">${FEST.ic} ${esc(FEST.txt)} ${FEST.ic}</div>` : ""}
   <section class="card login">
     <h2>Hello Student 👋🏻</h2>
-    <p class="muted">नाम, कक्षा और UDISE कोड डालें।</p>
+    <div class="fillbadge">✍️ यहाँ भरें 👇</div>
     <form id="f">
-      <label>Enter Your Full Name<input name="sname" required autocomplete="name" autocapitalize="words" placeholder="Ex: Rahul Kumar" maxlength="50"></label>
-      <label>Choose your Class
-        <select name="cls" required><option value="">चुनें</option>
-        ${CLASSES.map((c) => `<option value="${c}">कक्षा ${c}</option>`).join("")}</select></label>
-      <label>School UDISE Code :<input name="code" inputmode="numeric" required autocomplete="off"></label>
+      <label>👤 Your Name<input name="sname" required autocomplete="name" autocapitalize="words" placeholder="Ex: Rahul Kumar" maxlength="50"></label>
+      <div class="fld"><span class="fl">🎒 अपनी कक्षा</span>
+        <select name="cls" required class="clsel" tabindex="-1" aria-hidden="true"><option value="">चुनें</option>${CLASSES.map((c) => `<option value="${c}">कक्षा ${c}</option>`).join("")}</select>
+        <div class="chips" id="chips" role="radiogroup" aria-label="कक्षा चुनें">${CLASSES.map((c, i) => `<button type="button" class="chip c${i % 4}" data-c="${c}" role="radio" aria-checked="false"><span class="ci">${["📘", "📗", "📙", "📕"][i % 4]}</span><b>${c}</b><small>कक्षा</small></button>`).join("")}</div></div>
+      <label>🏫 School UDISE Code<input name="code" inputmode="numeric" required autocomplete="off"></label>
       <div class="err">${esc(msg)}</div>
       <button class="primary" type="submit">पढ़ाई शुरू करें →</button>
     </form>
@@ -505,9 +505,15 @@ function loginView(msg = "") {
     const el = f.sname, a = el.selectionStart, b = el.selectionEnd, nv = el.value.replace(/(^|\s)([a-z])/g, (m, x, y) => x + y.toUpperCase());
     if (nv !== el.value) { el.value = nv; try { el.setSelectionRange(a, b); } catch {} }
   });
+  f.querySelectorAll(".chip").forEach((b) => b.onclick = () => {
+    f.cls.value = b.dataset.c;
+    f.querySelectorAll(".chip").forEach((x) => { const on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-checked", on); });
+    document.getElementById("chips").classList.remove("need");
+  });
+  f.cls.addEventListener("invalid", () => { const c = document.getElementById("chips"); c.classList.add("need"); c.scrollIntoView({ block: "center", behavior: "smooth" }); });
   f.onsubmit = async (e) => {
     e.preventDefault();
-    const btn = f.querySelector("button");
+    const btn = f.querySelector("button.primary");
     btn.disabled = true; btn.textContent = "जाँच हो रही है…";
     try {
       me = await S.studentLogin(capName(f.sname.value), f.cls.value, f.code.value);
