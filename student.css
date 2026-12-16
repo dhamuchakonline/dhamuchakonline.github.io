@@ -838,3 +838,18 @@ body.stu.dark .login input:focus{background:#0f172a!important}
 .player:fullscreen .wm,.player.pseudo-fs .wm{font-size:18px!important}
 @keyframes wmMove{0%{top:6%;left:3%}14%{top:12%;left:52%}28%{top:36%;left:66%}42%{top:62%;left:50%}56%{top:68%;left:8%}70%{top:44%;left:22%}84%{top:20%;left:38%}100%{top:6%;left:3%}}
 @media (prefers-reduced-motion:reduce){.player .wm{animation:none}}
+/* लॉगिन कार्ड: गहरा रंगीन बैकग्राउंड ताकि अलग से दिखे */
+.stu .login,body.stu.dark .login{background:#4c1d95!important;background-image:linear-gradient(160deg,#4338ca,#6d28d9 55%,#be185d)!important;color:#fff;border:3px solid #fde047!important}
+.stu .login h2,.stu .login label,.stu .login .fl{color:#fff!important}
+.stu .login input,body.stu.dark .login input{background:#fff!important;color:#111827!important;border:3px solid #fde047!important;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.stu .login input::placeholder{color:#6b7280!important}
+.stu .login input:focus,body.stu.dark .login input:focus{border-color:#22d3ee!important;box-shadow:0 0 0 5px rgba(34,211,238,.45)!important;background:#fff!important}
+.stu .login .sir{background:rgba(255,255,255,.14)!important;border-color:rgba(255,255,255,.4)!important;color:#fff}
+.stu .login .sir p,.stu .login .sir b,.stu .login .sir small{color:#fff!important}
+.stu .login .err{color:#fde047!important}
+.stu .login .hint,.stu .login .hint a{color:#e0e7ff!important}
+.stu .login .fillbadge{background:#fde047;color:#1e1b4b}
+.stu .login input.bad{background:#fee2e2!important;border-color:#ef4444!important}
+html body.stu .card.login,html body.stu.dark .card.login{background:linear-gradient(160deg,#4338ca,#6d28d9 55%,#be185d)!important;color:#fff;border:3px solid #fde047!important}
+.devcard{justify-content:center!important;text-align:center!important}
+.devcard .dv-t{align-items:center;text-align:center}
