@@ -221,7 +221,7 @@ function confetti() {
 async function startQuiz({ cls, c, next, onNext }) {
   if (document.getElementById("quizov")) return;
   const ov = document.createElement("div"); ov.id = "quizov";
-  ov.innerHTML = `<div class="qz"><div class="qz-load"><div class="qz-spin"></div><b>Quiz लोड हो रहा है…</b><small>${esc(c.title)}</small></div><img class="logo blogo blogo2" src="school-logo.jpg" alt="" aria-hidden="true"></div>`;
+  ov.innerHTML = `<div class="qz"><div class="qz-load"><div class="qz-spin"></div><b>Quiz लोड हो रहा है…</b><small>${esc(c.title)}</small></div></div>`;
   document.body.appendChild(ov); document.body.classList.add("noscroll");
   const close = () => { ov.remove(); document.body.classList.remove("noscroll"); };
   const [qs] = await Promise.all([quizFor(cls, c.id), new Promise((r) => setTimeout(r, 1400))]);
