@@ -64,7 +64,7 @@ function water(pct) {
 }
 const avg = (arr) => (arr.length ? Math.round(arr.reduce((a, c) => a + pctOf(c.id), 0) / arr.length) : 0);
 
-const TICK = ["🎓 कक्षा 9–12 · हर विषय की वीडियो क्लास", "📚 Bihar Board · हर चैप्टर की लंबी क्लास", "🏫 UHS Dhamuchak", "🔥 नए वीडियो रोज़ आ रहे हैं — जुड़े रहो"];
+const TICK = ["🎓 कक्षा 9–12 · सभी विषयों की वीडियो क्लास", "📚 Bihar Board के अनुसार पढ़ाई", "🏫 UHS धामुचक · निःशुल्क", "🔥 नए वीडियो रोज़ जुड़ रहे हैं"];
 const ticker = () => { const t = TICK.map((x) => `<span>${x}</span>`).join(""); return `<div class="ticker" aria-hidden="true"><div class="tk-in">${t}${t}</div></div>`; };
 
 
@@ -221,7 +221,7 @@ function confetti() {
 async function startQuiz({ cls, c, next, onNext }) {
   if (document.getElementById("quizov")) return;
   const ov = document.createElement("div"); ov.id = "quizov";
-  ov.innerHTML = `<div class="qz"><div class="qz-load"><div class="qz-spin"></div><b>Quiz लोड हो रहा है…</b><small>${esc(c.title)}</small></div></div>`;
+  ov.innerHTML = `<div class="qz"><div class="qz-load"><div class="qz-spin"></div><b>Quiz लोड हो रहा है…</b><small>${esc(c.title)}</small></div><img class="logo blogo blogo2" src="school-logo.jpg" alt="" aria-hidden="true"></div>`;
   document.body.appendChild(ov); document.body.classList.add("noscroll");
   const close = () => { ov.remove(); document.body.classList.remove("noscroll"); };
   const [qs] = await Promise.all([quizFor(cls, c.id), new Promise((r) => setTimeout(r, 1400))]);
@@ -379,8 +379,8 @@ function back() { history.back(); }
 function capName(v) { return String(v).replace(/\s+/g, " ").replace(/(^|\s)([a-z])/g, (m, a, b) => a + b.toUpperCase()); }
 function header(showBack) {
   return `<header class="top"><div class="top-in">
-    <div class="brand"><div class="brand-row"><div class="school"><span class="sn">${esc(SCHOOL_NAME)}</span><small class="sd">🏫 धामुचक विद्यालय की ओर से · निःशुल्क ऑनलाइन कक्षा</small></div></div></div>
-  </div><div class="clockbar" id="clockbar">${clockText()}</div><div class="langsw" role="group" aria-label="Language"><span>🌐 भाषा / Language:</span><button type="button" data-l="hi">हिन्दी</button><button type="button" data-l="en">English</button></div></header>
+    <div class="brand"><div class="brand-row"><img class="logo blogo" src="school-logo.jpg" alt="शिक्षा विभाग, बिहार सरकार"><div class="school"><span class="sn">${esc(SCHOOL_NAME)}</span><small class="sd">🏫 धामुचक विद्यालय की ओर से · निःशुल्क ऑनलाइन कक्षा</small></div></div></div>
+  </div>${ticker()}<div class="clockbar" id="clockbar">${clockText()}</div><div class="langsw" role="group" aria-label="Language"><span>🌐 भाषा / Language:</span><button type="button" data-l="hi">हिन्दी</button><button type="button" data-l="en">English</button></div></header>
   ${DEMO ? `<div class="demo">डेमो मोड — Firebase जोड़ने पर असली साइट चालू होगी</div>` : ""}`;
 }
 function actrow(showBack) {
@@ -440,7 +440,6 @@ const schoolPic = (small) => `<figure class="schoolpic${small ? " sm" : ""}"><im
 // ---------- Login ----------
 function loginView(msg = "") {
   render(`<div class="login-wrap">
-  ${schoolPic()}
   <section class="hero hero-slides">
     <div class="slides" id="slides">
       <img src="slides/s1.jpg?v=1" alt="हर अध्याय की वीडियो क्लास" width="1280" height="720" class="on">
