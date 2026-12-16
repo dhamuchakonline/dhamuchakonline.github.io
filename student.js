@@ -359,7 +359,7 @@ function clockText() {
   const dt = d.toLocaleDateString("hi-IN", { day: "numeric", month: "long", year: "numeric" });
   const tm = d.toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit", second: "2-digit", hour12: true }).toUpperCase();
   const P = dayPart(d);
-  return `<span class="tod">${P.ic} ${P.g}</span><span>📅 ${day}, ${dt}</span><span>⏰ ${tm}</span>`;
+  return `<span>📅 ${day}, ${dt}</span><span>⏰ ${tm}</span>`;
 }
 setInterval(() => { const c = document.getElementById("clockbar"); if (c) c.innerHTML = clockText(); if (new Date().getSeconds() === 0) applyDayPart(); }, 1000);
 
@@ -379,8 +379,8 @@ function back() { history.back(); }
 function capName(v) { return String(v).replace(/\s+/g, " ").replace(/(^|\s)([a-z])/g, (m, a, b) => a + b.toUpperCase()); }
 function header(showBack) {
   return `<header class="top"><div class="top-in">
-    <div class="brand"><div class="brand-row"><img class="logo blogo" src="school-logo.jpg" alt="शिक्षा विभाग, बिहार सरकार"><div class="school"><span class="sn">${esc(SCHOOL_NAME)}</span><small class="sd">🏫 धामुचक विद्यालय की ओर से · निःशुल्क ऑनलाइन कक्षा</small></div><img class="logo blogo blogo2" src="school-logo.jpg" alt="" aria-hidden="true"></div></div>
-  </div>${ticker()}<div class="clockbar" id="clockbar">${clockText()}</div><div class="langsw" role="group" aria-label="Language"><span>🌐 भाषा / Language:</span><button type="button" data-l="hi">हिन्दी</button><button type="button" data-l="en">English</button></div></header>
+    <div class="brand"><div class="brand-row"><div class="school"><span class="sn">${esc(SCHOOL_NAME)}</span><small class="sd">🏫 धामुचक विद्यालय की ओर से · निःशुल्क ऑनलाइन कक्षा</small></div></div></div>
+  </div><div class="clockbar" id="clockbar">${clockText()}</div><div class="langsw" role="group" aria-label="Language"><span>🌐 भाषा / Language:</span><button type="button" data-l="hi">हिन्दी</button><button type="button" data-l="en">English</button></div></header>
   ${DEMO ? `<div class="demo">डेमो मोड — Firebase जोड़ने पर असली साइट चालू होगी</div>` : ""}`;
 }
 function actrow(showBack) {
