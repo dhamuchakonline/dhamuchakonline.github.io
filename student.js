@@ -482,7 +482,7 @@ function loginView(msg = "") {
       <div class="fld"><span class="fl">🎒 Click on your Class</span>
         <select name="cls" required class="clsel" tabindex="-1" aria-hidden="true"><option value="">चुनें</option>${CLASSES.map((c) => `<option value="${c}">कक्षा ${c}</option>`).join("")}</select>
         <div class="chips" id="chips" role="radiogroup" aria-label="कक्षा चुनें">${CLASSES.map((c, i) => `<button type="button" class="chip c${i % 4}" data-c="${c}" role="radio" aria-checked="false"><span class="ci">${["📘", "📗", "📙", "📕"][i % 4]}</span><b>${c}</b><small>Class</small></button>`).join("")}</div></div>
-      <label>🏫 School UDISE Code<input name="code" inputmode="numeric" required autocomplete="off"></label>
+      <label>🏫 School UDISE Code<input name="code" inputmode="numeric" required autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="14"></label>
       <div class="err">${esc(msg)}</div>
       <button class="primary" type="submit">पढ़ाई शुरू करें →</button>
     </form>
@@ -516,12 +516,25 @@ function loginView(msg = "") {
     el.addEventListener("input", () => el.setCustomValidity(""));
   });
   f.cls.addEventListener("invalid", () => { const c = document.getElementById("chips"); c.classList.add("need"); c.scrollIntoView({ block: "center", behavior: "smooth" }); });
+  { // UDISE: नया अंक आधा सेकंड दिखे, फिर ● बन जाए (पासवर्ड जैसा)
+    const c = f.code; let real = "", t = null; c.dataset.real = "";
+    c.addEventListener("input", () => {
+      const v = c.value;
+      if (v.length > real.length) real += v.slice(real.length).replace(/[^0-9]/g, "");
+      else real = real.slice(0, v.length);
+      real = real.slice(0, 14); c.dataset.real = real;
+      clearTimeout(t);
+      c.value = "●".repeat(Math.max(0, real.length - 1)) + real.slice(-1);
+      if (real.length && v.length > 0) t = setTimeout(() => { c.value = "●".repeat(real.length); }, 500);
+      try { c.setSelectionRange(c.value.length, c.value.length); } catch {}
+    });
+  }
   f.onsubmit = async (e) => {
     e.preventDefault();
     const btn = f.querySelector("button.primary");
     btn.disabled = true; btn.textContent = "जाँच हो रही है…";
     try {
-      me = await S.studentLogin(capName(f.sname.value), f.cls.value, f.code.value);
+      me = await S.studentLogin(capName(f.sname.value), f.cls.value, f.code.dataset.real || f.code.value.replace(/\D/g, ""));
       setupHistory();       // login पेज history से हट जाता है
       route();
     } catch (err) {
