@@ -479,9 +479,9 @@ function loginView(msg = "") {
     <div class="fillbadge">✍️ यहाँ भरें 👇</div>
     <form id="f">
       <label>👤 Your Name<input name="sname" required autocomplete="name" autocapitalize="words" placeholder="Ex: Rahul Kumar" maxlength="50"></label>
-      <div class="fld"><span class="fl">🎒 अपनी कक्षा</span>
+      <div class="fld"><span class="fl">🎒 Class</span>
         <select name="cls" required class="clsel" tabindex="-1" aria-hidden="true"><option value="">चुनें</option>${CLASSES.map((c) => `<option value="${c}">कक्षा ${c}</option>`).join("")}</select>
-        <div class="chips" id="chips" role="radiogroup" aria-label="कक्षा चुनें">${CLASSES.map((c, i) => `<button type="button" class="chip c${i % 4}" data-c="${c}" role="radio" aria-checked="false"><span class="ci">${["📘", "📗", "📙", "📕"][i % 4]}</span><b>${c}</b><small>कक्षा</small></button>`).join("")}</div></div>
+        <div class="chips" id="chips" role="radiogroup" aria-label="कक्षा चुनें">${CLASSES.map((c, i) => `<button type="button" class="chip c${i % 4}" data-c="${c}" role="radio" aria-checked="false"><span class="ci">${["📘", "📗", "📙", "📕"][i % 4]}</span><b>${c}</b><small>Class</small></button>`).join("")}</div></div>
       <label>🏫 School UDISE Code<input name="code" inputmode="numeric" required autocomplete="off"></label>
       <div class="err">${esc(msg)}</div>
       <button class="primary" type="submit">पढ़ाई शुरू करें →</button>
