@@ -769,3 +769,7 @@ body.stu.dark .school .sd{color:#fde68a;background:rgba(245,158,11,.14);border-c
 
 /* ===== वीडियो आगे-पीछे की अपनी पट्टी (फ़ोन के डेस्कटॉप मोड में भी चले, पेज ज़ूम न हो) ===== */
 .player video{touch-action:manipulation}
+
+/* वीडियो/तस्वीर को खींचकर सेव करने से रोकना */
+.player video, .player img, .stu img{-webkit-user-drag:none;user-drag:none}
+.player{-webkit-touch-callout:none}

@@ -863,3 +863,10 @@ document.addEventListener("fullscreenchange", () => {
     });
   }, { passive: true });
 })();
+
+// कॉपी से हल्की सुरक्षा: वीडियो और तस्वीरों पर राइट-क्लिक/खींचकर सेव बंद (कोड-बॉक्स और टाइपिंग वाली जगह पहले जैसी चलती है)
+(function () {
+  const guard = (t) => t && t.closest && t.closest("video, img, .player, .vidwrap");
+  document.addEventListener("contextmenu", (e) => { if (guard(e.target)) e.preventDefault(); }, true);
+  document.addEventListener("dragstart", (e) => { if (guard(e.target)) e.preventDefault(); }, true);
+})();
