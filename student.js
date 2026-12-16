@@ -731,10 +731,14 @@ async function chapterView(cls, stream, sid, id) {
     });
     // वीडियो पर डबल-टैप: दाएँ हिस्से में 10 सेकंड आगे, बाएँ में 10 सेकंड पीछे (नीचे की पट्टी वाला हिस्सा छोड़कर)
     vid.addEventListener("dblclick", (e) => {
-      const r = vid.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = e.clientY - r.top;
-      if (y > r.height - 64) return;
+      // जगह स्क्रीन-ज़ूम पर निर्भर न हो, इसलिए वीडियो के अपने भीतर की स्थिति (offsetX/offsetY) से तय करते हैं
+      const w = vid.clientWidth || 1, h = vid.clientHeight || 1;
+      const x = e.target === vid ? e.offsetX / w : (e.clientX - vid.getBoundingClientRect().left) / w;
+      const y = e.target === vid ? e.offsetY : e.clientY - vid.getBoundingClientRect().top;
+      if (y > h - 64) return;
+      e.preventDefault();
       if (x < 0.4) vid.currentTime = Math.max(0, vid.currentTime - 10);
-      else if (x > 0.6) vid.currentTime = Math.min(vid.duration || 1e9, vid.currentTime + 10);
+      else if (x > 0.6) vid.currentTime = Math.min(isFinite(vid.duration) ? vid.duration : 1e9, vid.currentTime + 10);
     });
     // स्पीड बटन (0.5× से 3×)
     const sb = document.getElementById("speeds");
