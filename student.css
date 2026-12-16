@@ -772,3 +772,21 @@ body.stu.dark .school .sd{color:#fde68a;background:rgba(245,158,11,.14);border-c
 
 /* स्कूल की फ़ोटो वाला लोगो: गोल में भरकर */
 img[src="school-logo.jpg"]{object-fit:cover;border-radius:50%}
+
+/* --- लाइव वॉल क्लॉक --- */
+.stu .lcol{display:grid;gap:18px;align-content:start}
+.wclock{display:flex;align-items:center;gap:16px;padding:16px;border-radius:24px;background:linear-gradient(135deg,#1e1b4b,#312e81 55%,#0f766e);color:#fff;box-shadow:0 8px 24px rgba(30,27,75,.35)}
+.wc-face{flex:0 0 auto;width:min(40vw,170px)}
+.wc-face svg{width:100%;height:auto;display:block;filter:drop-shadow(0 4px 10px rgba(0,0,0,.4))}
+.wc-rim{fill:#fbbf24}.wc-bg{fill:#fffbeb}
+.wc-t{stroke:#94a3b8;stroke-width:1}.wc-T{stroke:#1e293b;stroke-width:2.4}
+.wc-n{font:700 15px system-ui,sans-serif;fill:#1e293b}
+.wc-h{stroke:#1e293b;stroke-width:6;stroke-linecap:round}.wc-m{stroke:#334155;stroke-width:4;stroke-linecap:round}.wc-s{stroke:#dc2626;stroke-width:2;stroke-linecap:round}
+.wc-c{fill:#dc2626;stroke:#fff;stroke-width:2}
+.wc-txt{min-width:0;flex:1}
+.wc-dig{font:800 clamp(22px,6vw,32px)/1.1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:1px;color:#fde047;text-shadow:0 0 12px rgba(253,224,71,.5)}
+.wc-date{font-size:12.5px;color:#c7d2fe;margin:4px 0 10px}
+.wc-msg{font-size:14.5px;font-weight:700;line-height:1.45;min-height:3em;color:#fff}
+.wc-msg.in{animation:wcin .6s ease both}
+@keyframes wcin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.wc-msg.in{animation:none}}

@@ -359,7 +359,7 @@ function clockText() {
   const dt = d.toLocaleDateString("hi-IN", { day: "numeric", month: "long", year: "numeric" });
   const tm = d.toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit", second: "2-digit", hour12: true }).toUpperCase();
   const P = dayPart(d);
-  return `<span>📅 ${day}, ${dt}</span><span>⏰ ${tm}</span>`;
+  return `<span>📅 ${day}, ${dt}</span>`;
 }
 setInterval(() => { const c = document.getElementById("clockbar"); if (c) c.innerHTML = clockText(); if (new Date().getSeconds() === 0) applyDayPart(); }, 1000);
 
@@ -438,9 +438,30 @@ const schoolPic = (small) => `<figure class="schoolpic${small ? " sm" : ""}"><im
   <figcaption><b>उत्क्रमित उच्च माध्यमिक (+2) विद्यालय, धामुचक</b><span>अंचल रजौली · जिला नवादा · बिहार</span></figcaption></figure>`;
 
 // ---------- Login ----------
+
+const WC_MSG = ["⏳ आपका समय कीमती है — इसे बर्बाद न करें!", "📖 जितना जल्दी हो सके, अपनी पढ़ाई शुरू करें।", "🚀 आज का एक चैप्टर, कल की बड़ी जीत!", "🎯 हर बीतता सेकंड आपको सफलता के क़रीब ले जा सकता है।", "💡 अभी शुरू करें — नाम, कक्षा और UDISE कोड डालें।"];
+let wcTimer = null;
+function startWallClock() {
+  clearInterval(wcTimer);
+  let mi = 0;
+  const tick = () => {
+    const h = document.getElementById("wcH");
+    if (!h) { clearInterval(wcTimer); return; }
+    const d = new Date(), sec = d.getSeconds() + d.getMilliseconds() / 1000, mn = d.getMinutes() + sec / 60, hr = (d.getHours() % 12) + mn / 60;
+    h.setAttribute("transform", `rotate(${hr * 30} 100 100)`);
+    document.getElementById("wcM").setAttribute("transform", `rotate(${mn * 6} 100 100)`);
+    document.getElementById("wcS").setAttribute("transform", `rotate(${sec * 6} 100 100)`);
+    document.getElementById("wcDig").textContent = d.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true }).toUpperCase();
+    document.getElementById("wcDate").textContent = d.toLocaleDateString("hi-IN", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  };
+  const msg = () => { const m = document.getElementById("wcMsg"); if (!m) return; m.classList.remove("in"); void m.offsetWidth; m.textContent = WC_MSG[mi++ % WC_MSG.length]; m.classList.add("in"); };
+  tick(); msg();
+  wcTimer = setInterval(tick, 100);
+  setInterval(() => { if (document.getElementById("wcMsg")) msg(); }, 4500);
+}
 function loginView(msg = "") {
   render(`<div class="login-wrap">
-  <section class="hero hero-slides">
+  <div class="lcol"><section class="hero hero-slides">
     <div class="slides" id="slides">
       <img src="slides/s1.jpg?v=1" alt="हर अध्याय की वीडियो क्लास" width="1280" height="720" class="on">
       <img src="slides/s2.jpg?v=1" alt="हर चैप्टर की PDF" width="1280" height="720">
@@ -450,6 +471,8 @@ function loginView(msg = "") {
       <img src="slides/s6.jpg?v=1" alt="हिन्दी / English" width="1280" height="720">
     </div>
   </section>
+  <section class="wclock" aria-label="लाइव घड़ी"><div class="wc-face"><svg viewBox="0 0 200 200" id="wcSvg"><circle cx="100" cy="100" r="96" class="wc-rim"/><circle cx="100" cy="100" r="88" class="wc-bg"/>${Array.from({length:60},(_,i)=>{const a=i*6*Math.PI/180,l=i%5?4:9,r1=84,r2=r1-l;return `<line x1="${100+r1*Math.sin(a)}" y1="${100-r1*Math.cos(a)}" x2="${100+r2*Math.sin(a)}" y2="${100-r2*Math.cos(a)}" class="${i%5?"wc-t":"wc-T"}"/>`}).join("")}${Array.from({length:12},(_,i)=>{const n=i+1,a=n*30*Math.PI/180;return `<text x="${100+66*Math.sin(a)}" y="${100-66*Math.cos(a)+6}" class="wc-n" text-anchor="middle">${n}</text>`}).join("")}<line id="wcH" x1="100" y1="100" x2="100" y2="56" class="wc-h"/><line id="wcM" x1="100" y1="100" x2="100" y2="38" class="wc-m"/><line id="wcS" x1="100" y1="112" x2="100" y2="26" class="wc-s"/><circle cx="100" cy="100" r="5" class="wc-c"/></svg></div>
+  <div class="wc-txt"><div class="wc-dig" id="wcDig">--:--:--</div><div class="wc-date" id="wcDate"></div><div class="wc-msg" id="wcMsg"></div></div></section></div>
   ${FEST ? `<div class="festban">${FEST.ic} ${esc(FEST.txt)} ${FEST.ic}</div>` : ""}
   <section class="card login">
     <h2>Hello Student 👋🏻</h2>
@@ -469,6 +492,7 @@ function loginView(msg = "") {
   ${engPromo()}<p class="credit">🏫 प्रस्तुति: <b>उत्क्रमित उच्च माध्यमिक विद्यालय, धामुचक</b></p>${devCard()}
   <div class="visfoot" id="visfoot"><div class="vf-row"><span class="vf-i"><b id="vOn">–</b><small>Online Now</small></span><span class="vf-i"><b id="vTot">–</b><small>Total Visitors</small></span></div>
   <div class="vf-c">📧 Contact: <a href="mailto:uhsdhamuchak2000@gmail.com">uhsdhamuchak2000@gmail.com</a></div></div>`, false);
+  startWallClock();
   visitorStats();
   const f = document.getElementById("f");
   // तस्वीरें बारी-बारी से बदलें
