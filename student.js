@@ -652,7 +652,7 @@ async function chapterView(cls, stream, sid, id) {
   <div class="chhead"><div class="num">${esc(c.number)}</div><div><h2>${esc(c.title)}${subT(c)}</h2><div class="s">अध्याय ${esc(c.number)}${c.minutes ? ` · ${esc(c.minutes)} मिनट` : ""}</div></div><span id="pring" class="pwater">${water(p0)}</span></div>
   <div class="player" id="player">
     ${c.video
-      ? `<video src="${esc(c.video)}" controls controlsList="nodownload nofullscreen" disablepictureinpicture playsinline preload="metadata" oncontextmenu="return false"></video>`
+      ? `<video src="${esc(c.video)}" controls controlsList="nodownload nofullscreen noremoteplayback" disableRemotePlayback disablepictureinpicture playsinline preload="metadata" oncontextmenu="return false"></video>`
       : c.youtubeId
       ? `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(c.youtubeId)}?rel=0&modestbranding=1&playsinline=1&fs=0"
           title="${esc(c.title)}" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"></iframe>`
@@ -666,7 +666,7 @@ async function chapterView(cls, stream, sid, id) {
     <button class="fsbtn" id="fs" aria-label="पूरी स्क्रीन">⛶</button>
   </div>
   ${c.video ? `<div class="speeds" id="speeds"><span>⚡ Speed</span>${[0.5,0.75,1,1.25,1.5,2,3].map((x) => `<button class="sp${x === 1 ? " on" : ""}" data-r="${x}">${x}×</button>`).join("")}</div>` : ""}
-  ${c.extra ? `<div class="extra" style="margin:14px 0"><h4>⚡ ${esc(c.extra.title)}</h4><video src="${esc(c.extra.video)}" controls controlsList="nodownload" disablepictureinpicture playsinline preload="metadata" oncontextmenu="return false" onplay="document.querySelector('#player video')?.pause()" style="width:100%;border-radius:12px"></video></div>` : ""}
+  ${c.extra ? `<div class="extra" style="margin:14px 0"><h4>⚡ ${esc(c.extra.title)}</h4><video src="${esc(c.extra.video)}" controls controlsList="nodownload noremoteplayback" disableRemotePlayback disablepictureinpicture playsinline preload="metadata" oncontextmenu="return false" onplay="document.querySelector('#player video')?.pause()" style="width:100%;border-radius:12px"></video></div>` : ""}
   ${notes ? `<button class="pdfbar${c.video && p0 < 100 ? " lock" : ""}" id="pdfbtn" style="--pp:${c.video ? p0 : 100}%"><span class="pf"></span><span class="pt" id="pdft">${pdfLabel(c, p0)}</span></button>` : ""}
   <div class="tools">${p0 >= 100 || c.video ? "" : `<button class="btn okb" id="markdone">✓ पूरा हुआ</button>`}<button class="btn quizb" id="quizbtn" ${p0 >= 100 ? "" : "hidden"}>📝 Quiz${qScore(c.id) != null ? ` · ⭐ ${qScore(c.id)}/5` : ""}</button></div>
   ${next ? `<div class="upnext" style="${cvars(sid)}"><div class="un-l"><small>UP NEXT · Chapter ${esc(next.number)}</small><b>${esc(next.title)}</b>${subT(next)}</div>
