@@ -769,3 +769,6 @@ body.stu.dark .school .sd{color:#fde68a;background:rgba(245,158,11,.14);border-c
 
 /* ===== वीडियो आगे-पीछे की अपनी पट्टी (फ़ोन के डेस्कटॉप मोड में भी चले, पेज ज़ूम न हो) ===== */
 .player video{touch-action:manipulation}
+
+/* स्कूल की फ़ोटो वाला लोगो: गोल में भरकर */
+img[src="school-logo.jpg"]{object-fit:cover;border-radius:50%}
