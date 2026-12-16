@@ -823,3 +823,12 @@ body.stu.dark .login input{border-color:#4338ca}
 .devcard{max-width:none!important;width:100%;box-sizing:border-box;margin:18px 0 12px!important;padding:18px 20px;border-radius:20px;gap:18px}
 .devcard .dv-av{width:64px;height:64px;font-size:32px}
 .devcard b{font-size:24px}
+/* लॉगिन: साफ़ चमकदार बॉक्स */
+.stu .login{border-width:3px!important;background:linear-gradient(#fff,#f5f3ff) padding-box,linear-gradient(135deg,#6366f1,#06b6d4,#f59e0b,#ec4899) border-box!important;box-shadow:0 0 0 5px rgba(99,102,241,.22),0 18px 44px rgba(99,102,241,.45)!important}
+body.stu.dark .login{background:linear-gradient(#111827,#1e1b4b) padding-box,linear-gradient(135deg,#6366f1,#06b6d4,#f59e0b,#ec4899) border-box!important}
+.stu .login input{border:2.5px solid #6366f1!important;background:#eef2ff!important;color:#0f172a;font-weight:700;box-shadow:0 3px 10px rgba(99,102,241,.2)}
+.stu .login input::placeholder{color:#64748b;font-weight:600}
+.stu .login input:focus{border-color:#ec4899!important;background:#fff!important;box-shadow:0 0 0 5px rgba(236,72,153,.28)!important}
+body.stu.dark .login input{background:#1e293b!important;color:#f8fafc;border-color:#818cf8!important}
+body.stu.dark .login input:focus{background:#0f172a!important}
+.stu .login input.bad{border-color:#ef4444!important;background:#fee2e2!important}
