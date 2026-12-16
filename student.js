@@ -506,10 +506,11 @@ function loginView(msg = "") {
     if (nv !== el.value) { el.value = nv; try { el.setSelectionRange(a, b); } catch {} }
   });
   f.querySelectorAll(".chip").forEach((b) => b.onclick = () => {
-    f.cls.value = b.dataset.c;
+    f.cls.value = b.dataset.c; f.cls.setCustomValidity("");
     f.querySelectorAll(".chip").forEach((x) => { const on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-checked", on); });
     document.getElementById("chips").classList.remove("need");
   });
+  f.cls.setCustomValidity("Please select your Class 👆");
   f.cls.addEventListener("invalid", () => { const c = document.getElementById("chips"); c.classList.add("need"); c.scrollIntoView({ block: "center", behavior: "smooth" }); });
   f.onsubmit = async (e) => {
     e.preventDefault();
