@@ -204,3 +204,12 @@
 - 15 दिसंबर 20:07: म्यूज़िक वीडियो के पहले ही सेकंड से चले (गाने की शुरुआती ~1.9 सेकंड ख़ामोशी काटी, फ़ेड-इन 0.3 s)। सर ने कहा: टैप करते ही म्यूज़िक चालू होना चाहिए।
 - 2026-12-16 13:58: सर के कहने पर c9_eng ch1–17 को म्यूज़िक के साथ दोबारा बनाने के लिए jobs.txt के शुरू में डाला (पुराने वीडियो में म्यूज़िक नहीं था)।
 - 2026-12-17 15:05: c9_eng ch2/3/5 की टूटी फ़ोटो हटाकर दोबारा क़तार में; 26 म्यूज़िक-रीबिल्ड के पुराने लॉग हटाकर क़तार में (worker EXIT 0 वाले जॉब छोड़ देता है, इसलिए लॉग हटाना ज़रूरी)।
+
+## 18 दिसंबर — Grammar / Writing / Revision सेक्शन (नोट)
+- English Grammar (class 9:7, 10:10, 11:18, 12:14) और Writing (9:5, 10:6, 11:5, 12:5): ids `c{cls}_english_51..`, group "grammar". हर वीडियो में motion + speak_screen (जो स्क्रीन पर लिखा वही बोला जाए) + "उदाहरण" slide + 3 Fill in the Blanks (gram/extras.py, apply_extras.py; scripts दोबारा बनें तो apply_extras.py फिर चलाएँ)।
+- Hindi व्याकरण/लेखन: 9:14, 10:10, 11:6, 12:6 (gram/h*.py, hlib.py)। Sanskrit: 9:7, 10:7 (s9.py, s10.py, slib.py)। Maths revision: 9:3, 10:3; Science revision: 9:1, 10:1 (gram/m9.py, mlib.py, flag `letters`)।
+- English उच्चारण: ipa2dev.py English शब्द देवनागरी में बदलकर Hindi voice `hf_alpha` से बोलता है (राम→राम, sin→साइन)।
+- publish.py: number>=50 और subject english/hindi/sanskrit/maths/science → group "grammar"; class-12 english/hindi grammar → repo class-10-b।
+- job नाम: `c9_hin_ch51 hin 51`, `c9_san_ch51 san 51`, `c9_math_ch51 math 51`, `c9_sci_ch51 sci 51`।
+- student.js header subject के अनुसार; cache-bust v=20261218f।
+- Question/model paper नहीं जोड़ने (सर ने मना किया)।
