@@ -258,7 +258,13 @@ def mixed_create(sent):
     for l_, txt_ in _runs(sent):
         txt_ = txt_.strip(" ,.")
         if not re.search(r"\w", txt_): continue
-        a_, sr_ = _K.create(txt_, voice=_KV, speed=0.97, lang=("hi" if l_ == "hi" else "en-us"))
+        if l_ != "hi":
+            try:
+                import sys as _sys; _sys.path.insert(0, "/home/claude/videos"); from ipa2dev import en2dev
+                txt_ = en2dev(txt_)
+            except Exception as _e:
+                print("en2dev fail", _e)
+        a_, sr_ = _K.create(txt_, voice=_KV, speed=0.97, lang="hi")
         out_ += [a_, _np.zeros(int(sr_ * 0.07), dtype=a_.dtype)]
     return _np.concatenate(out_), sr_
 
