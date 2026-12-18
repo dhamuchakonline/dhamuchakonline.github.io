@@ -260,7 +260,7 @@ def mixed_create(sent):
         if not re.search(r"\w", txt_): continue
         if l_ != "hi":
             try:
-                import sys as _sys; _sys.path.insert(0, "/home/claude/videos"); from ipa2dev import en2dev
+                import sys as _sys; _sys.path.insert(0, "/home/claude/videos"); import ipa2dev; ipa2dev.LETTERS = bool(META.get('letters')); from ipa2dev import en2dev
                 txt_ = en2dev(txt_)
             except Exception as _e:
                 print("en2dev fail", _e)

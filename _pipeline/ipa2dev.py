@@ -32,14 +32,17 @@ def word2dev(ipa):
         else:
             res+= (x[1] if prevc else x[2]); prevc=False
     return res
-OVR={"ram":"राम","verb":"वर्ब","verbs":"वर्ब्स","shyam":"श्याम","ravi":"रवि","the":"द","a":"अ","i":"आई","is":"इज़","are":"आर","he":"ही","she":"शी","we":"वी","you":"यू","they":"दे","it":"इट","to":"टू","of":"ऑफ़","and":"एंड","not":"नॉट","no":"नो","or":"ऑर","but":"बट","in":"इन","on":"ऑन","at":"ऐट","by":"बाय","for":"फ़ॉर","with":"विद","was":"वाज़","were":"वर","has":"हैज़","have":"हैव","had":"हैड","be":"बी","been":"बीन","do":"डू","does":"डज़","did":"डिड","will":"विल","can":"कैन","may":"मे","must":"मस्ट","should":"शुड","would":"वुड","could":"कुड","my":"माय","me":"मी","him":"हिम","her":"हर","his":"हिज़","us":"अस","them":"देम","this":"दिस","that":"दैट","there":"देयर","what":"वॉट","who":"हू","whom":"हूम","which":"विच","when":"वेन","where":"वेयर","why":"व्हाय","how":"हाउ","if":"इफ़","so":"सो","as":"ऐज़","than":"दैन","too":"टू","very":"वेरी","one":"वन","two":"टू","three":"थ्री","four":"फ़ोर","five":"फ़ाइव","six":"सिक्स","ten":"टेन","plus":"प्लस"}
+OVR={"sin":"साइन","cos":"कॉस","tan":"टैन","cot":"कॉट","sec":"सेक","theta":"थीटा","log":"लॉग","pi":"पाई","ram":"राम","verb":"वर्ब","verbs":"वर्ब्स","shyam":"श्याम","ravi":"रवि","the":"द","a":"अ","i":"आई","is":"इज़","are":"आर","he":"ही","she":"शी","we":"वी","you":"यू","they":"दे","it":"इट","to":"टू","of":"ऑफ़","and":"एंड","not":"नॉट","no":"नो","or":"ऑर","but":"बट","in":"इन","on":"ऑन","at":"ऐट","by":"बाय","for":"फ़ॉर","with":"विद","was":"वाज़","were":"वर","has":"हैज़","have":"हैव","had":"हैड","be":"बी","been":"बीन","do":"डू","does":"डज़","did":"डिड","will":"विल","can":"कैन","may":"मे","must":"मस्ट","should":"शुड","would":"वुड","could":"कुड","my":"माय","me":"मी","him":"हिम","her":"हर","his":"हिज़","us":"अस","them":"देम","this":"दिस","that":"दैट","there":"देयर","what":"वॉट","who":"हू","whom":"हूम","which":"विच","when":"वेन","where":"वेयर","why":"व्हाय","how":"हाउ","if":"इफ़","so":"सो","as":"ऐज़","than":"दैन","too":"टू","very":"वेरी","one":"वन","two":"टू","three":"थ्री","four":"फ़ोर","five":"फ़ाइव","six":"सिक्स","ten":"टेन","plus":"प्लस"}
 DIG=['ज़ीरो','वन','टू','थ्री','फ़ोर','फ़ाइव','सिक्स','सेवन','एट','नाइन']
 NUM={10:'टेन',11:'इलेवन',12:'ट्वेल्व',20:'ट्वेंटी',50:'फ़िफ़्टी',100:'हंड्रेड'}
+LETTERS=False
+LN=dict(a='ए',b='बी',c='सी',d='डी',e='ई',f='एफ़',g='जी',h='एच',i='आई',j='जे',k='के',l='एल',m='एम',n='एन',o='ओ',p='पी',q='क्यू',r='आर',s='एस',t='टी',u='यू',v='वी',w='डब्ल्यू',x='एक्स',y='वाई',z='ज़ेड')
 def en2dev(text):
     words=re.findall(r"[A-Za-z']+|\d+|[^\sA-Za-z\d]",text)
     out=[]
     for w in words:
-        if re.match(r"[A-Za-z']+$",w) and w.lower() in OVR: out.append(OVR[w.lower()])
+        if LETTERS and w.isalpha() and w.isascii() and len(w)<=3 and w.lower() not in ('sin','cos','tan','cot','sec','log','the','of','is','or'): out.append(' '.join(LN[c] for c in w.lower()))
+        elif re.match(r"[A-Za-z']+$",w) and w.lower() in OVR: out.append(OVR[w.lower()])
         elif re.match(r"[A-Za-z']+$",w):
             ph=_B.phonemize([w.lower()],strip=True)[0]
             out.append(word2dev(ph))
