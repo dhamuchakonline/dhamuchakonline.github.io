@@ -68,6 +68,8 @@ if cls in POOL:
         vrepo = min((H / r for r in POOL[cls] if (H / r).exists()), key=mb)
 elif cls == "12" and subject in ("physics", "chemistry", "biology", "maths"):
     vrepo = H / "class-12"
+elif cls == "12" and subject == "english" and number >= 50:
+    vrepo = H / "class-10-b"   # कक्षा 12 ग्रामर: बाक़ी 12-repo भरे हैं, class-10-b में जगह है
 elif cls == "12" and subject in ("computer", "multimedia", "yoga"):
     vrepo = H / "class-12-b"
 elif cls == "12":
@@ -79,7 +81,7 @@ else:
 if vrepo is not None and not vrepo.exists():
     raise SystemExit(f"repo {vrepo} clone नहीं है")
 if vrepo is not None:
-    vrel = (f"c12_{subject}" if cls == "12" and vrepo.name == "class-11-c" else subject) + f"/ch{number:02d}.mp4"
+    vrel = (f"c12_{subject}" if cls == "12" and vrepo.name in ("class-11-c", "class-10-b") else subject) + f"/ch{number:02d}.mp4"
     (vrepo / vrel).parent.mkdir(parents=True, exist_ok=True)
     shutil.copy(web, vrepo / vrel)
     rel = f"/{vrepo.name}/{vrel}"
@@ -100,8 +102,11 @@ if oldvid and oldvid != rel:
 # कक्षा 10 विज्ञान: "तत्वों का आवर्त वर्गीकरण" (स्लॉट 14) किताब में अध्याय 5 है; पुराने स्लॉट 5–13 अध्याय 6–14 दिखेंगे
 disp = number
 if str(cls) == "10" and subject == "science": disp = {14: 5, 13: 15, 15: 14, 16: 16}.get(number) or (number + 1 if number >= 5 else number)
+gram = subject == "english" and number >= 50
+if gram: disp = number - 50
 entry = {"id": cid, "class": cls, "subject": subject, "number": disp, "title": M["title"], "title_en": M["title_en"],
          "video": rel, "minutes": round(dur / 60), "notes": old["notes"] if old and old.get("keep_notes") else notes}
+if gram: entry["group"] = "grammar"
 if old and old.get("extra"): entry["extra"] = old["extra"]   # सर का भेजा रिवीज़न वीडियो
 if old and old.get("pics"): entry["pics"] = old["pics"]   # PDF के फ़ोटो (tools/pics.py बनाता है)
 data = [x for x in data if x["id"] != cid] + [entry]
