@@ -42,6 +42,7 @@ CHARCSS = ".wrap{right:410px!important;top:118px!important}.row .pic img{max-hei
 ITEMS_JS = """() => { const q='.pts li, table tr, .words, .eqbox, .note, .big, .sub2, .q, .ans, .cmp .card, .bal .pan, .anim, .gal .pic';
   return [...document.querySelectorAll(q)].map(e=>{const r=e.getBoundingClientRect(); return {y:r.top+r.height/2, x1:r.right, text:(e.innerText||'').trim().slice(0,200)}}); }"""
 W, H, FPS = 1280, 720, 30
+MO_E, MO_X, MO_FR = 20, 6, 12  # motion: entrance/exit frames at 12 fps
 
 def chem(s):
     s = html.escape(s, quote=False).replace("&lt;br&gt;", "<br>")
@@ -109,6 +110,37 @@ td{{padding:8px 30px;border-bottom:2px solid #e3e8ee;text-align:center}} tr:firs
 .foot{{position:absolute;bottom:14px;right:34px;font-size:18px;color:#8090a8}}
 """
 
+
+MOTION_CSS = """
+@keyframes inX{from{opacity:0;transform:translate(var(--dx,0),var(--dy,0)) scale(var(--s,1)) rotate(var(--r,0deg))}60%{opacity:1}to{opacity:1;transform:none}}
+@keyframes popI{0%{transform:scale(0) rotate(-40deg)}70%{transform:scale(1.35) rotate(8deg)}100%{transform:scale(1)}}
+@keyframes outX{to{opacity:0;transform:translate(var(--ex,-110%),var(--ey,0)) scale(var(--es,1))}}
+@keyframes glow{from{box-shadow:0 0 0 rgba(255,193,7,0)}to{box-shadow:0 0 28px rgba(255,193,7,.75)}}
+.m0{--hx:-115%;--hy:0;--ix:115%;--iy:0;--is:1;--ex:-110%;--ey:0}
+.m1{--hx:0;--hy:-130%;--ix:-115%;--iy:0;--is:1;--ex:110%;--ey:0}
+.m2{--hx:0;--hy:0;--hs:.2;--ix:0;--iy:0;--is:.3;--ex:0;--ey:0;--es:.2}
+.m3{--hx:115%;--hy:0;--ix:0;--iy:140%;--is:1;--ex:0;--ey:-120%}
+.m4{--hx:0;--hy:140%;--ix:115%;--iy:0;--is:1;--ex:-110%;--ey:0}
+.m5{--hx:-115%;--hy:0;--ix:0;--iy:-140%;--is:.6;--ex:0;--ey:120%}
+.mo .head{--dx:var(--hx);--dy:var(--hy);--s:var(--hs,1);animation:inX .75s cubic-bezier(.2,.9,.3,1) both}
+.mo .head .ic{display:inline-block;animation:popI .8s .45s both}
+.mo .pts li,.mo .q,.mo .words,.mo .ans,.mo .think,.mo .note,.mo .pic,.mo table tr,.mo .big,.mo .sub2{--dx:var(--ix);--dy:var(--iy);--s:var(--is);animation:inX .62s cubic-bezier(.2,.9,.3,1) both}
+.mo .eqbox{--dx:var(--ix);--dy:var(--iy);--s:var(--is);animation:inX .7s cubic-bezier(.2,.9,.3,1) .3s both,glow 1.1s .9s 1 alternate both}
+.mo .cmp .card:nth-child(1){--dx:-115%;--dy:0;--s:1;animation:inX .7s cubic-bezier(.2,.9,.3,1) .35s both}
+.mo .cmp .card:nth-child(2){--dx:115%;--dy:0;--s:1;animation:inX .7s cubic-bezier(.2,.9,.3,1) .55s both}
+.mo .cmp .card .ic{display:inline-block;animation:popI .7s .9s both}
+.mo .pts li:nth-child(1),.mo table tr:nth-child(1){animation-delay:.35s}
+.mo .pts li:nth-child(2),.mo table tr:nth-child(2){animation-delay:.5s}
+.mo .pts li:nth-child(3),.mo table tr:nth-child(3){animation-delay:.65s}
+.mo .pts li:nth-child(4),.mo table tr:nth-child(4){animation-delay:.8s}
+.mo .pts li:nth-child(5),.mo table tr:nth-child(5){animation-delay:.95s}
+.mo .pts li:nth-child(n+6),.mo table tr:nth-child(n+6){animation-delay:1.05s}
+.mo .words,.mo .q{animation-delay:.3s}.mo .note,.mo .sub2,.mo .ans,.mo .think{animation-delay:.9s}.mo .big{animation-delay:.35s}
+body.exiting .inner{animation:outX .45s cubic-bezier(.6,0,.9,.4) both}
+body.exiting .inner *{animation:none!important}
+body.exiting .inner .cmp .card,body.exiting .inner .pts li{opacity:1;transform:none}
+"""
+
 def pic(img, cap=""):
     pth = img if img.startswith("/") else f"/home/claude/videos/img/{img}"
     if not os.path.exists(pth):
@@ -119,6 +151,7 @@ def pic(img, cap=""):
     uri = f"data:{mime};base64," + base64.b64encode(open(pth, "rb").read()).decode()
     return f'<div class="pic"><img src="{uri}"><div class="cap">{txt(cap)}</div></div>' if cap else f'<div class="pic"><img src="{uri}"></div>'
 
+MOTION_IDX = 0
 def slide_html(sc, reveal=True):
     k = sc["kind"]
     top = f'<div class="top"><span><b>{META["cls"]}</b> · {META["subject"]} · {META["chapter"]}</span><span>Upgraded High School, Dhamuchak</span></div>'
@@ -169,7 +202,7 @@ def slide_html(sc, reveal=True):
         body = head() + f'<div class="eqbox">{chem(sc["eq"])}</div><table>{rows}</table>'
     else:
         raise ValueError(k)
-    return f'<!doctype html><html><head><meta charset=utf-8><style>{CSS}{CHARCSS if (CHAR and k not in ('title','end')) else ''}</style></head><body>{deco}{top}<div class="wrap"><div class="inner">{body}</div></div><div class="foot">dhamuchakonline.github.io</div></body></html>'
+    return f'<!doctype html><html><head><meta charset=utf-8><style>{CSS}{CHARCSS if (CHAR and k not in ('title','end')) else ''}{MOTION_CSS if (META.get('motion') and k not in ('title','end','anim')) else ''}</style></head><body class="{('mo m'+str(MOTION_IDX)) if (META.get('motion') and k not in ('title','end','anim')) else ''}">{deco}{top}<div class="wrap"><div class="inner">{body}</div></div><div class="foot">dhamuchakonline.github.io</div></body></html>'
 
 def run(cmd):
     r = subprocess.run(cmd, capture_output=True, text=True)
@@ -180,12 +213,61 @@ def run(cmd):
 def dur(f):
     return float(run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(f)]).strip())
 
+
+# ---- "जो स्क्रीन पर लिखा है वही बोलो": स्क्रीन-टेक्स्ट से narration; हिंदी हिस्सा hi, अंग्रेज़ी हिस्सा en-us में ----
+_DEVR = re.compile(r"[\u0900-\u097F]"); _LATR = re.compile(r"[A-Za-z]")
+_EMO = re.compile("[\U0001F000-\U0001FFFF\u2600-\u27BF\u2B00-\u2BFF\uFE0F\u200d\u2714\u2717\u2718\u00d7\u2194]")
+def _clean_say(t):
+    t = str(t)
+    t = re.sub(r"<br\s*/?>", ". ", t); t = re.sub(r"<[^>]+>", "", t); t = re.sub("[\u2717\u2718\u274c]", " ग़लत, ", t); t = re.sub("[\u2714\u2705]", " सही, ", t); t = t.replace("\u00d7", " गुणा "); t = _EMO.sub("", t)
+    t = t.replace("→", ", ").replace("=", " यानी ").replace("+", " plus ").replace("…", ".").replace("·", ", ")
+    t = re.sub(r"[\"“”‘’*#_]", "", t)
+    t = re.sub(r"(?<=[A-Za-z0-9])/(?=[A-Za-z0-9])", " or ", t).replace("/", ", ")
+    t = re.sub(r"[()\[\]{}:;—–]", ", ", t); t = re.sub(r"(?<=\w)-(?=\w)", " ", t); t = re.sub(r"(?<![\w])-(?=\w)", "", t)
+    t = re.sub(r"\s*,(\s*,)+", ",", t); t = re.sub(r"\s+", " ", t); t = re.sub(r"\s+,", ",", t).strip(" ,")
+    return t
+def screen_say(sc):
+    k = sc["kind"]; h = sc.get("head", "")
+    if k in ("content", "list"): parts_ = [h] + list(sc["points"])
+    elif k == "table": parts_ = [h, sc.get("eq", "")] + [", ".join(r) for r in sc["rows"]]
+    elif k == "compare": parts_ = [h, sc["left"]["t"], sc["left"]["d"], sc["right"]["t"], sc["right"]["d"]]
+    elif k == "eq": parts_ = [h, sc.get("words", ""), sc["eq"], sc.get("note", "")]
+    elif k == "big": parts_ = [h, sc["big"], sc.get("sub", "")]
+    elif k == "question": return _clean_say(h + ". " + sc["q"]) + " ... " + _clean_say("उत्तर। " + sc["a"])
+    else: return sc.get("say", "")
+    return " ".join((_clean_say(x).rstrip(".!?।") + ".") for x in parts_ if x and _clean_say(x))
+def _runs(sent):
+    toks = sent.split(); lab = []
+    for t_ in toks: lab.append("hi" if _DEVR.search(t_) else ("en" if _LATR.search(t_) else None))
+    cur = None
+    for i, l_ in enumerate(lab):
+        if l_ is None: lab[i] = cur
+        else: cur = l_
+    cur = next((l_ for l_ in lab if l_), "hi")
+    for i, l_ in enumerate(lab):
+        if l_ is None: lab[i] = cur
+    runs = []
+    for t_, l_ in zip(toks, lab):
+        if runs and runs[-1][0] == l_: runs[-1][1].append(t_)
+        else: runs.append([l_, [t_]])
+    return [(l_, " ".join(w_)) for l_, w_ in runs]
+def split_sents(t):
+    return [x.strip() for x in re.split(r"(?<=[।?!])\s+|(?<=[A-Za-z0-9\)])\.\s+|\n", t) if x.strip()]
+def mixed_create(sent):
+    out_ = []; sr_ = 24000
+    for l_, txt_ in _runs(sent):
+        txt_ = txt_.strip(" ,.")
+        if not re.search(r"\w", txt_): continue
+        a_, sr_ = _K.create(txt_, voice=_KV, speed=0.97, lang=("hi" if l_ == "hi" else "en-us"))
+        out_ += [a_, _np.zeros(int(sr_ * 0.07), dtype=a_.dtype)]
+    return _np.concatenate(out_), sr_
+
 # 1) parts: each scene -> 1 or 2 parts (question: before/after "...")
 parts = []
 OPEN = (f"उत्क्रमित उच्च माध्यमिक विद्यालय, धामुचक के बच्चों, आपका स्वागत है! "
         f"आज हम {META['subject_say']} का {META['chapter_say']}, {META.get('title_say', META['title'])}, शुरू करते हैं। तो चलिए, शुरू करते हैं!")
 for i, sc in enumerate(SCENES):
-    say = sc["say"]
+    say = screen_say(sc) if (META.get("speak_screen") and sc["kind"] not in ("title", "end", "anim")) else sc["say"]
     if sc["kind"] == "title":
         say = OPEN + (" " + say if say else "")
     if sc["kind"] == "question" and "..." in say:
@@ -201,9 +283,12 @@ with sync_playwright() as p:
     pg = br.new_page(viewport={"width": W, "height": H})
     for n, pt in enumerate(parts):
         png = OUT / f"s{n:03d}.png"
+        MOTION_IDX = pt["i"] % 6
+        _mo = bool(META.get("motion")) and SCENES[pt["i"]]["kind"] not in ("title", "end", "anim")
         pg.set_content(slide_html(SCENES[pt["i"]], pt["reveal"]), wait_until="load")
         pg.evaluate("document.fonts.ready")
         pg.wait_for_timeout(120)
+        if _mo: pg.evaluate("document.getAnimations().forEach(a=>a.finish())")
         pg.evaluate("""() => { const w = document.querySelector('.wrap'), i = document.querySelector('.inner');
           let z = 1; while (i.scrollHeight * z > w.clientHeight && z > 0.5) { z -= 0.04; i.style.zoom = z; } }""")
         sc_ = SCENES[pt["i"]]
@@ -217,6 +302,18 @@ with sync_playwright() as p:
             (OUT / f"s{n:03d}.png").write_bytes((OUT / f"s{n:03d}_f{nfr:03d}.png").read_bytes())
         else:
             pg.screenshot(path=str(png))
+        if _mo:
+            _first = not (n > 0 and parts[n - 1]["i"] == pt["i"]); _last = not (n + 1 < len(parts) and parts[n + 1]["i"] == pt["i"])
+            pt["mo"] = (_first, _last)
+            if _first:
+                for k_ in range(MO_E):
+                    pg.evaluate(f"document.getAnimations().forEach(a=>{{a.pause();a.currentTime={k_*1000//MO_FR}}})")
+                    pg.screenshot(path=str(OUT / f"s{n:03d}_e{k_:03d}.png"))
+            if _last:
+                pg.evaluate("document.getAnimations().forEach(a=>a.finish()); document.body.classList.add('exiting')")
+                for k_ in range(MO_X):
+                    pg.evaluate(f"document.getAnimations().forEach(a=>{{a.pause();a.currentTime={k_*1000//MO_FR}}})")
+                    pg.screenshot(path=str(OUT / f"s{n:03d}_x{k_:03d}.png"))
     br.close()
 print("slides:", len(parts))
 if frames_only:
@@ -250,10 +347,11 @@ for n, pt in enumerate(parts):
             try:
                 raw = OUT / f"r{n:03d}.wav"
                 if KOK:
-                    _parts = [x.strip() for x in re.split(r"(?<=[।?!])", pt["say"]) if x.strip()]
+                    _ss_ = bool(META.get("speak_screen")) and SCENES[pt["i"]]["kind"] not in ("title", "end", "anim")
+                    _parts = split_sents(pt["say"]) if _ss_ else [x.strip() for x in re.split(r"(?<=[।?!])", pt["say"]) if x.strip()]
                     _aud = []; _lastt = 0.0
                     for _x in _parts:
-                        _a, _sr = _K.create(_x, voice=_KV, speed=1.0, lang="hi")
+                        _a, _sr = mixed_create(_x) if _ss_ else _K.create(_x, voice=_KV, speed=1.0, lang="hi")
                         _lastt = sum(len(_z) for _z in _aud) / _sr
                         _aud += [_a, _np.zeros(int(_sr * 0.22), dtype=_a.dtype)]
                     (OUT / f"a{n:03d}.last").write_text(f"{_lastt:.3f}")
@@ -281,7 +379,18 @@ for n, pt in enumerate(parts):
     total += d
     if not scene.exists():
         tmp = OUT / f"tmp_{n:03d}.mp4"
-        if SCENES[pt["i"]]["kind"] == "anim":
+        if pt.get("mo"):
+            _lines = []; _f, _l = pt["mo"]; _fr = 1.0 / MO_FR
+            _nE = MO_E if _f else 0; _nX = MO_X if _l else 0
+            _hold = max(0.2, d - (_nE + _nX) * _fr)
+            for k_ in range(_nE): _lines += [f"file 's{n:03d}_e{k_:03d}.png'", f"duration {_fr:.4f}"]
+            _lines += [f"file 's{n:03d}.png'", f"duration {_hold:.4f}"]
+            for k_ in range(_nX): _lines += [f"file 's{n:03d}_x{k_:03d}.png'", f"duration {_fr:.4f}"]
+            _lines.append(_lines[-2])
+            (OUT / f"m{n:03d}.txt").write_text("\n".join(_lines) + "\n")
+            _vin = ["-f", "concat", "-safe", "0", "-i", str(OUT / f"m{n:03d}.txt")]
+            _vf = f"[0:v]fps={FPS},format=yuv420p,trim=duration={d:.3f},setpts=PTS-STARTPTS[v];"
+        elif SCENES[pt["i"]]["kind"] == "anim":
             _vin = ["-framerate", "10", "-i", str(OUT / f"s{n:03d}_f%03d.png")]
             _vf = f"[0:v]fps={FPS},format=yuv420p,tpad=stop_mode=clone:stop_duration=600,trim=duration={d:.3f},fade=in:0:6[v];"
         else:
