@@ -5697,6 +5697,18 @@
   ]
  },
  {
+  "id": "c10_maths_51",
+  "class": "10",
+  "subject": "maths",
+  "number": 1,
+  "title": "त्रिकोणमिति के सूत्र",
+  "title_en": "त्रिकोणमितीय अनुपात और सर्वसमिकाएँ",
+  "video": "/class-10-b/maths/ch51.mp4",
+  "minutes": 4,
+  "notes": "कहानी: ऊँचाई नापने की कला:\n• बिना चढ़े पेड़ की ऊँचाई नापनी हो, तो त्रिकोणमिति काम आती है।\n• समकोण त्रिभुज के भुजाओं के अनुपात से यह संभव है।\n\nछह अनुपात:\nसमकोण त्रिभुज में\nअनुपात | सूत्र\nsin theta | लंब बटा कर्ण\ncos theta | आधार बटा कर्ण\ntan theta | लंब बटा आधार\ncosec theta | कर्ण बटा लंब\nsec theta | कर्ण बटा आधार\ncot theta | आधार बटा लंब\n\nमुख्य मान:\n0, 30, 45, 60, 90 अंश\nकोण | sin | cos | tan\n0 | 0 | 1 | 0\n30 | 1 बटा 2 | root 3 बटा 2 | 1 बटा root 3\n45 | 1 बटा root 2 | 1 बटा root 2 | 1\n60 | root 3 बटा 2 | 1 बटा 2 | root 3\n90 | 1 | 0 | अपरिभाषित\n\nसर्वसमिकाएँ:\nतीन\nसंख्या | सूत्र\n1 | sin का वर्ग theta + cos का वर्ग theta = 1\n2 | 1 + tan का वर्ग theta = sec का वर्ग theta\n3 | 1 + cot का वर्ग theta = cosec का वर्ग theta\n\nपूरक कोण:\n90 अंश घटाकर\nसूत्र\nsin(90 - theta) = cos theta\ncos(90 - theta) = sin theta\ntan(90 - theta) = cot theta\nsec(90 - theta) = cosec theta\n\nरिक्त स्थान भरिए:\nरिक्त स्थान भरिए: sin 30 अंश का मान ____ है। → 1 बटा 2\n\nरिक्त स्थान भरिए:\nरिक्त स्थान भरिए: tan 45 अंश का मान ____ है। → 1\n\nरिक्त स्थान भरिए:\nरिक्त स्थान भरिए: sin का वर्ग theta + cos का वर्ग theta = ____ । → 1\n\nसार:\n• छह अनुपात: sin, cos, tan, cosec, sec, cot।\n• मुख्य कोणों के मान याद कीजिए।\n• तीन सर्वसमिकाएँ और पूरक कोण के सूत्र।",
+  "group": "grammar"
+ },
+ {
   "id": "c10_maths_02",
   "class": "10",
   "subject": "maths",
