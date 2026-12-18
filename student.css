@@ -853,3 +853,7 @@ body.stu.dark .login input:focus{background:#0f172a!important}
 html body.stu .card.login,html body.stu.dark .card.login{background:linear-gradient(160deg,#4338ca,#6d28d9 55%,#be185d)!important;color:#fff;border:3px solid #fde047!important}
 .devcard{justify-content:center!important;text-align:center!important}
 .devcard .dv-t{align-items:center;text-align:center}
+
+/* नाम वाला चलता वॉटरमार्क: हल्का-पारदर्शी, ताकि नीचे का शब्द पढ़ा जा सके (गहरा साया हटाया) */
+.player .wm{color:#fde047!important;opacity:.5!important;font-size:12px!important;font-weight:700!important;letter-spacing:.2px;text-shadow:0 0 1px rgba(0,0,0,.55)!important;background:none!important;padding:0!important;pointer-events:none}
+.player:fullscreen .wm,.player.pseudo-fs .wm{font-size:16px!important}
