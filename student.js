@@ -569,7 +569,6 @@ const myStream = () => (hasStreams(me.class) ? (streamOf(me.stream) ? me.stream 
 const isExam = (c) => c.group === "papers" || c.group === "pyq" || c.group === "examnotes";
 const EXAM_KINDS = [
   { k: "model", g: "papers", ic: "📝", t: "Model Paper", en: "अभ्यास मॉडल पेपर · हल सहित", c: "#6366f1,#8b5cf6" },
-  { k: "pyq", g: "pyq", ic: "🗂️", t: "Previous Year Questions", en: "पिछले सालों के प्रश्न पत्र · सारे साल एक PDF में", c: "#f59e0b,#ef4444" },
   { k: "notes", g: "examnotes", ic: "📒", t: "Notes", en: "परीक्षा के लिए नोट्स", c: "#06b6d4,#16a34a" },
 ];
 async function examView(cls, stream, kind, sid) {

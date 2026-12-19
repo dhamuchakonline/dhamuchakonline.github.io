@@ -17294,5 +17294,47 @@
   "speed": "1",
   "group": "papers",
   "pdf": "/exam/c10_english_model1.pdf"
+ },
+ {
+  "id": "c10_maths_n01",
+  "class": "10",
+  "subject": "maths",
+  "number": 9501,
+  "title": "परीक्षा नोट्स (रंगीन PDF)",
+  "title_en": "Exam Notes · Quick Revision · PDF",
+  "video": "",
+  "minutes": "",
+  "notes": "",
+  "speed": "1",
+  "group": "examnotes",
+  "pdf": "/exam/c10_maths_notes.pdf"
+ },
+ {
+  "id": "c10_science_n01",
+  "class": "10",
+  "subject": "science",
+  "number": 9501,
+  "title": "परीक्षा नोट्स (रंगीन PDF)",
+  "title_en": "Exam Notes · Quick Revision · PDF",
+  "video": "",
+  "minutes": "",
+  "notes": "",
+  "speed": "1",
+  "group": "examnotes",
+  "pdf": "/exam/c10_science_notes.pdf"
+ },
+ {
+  "id": "c10_english_n01",
+  "class": "10",
+  "subject": "english",
+  "number": 9501,
+  "title": "परीक्षा नोट्स (रंगीन PDF)",
+  "title_en": "Exam Notes · Quick Revision · PDF",
+  "video": "",
+  "minutes": "",
+  "notes": "",
+  "speed": "1",
+  "group": "examnotes",
+  "pdf": "/exam/c10_english_notes.pdf"
  }
 ]

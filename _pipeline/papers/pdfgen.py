@@ -68,6 +68,11 @@ def tagrow(marks,diff):
     dc={'Easy':'te','Medium':'tm','Hard':'th'}.get(diff,'tm')
     return f'<div class="tags"><span class="tag t1">{e(marks[0])}</span><span class="tag t2">{e(marks[1])}</span><span class="tag {dc}">{diff}</span></div>'
 def qcard(i,q,label):
+    if q.get('note'):
+        h=f'<div class="q"><div class="qt hi"><span class="n">{i}.</span> {q["q"]}</div>'
+        h+=f'<div class="ans hi"><span class="h">📌 मुख्य बिंदु</span> <span class="src">{e(q["chap"])}</span><div>{q["ans_html"]}</div></div>'
+        if q.get('tip'): h+=f'<div class="tip hi">⚡ <b>परीक्षा टिप:</b> {q["tip"]}</div>'
+        return h+'</div>'
     h=f'<div class="q"><div class="qt hi"><span class="n">{i}.</span> {q["q"]}</div>'
     h+=tagrow((label,f'{q["m"]} अंक / Marks'),q.get('d','Medium'))
     if q.get('opts'):
@@ -87,13 +92,15 @@ def build(P):
 <div class="credit"><img src="data:image/jpeg;base64,{LOGO}"><div><b>Created by Ankush Sir</b><small>English Teacher · UHS Dhamuchak (Rajauli, Nawada) · निःशुल्क ऑनलाइन कक्षा</small></div></div>
 <div class="cfoot"><span>संस्करण: v1.0</span><span>सत्र: {P["session"]}</span><span>by UHS Dhamuchak</span></div></div>''')
     H.append('<div class="pb hi"><h2 class="pt">परीक्षा निर्देश, चयन रणनीति एवं अध्याय-वार अंक विभाजन</h2><div class="bar">📋 परीक्षार्थियों के लिए मुख्य निर्देश</div><div class="box"><ul>'+''.join(f'<li>{x}</li>' for x in P['instr'])+'</ul></div>')
-    H.append('<div class="bar">📊 अध्याय-वार प्रश्न विवरण</div><div class="box"><table class="w"><tr><th>क्र.</th><th>अध्याय / इकाई</th><th class="num">MCQ</th><th class="num">लघु</th><th class="num">दीर्घ</th><th class="num">कुल</th></tr>')
-    tm=ts=tl=0
-    for i,(c,m,s,l) in enumerate(P['weight'],1):
-        tm+=m;ts+=s;tl+=l
-        H.append(f'<tr><td>{i}</td><td>{c}</td><td class="num">{m}</td><td class="num">{s}</td><td class="num">{l}</td><td class="num">{m+s+l}</td></tr>')
-    H.append(f'<tr class="t"><td></td><td>कुल योग (Total Questions)</td><td class="num">{tm}</td><td class="num">{ts}</td><td class="num">{tl}</td><td class="num">{tm+ts+tl}</td></tr></table></div></div>')
-    H.append('<div class="pb hi"><h2 class="pt">विषय सूची</h2><div class="toc">'+''.join(f'<div><span>{k+1}. {s["title"]}</span><span>{s["count"]} प्रश्न</span></div>' for k,s in enumerate(P['sections']))+'<div><span>★ परीक्षा के लिए सुझाव</span><span>अंतिम पृष्ठ</span></div></div></div>')
+    if not P.get('notes'):
+        H.append('<div class="bar">📊 अध्याय-वार प्रश्न विवरण</div><div class="box"><table class="w"><tr><th>क्र.</th><th>अध्याय / इकाई</th><th class="num">MCQ</th><th class="num">लघु</th><th class="num">दीर्घ</th><th class="num">कुल</th></tr>')
+        tm=ts=tl=0
+        for i,(c,m,s,l) in enumerate(P['weight'],1):
+            tm+=m;ts+=s;tl+=l
+            H.append(f'<tr><td>{i}</td><td>{c}</td><td class="num">{m}</td><td class="num">{s}</td><td class="num">{l}</td><td class="num">{m+s+l}</td></tr>')
+        H.append(f'<tr class="t"><td></td><td>कुल योग (Total Questions)</td><td class="num">{tm}</td><td class="num">{ts}</td><td class="num">{tl}</td><td class="num">{tm+ts+tl}</td></tr></table></div></div>')
+    else: H.append('</div>')
+    H.append('<div class="pb hi"><h2 class="pt">विषय सूची</h2><div class="toc">'+''.join(f'<div><span>{k+1}. {s["title"]}</span><span>{s["count"]} {"टॉपिक" if P.get("notes") else "प्रश्न"}</span></div>' for k,s in enumerate(P['sections']))+'<div><span>★ परीक्षा के लिए सुझाव</span><span>अंतिम पृष्ठ</span></div></div></div>')
     for s in P['sections']:
         H.append(f'<div class="pb hi"><div class="sect"><span class="k">{P["sub_hi"]} • Class {P["cls"]}</span><h1>{s["title"]}</h1><p>{s["sub"]}</p></div>')
         cur=None;n=0
