@@ -332,3 +332,6 @@ body.stu .pdfsh{flex:1;height:50px;border:0;border-radius:99px;background:linear
 .wn-go{flex:1.4;display:flex;align-items:center;justify-content:center;height:46px;border-radius:99px;background:linear-gradient(135deg,#6366f1,#06b6d4);color:#fff !important;font-weight:800;text-decoration:none}
 .wn-cl{flex:1;height:46px;border-radius:99px;border:1px solid rgba(148,163,184,.4);background:transparent;color:#e2e8f0;font-weight:700;cursor:pointer}
 .wn-go{white-space:nowrap;font-size:15px}
+body.stu .pdfv-scroll{scroll-snap-type:y mandatory;scroll-padding-top:10px}
+body.stu .pdfpg{scroll-snap-align:start;margin:0 auto 10px}
+body.stu .pdfv-scroll{padding-bottom:0}

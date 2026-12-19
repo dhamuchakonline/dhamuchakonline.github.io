@@ -713,6 +713,8 @@ async function initPdfViewer() {
     sc.innerHTML = "";
     const pages = [];
     for (let n = 1; n <= pdf.numPages; n++) { const d = document.createElement("div"); d.className = "pdfpg"; d.innerHTML = '<span class="pdfpg-n">' + n + "</span>"; sc.appendChild(d); pages.push(d); }
+    const fit = () => { const W = sc.clientWidth - 20, maxH = Math.max(320, window.innerHeight * 0.8); const pw = Math.floor(Math.min(W, ((maxH - 20) * 210) / 297)); pages.forEach((p) => { p.style.width = pw + "px"; }); sc.style.height = Math.round((pw * 297) / 210 + 20) + "px"; };
+    fit();
     const upd = () => { let k = 0; const y = sc.scrollTop + sc.clientHeight * 0.35; pages.forEach((p, i) => { if (p.offsetTop <= y) k = i; }); info.textContent = "पेज " + (k + 1) + " / " + pdf.numPages; return k; };
     upd(); sc.addEventListener("scroll", upd, { passive: true });
     const go = (d) => { const k = upd(); const t = pages[Math.max(0, Math.min(pages.length - 1, k + d))]; sc.scrollTo({ top: t.offsetTop - 6, behavior: "smooth" }); };
