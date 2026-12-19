@@ -341,3 +341,5 @@ body.stu .pdfv-scroll{padding-bottom:0}
 .wn-x{transition:transform .25s}
 @keyframes wnx{0%{box-shadow:0 0 0 0 rgba(239,68,68,.75),0 6px 14px -4px rgba(0,0,0,.6)}70%{box-shadow:0 0 0 14px rgba(239,68,68,0),0 6px 14px -4px rgba(0,0,0,.6)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0),0 6px 14px -4px rgba(0,0,0,.6)}}
 .wn-b{padding-bottom:18px}
+.actrow .actl{display:flex;align-items:center;gap:8px}
+html body.stu .actrow .homebtn,html body.stu.dark .actrow .homebtn{background:#1e3a8a !important;background-image:none !important;color:#fff !important;border:1px solid #3b5bdb;box-shadow:0 6px 14px -8px rgba(30,58,138,.9);white-space:nowrap}
