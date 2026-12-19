@@ -636,7 +636,7 @@ async function subjectsView(cls, stream, isHome = false) {
       <div class="t">${esc(s.name)}</div><div class="en">${esc(s.en)}</div><div class="c">${countLabel(n)}</div>
       ${n ? `<div class="bar"><i style="width:${p}%"></i></div><div class="pc"><span>${d}/${n} पूरे</span><span>${p >= 100 ? "✓ पूरा" : p + "%"}</span></div>` : ""}</a>`;
   };
-  render(`${true ? `<a class="exambox" href="#exam"><span class="ei">🎯</span><span class="et"><b>Exam Preparation</b><small>Model Paper · Previous Year Questions · Notes — हर विषय के</small></span><span class="ea">खोलें ›</span></a>` : ""}${isHome ? (FEST ? `<div class="festban">${FEST.ic} ${esc(FEST.txt)} ${FEST.ic}</div>` : "") + continueCard(list) + greet(list) + dailyCard() + searchBox() + engPromo() : `<div class="crumb">कक्षा ${esc(cls)}${st ? " › " + st.name + " (" + st.en + ")" : ""}</div>`}
+  render(`${isHome ? (FEST ? `<div class="festban">${FEST.ic} ${esc(FEST.txt)} ${FEST.ic}</div>` : "") + continueCard(list) + greet(list) + dailyCard() + searchBox() + engPromo() + `<a class="exambox" href="#exam"><span class="ei">🎯</span><span class="et"><b>Exam Preparation</b><small>Model Paper · Notes — हर विषय के</small></span><span class="ea">खोलें ›</span></a>` : `<div class="crumb">कक्षा ${esc(cls)}${st ? " › " + st.name + " (" + st.en + ")" : ""}</div>`}
   <h2>🎬 वीडियो क्लास <span class="h2s">— विषय चुनें और वीडियो देखें</span></h2>
   ${subjectGroups(cls, stream).map((g) => `<h3 class="gtitle">${esc(g.title)}</h3>
     <div class="grid">${g.items.map(tile).join("")}</div>`).join("")}
