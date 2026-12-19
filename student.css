@@ -736,10 +736,10 @@ html body.stu .hero.hero-slides{display:block;padding:0 !important;background:no
 .hero-slides .slides img.on{opacity:1}
 
 /* विषय के अंत में अलग "प्रैक्टिकल" डिब्बा */
-.chlist .grsec{grid-column:1/-1;margin:26px 0 8px;padding:12px;border:3px solid #22d3ee;border-radius:20px;background:rgba(34,211,238,.07);box-shadow:0 0 0 2px rgba(37,99,235,.35),0 8px 24px rgba(0,0,0,.25)}
+.chlist .grsec{grid-column:1/-1;margin:22px 0 4px;padding:0;border:0;background:none;box-shadow:none}
 .chlist .grgrid{display:grid;grid-template-columns:1fr;gap:10px}
 @media (min-width:760px){.chlist .grgrid{grid-template-columns:1fr 1fr;gap:12px 14px}}
-.chlist .grsec .grphead{margin:0 0 12px;padding:10px 14px;border-radius:14px;font-weight:800;font-size:16px;color:#fff;background:linear-gradient(90deg,#0d9488,#2563eb)}
+.chlist .grsec .grphead{margin:0 0 14px;padding:18px 20px;border-radius:22px;font-weight:800;font-size:20px;color:#fff;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 12px 28px -10px var(--c1)}
 
 /* ===== सुंदर बैकग्राउंड: लाइट और डार्क दोनों में ===== */
 body.stu{background-color:#f5f3ff!important;background-image:radial-gradient(900px 520px at 0% 45%,rgba(129,140,248,.42),transparent 60%),radial-gradient(800px 520px at 100% 60%,rgba(251,191,36,.38),transparent 58%),radial-gradient(900px 600px at 30% 100%,rgba(244,114,182,.32),transparent 60%),radial-gradient(800px 560px at 100% 95%,rgba(45,212,191,.32),transparent 60%),linear-gradient(180deg,#eef2ff 0%,#fdf4ff 55%,#fff7ed 100%)!important;background-attachment:fixed!important}
