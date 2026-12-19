@@ -48,6 +48,7 @@ function buildPdfDoc(c, cls, subName) {
   let pj = 0, body = "";
   paras.forEach((p, i) => {
     const lines = p.split("\n"), head = lines.shift().replace(/:\s*$/, ""), [bg, ac] = PD_COL[i % PD_COL.length];
+    if (head.startsWith("##")) { body += `<section class="pd-year" style="${i ? "page-break-before:always;break-before:page;" : ""}margin:18px 0;padding:22px 16px;border-radius:16px;background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;text-align:center"><div style="font-size:44px;font-weight:900;letter-spacing:1px">${esc(head.slice(2).trim())}</div><div style="font-size:16px;margin-top:4px">${esc(lines.join(" ").trim())}</div></section>`; return; }
     const ls = lines.filter((l) => l.trim()); let li = "", k = 0;
     while (k < ls.length) {
       if (ls[k].includes(" | ")) { let rows = ""; let first = true; while (k < ls.length && ls[k].includes(" | ")) { rows += "<tr>" + ls[k].split(" | ").map((x) => `<${first ? "th" : "td"} style="border:1px solid #c7d2fe;padding:4px 8px;text-align:left">${esc(x.trim())}</${first ? "th" : "td"}>`).join("") + "</tr>"; first = false; k++; } li += `<table style="border-collapse:collapse;width:100%;margin:6px 0;font-size:.95em">${rows}</table>`; }
@@ -564,6 +565,38 @@ const countLabel = (n) => (n ? `${n} चैप्टर` : "जल्द आ र
 // बच्चे को सिर्फ उसकी अपनी कक्षा (और 11–12 में अपना संकाय) दिखता है
 const myStream = () => (hasStreams(me.class) ? (streamOf(me.stream) ? me.stream : "") : "all");
 
+// ---------- Exam Preparation ----------
+const isExam = (c) => c.group === "papers" || c.group === "pyq" || c.group === "examnotes";
+const EXAM_KINDS = [
+  { k: "model", g: "papers", ic: "📝", t: "Model Paper", en: "अभ्यास मॉडल पेपर · हल सहित", c: "#6366f1,#8b5cf6" },
+  { k: "pyq", g: "pyq", ic: "🗂️", t: "Previous Year Questions", en: "पिछले सालों के प्रश्न पत्र · सारे साल एक PDF में", c: "#f59e0b,#ef4444" },
+  { k: "notes", g: "examnotes", ic: "📒", t: "Notes", en: "परीक्षा के लिए नोट्स", c: "#06b6d4,#16a34a" },
+];
+async function examView(cls, stream, kind, sid) {
+  render(`<div class="loading"><span class="dspin"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><i style="--k:7"></i></span>लोड हो रहा है…</div>`);
+  let all;
+  try { all = (await chaptersFor(cls)).filter(isExam); } catch (e) { return errorView(e); }
+  const subs = subjectGroups(cls, stream).flatMap((g) => g.items);
+  const K = EXAM_KINDS.find((x) => x.k === kind);
+  const crumb = `<div class="crumb"><a href="#exam">🎯 Exam Preparation</a>${K ? " › " + esc(K.t) : ""}${K && sid ? " › " + esc((subs.find((x) => x.id === sid) || {}).name || "") : ""}</div>`;
+  if (!K) {
+    return render(`<div class="crumb">कक्षा ${esc(cls)} › 🎯 Exam Preparation</div>
+    <h2>🎯 Exam Preparation <span class="h2s">— परीक्षा की पूरी तैयारी</span></h2>
+    <div class="exgrid">${EXAM_KINDS.map((x) => { const n = all.filter((c) => c.group === x.g).length; return `<a class="exk" style="--e1:${x.c.split(",")[0]};--e2:${x.c.split(",")[1]}" href="#exam-${x.k}"><span class="ei">${x.ic}</span><b>${x.t}</b><small>${x.en}</small><i>${n ? n + " PDF" : "जल्द आ रहा है"}</i></a>`; }).join("")}</div>`, true);
+  }
+  const mine = all.filter((c) => c.group === K.g);
+  if (!sid) {
+    const tile = (s) => { const n = mine.filter((c) => c.subject === s.id).length;
+      return `<a class="tile${n ? "" : " soon"}" style="${cvars(s.id)}" href="#exam-${kind}-${s.id}"><div class="ic"><span class="ai" data-s="${s.id}">${s.icon}</span></div><div class="t">${esc(s.name)}</div><div class="en">${esc(s.en)}</div><div class="c">${n ? n + " PDF" : "जल्द आ रहा है"}</div></a>`; };
+    return render(`${crumb}<h2>${K.ic} ${K.t} <span class="h2s">— विषय चुनें</span></h2>${subjectGroups(cls, stream).map((g) => `<h3 class="gtitle">${esc(g.title)}</h3><div class="grid">${g.items.map(tile).join("")}</div>`).join("")}`, true);
+  }
+  const items = mine.filter((c) => c.subject === sid);
+  const sub = subs.find((x) => x.id === sid);
+  render(`${crumb}<h2>${K.ic} ${esc(sub ? sub.name : "")} <span class="h2s">— ${K.t}</span></h2>
+  <div class="chlist" style="${cvars(sid)}">${items.length ? items.map((c, i) => { const p = pctOf(c.id);
+    return `<a class="row${p >= 100 ? " done" : ""}" href="#c${cls}-${stream}-${sid}-${encodeURIComponent(c.id)}"><div class="num">${i + 1}</div><div style="min-width:0"><div class="t">${esc(c.title)}${subT(c)}</div><div class="meta"><span class="chip">📄 PDF</span></div></div><div class="rcol"></div></a>`; }).join("") : `<div class="empty">अभी यहाँ कुछ नहीं जुड़ा है।<br>जल्द आ रहा है।</div>`}</div>`, true);
+}
+
 function homeView() {
   const stream = myStream();
   if (!stream) return streamsView(me.class); // 11–12 का बच्चा जिसका संकाय टीचर ने नहीं चुना
@@ -596,7 +629,7 @@ function streamsView(cls) {
 async function subjectsView(cls, stream, isHome = false) {
   render(`<div class="loading"><span class="dspin"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><i style="--k:7"></i></span>विषय लोड हो रहे हैं…</div>`, !isHome);
   let list;
-  try { list = await chaptersFor(cls); } catch (e) { return errorView(e); }
+  try { list = (await chaptersFor(cls)).filter((c) => !isExam(c)); } catch (e) { return errorView(e); }
   const st = streamOf(stream);
   const tile = (s) => {
     const ch = list.filter((c) => c.subject === s.id), n = ch.length, p = avg(ch), d = ch.filter((c) => pctOf(c.id) >= 100).length;
@@ -604,7 +637,7 @@ async function subjectsView(cls, stream, isHome = false) {
       <div class="t">${esc(s.name)}</div><div class="en">${esc(s.en)}</div><div class="c">${countLabel(n)}</div>
       ${n ? `<div class="bar"><i style="width:${p}%"></i></div><div class="pc"><span>${d}/${n} पूरे</span><span>${p >= 100 ? "✓ पूरा" : p + "%"}</span></div>` : ""}</a>`;
   };
-  render(`${isHome ? (FEST ? `<div class="festban">${FEST.ic} ${esc(FEST.txt)} ${FEST.ic}</div>` : "") + continueCard(list) + greet(list) + dailyCard() + searchBox() + engPromo() : `<div class="crumb">कक्षा ${esc(cls)}${st ? " › " + st.name + " (" + st.en + ")" : ""}</div>`}
+  render(`${true ? `<a class="exambox" href="#exam"><span class="ei">🎯</span><span class="et"><b>Exam Preparation</b><small>Model Paper · Previous Year Questions · Notes — हर विषय के</small></span><span class="ea">खोलें ›</span></a>` : ""}${isHome ? (FEST ? `<div class="festban">${FEST.ic} ${esc(FEST.txt)} ${FEST.ic}</div>` : "") + continueCard(list) + greet(list) + dailyCard() + searchBox() + engPromo() : `<div class="crumb">कक्षा ${esc(cls)}${st ? " › " + st.name + " (" + st.en + ")" : ""}</div>`}
   <h2>🎬 वीडियो क्लास <span class="h2s">— विषय चुनें और वीडियो देखें</span></h2>
   ${subjectGroups(cls, stream).map((g) => `<h3 class="gtitle">${esc(g.title)}</h3>
     <div class="grid">${g.items.map(tile).join("")}</div>`).join("")}
@@ -617,7 +650,7 @@ async function chapterListView(cls, stream, sid) {
   if (!sub) return go(`#c${cls}`);
   render(`<div class="loading"><span class="dspin"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><i style="--k:7"></i></span>चैप्टर लोड हो रहे हैं…</div>`);
   let list;
-  try { list = (await chaptersFor(cls)).filter((c) => c.subject === sid); } catch (e) { return errorView(e); }
+  try { list = (await chaptersFor(cls)).filter((c) => c.subject === sid && !isExam(c)); } catch (e) { return errorView(e); }
   const st = streamOf(stream);
   const sp = avg(list), sd = list.filter((c) => pctOf(c.id) >= 100).length;
   const row = (c) => {
@@ -633,7 +666,7 @@ async function chapterListView(cls, stream, sid) {
   <section class="subhead" style="${cvars(sid)}"><div class="ic"><span class="ai" data-s="${sid}">${sub.icon}</span></div>
     <div class="tx"><div class="t">${esc(subjLabel(sub))}</div><div class="s">${list.length} चैप्टर · ${sd} पूरे</div></div>${list.length ? ring(sp, 62, 7) : ""}</section>
   <div class="chlist" style="${cvars(sid)}">
-  ${list.length ? (() => { const g = list.filter((c) => !c.group), h = list.filter((c) => c.group === "practical"), gr = list.filter((c) => c.group === "grammar"), pp = list.filter((c) => c.group === "papers"); return g.map(row).join("") + (gr.length ? `<div class="grsec"><div class="grphead">${gr[0].subject === "hindi" ? "✍️ व्याकरण और लेखन (Hindi Grammar)" : gr[0].subject === "sanskrit" ? "✍️ संस्कृत व्याकरण" : gr[0].subject === "maths" ? "📐 सूत्र और Revision" : gr[0].subject === "science" ? "🔬 सूत्र और Revision" : "✍️ Grammar और Writing (व्याकरण और लेखन)"}</div><div class="grgrid">` + gr.map(row).join("") + `</div></div>` : "") + (pp.length ? `<div class="grsec"><div class="grphead">📝 Model Paper और Practice Paper (हल सहित)</div><div class="grgrid">` + pp.map(row).join("") + `</div></div>` : "") + (h.length ? `<div class="grsec"><div class="grphead">🧪 प्रैक्टिकल</div><div class="grgrid">` + h.map(row).join("") + `</div></div>` : ""); })()
+  ${list.length ? (() => { const g = list.filter((c) => !c.group), h = list.filter((c) => c.group === "practical"), gr = list.filter((c) => c.group === "grammar"); return g.map(row).join("") + (gr.length ? `<div class="grsec"><div class="grphead">${gr[0].subject === "hindi" ? "✍️ व्याकरण और लेखन (Hindi Grammar)" : gr[0].subject === "sanskrit" ? "✍️ संस्कृत व्याकरण" : gr[0].subject === "maths" ? "📐 सूत्र और Revision" : gr[0].subject === "science" ? "🔬 सूत्र और Revision" : "✍️ Grammar और Writing (व्याकरण और लेखन)"}</div><div class="grgrid">` + gr.map(row).join("") + `</div></div>` : "") + (h.length ? `<div class="grsec"><div class="grphead">🧪 प्रैक्टिकल</div><div class="grgrid">` + h.map(row).join("") + `</div></div>` : ""); })()
     : `<div class="empty">इस विषय के चैप्टर अभी नहीं जुड़े हैं।<br>टीचर जल्द ही जोड़ेंगे।</div>`}
   </div>`);
 }
@@ -642,7 +675,7 @@ async function chapterView(cls, stream, sid, id) {
   const sub = subjectById(cls, sid);
   render(`<div class="loading"><span class="dspin"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><i style="--k:7"></i></span>लोड हो रहा है…</div>`);
   let list;
-  try { list = (await chaptersFor(cls)).filter((c) => c.subject === sid); } catch (e) { return errorView(e); }
+  try { list = (await chaptersFor(cls)).filter((c) => c.subject === sid); const c0 = list.find((c) => c.id === id); list = list.filter((c) => (c0 && isExam(c0) ? c.group === c0.group : !isExam(c))); } catch (e) { return errorView(e); }
   const i = list.findIndex((c) => c.id === id);
   if (i < 0) return go(`#c${cls}-${stream}-${sid}`);
   const c = list[i], prev = list[i - 1], next = list[i + 1];
@@ -653,8 +686,8 @@ async function chapterView(cls, stream, sid, id) {
   // अगला/पिछला चैप्टर history में नया पन्ना नहीं जोड़ता, ताकि Back सीधे चैप्टर लिस्ट पर जाए
   const p0 = pctOf(c.id);
   render(`<div style="${cvars(sid)}"><div class="crumb">कक्षा ${esc(cls)}${st ? " › " + st.name : ""} › ${esc(sub ? subjLabel(sub) : sid)}</div>
-  <div class="chhead"><div class="num">${esc(c.number)}</div><div><h2>${esc(c.title)}${subT(c)}</h2><div class="s">अध्याय ${esc(c.number)}${c.minutes ? ` · ${esc(c.minutes)} मिनट` : ""}</div></div><span id="pring" class="pwater">${water(p0)}</span></div>
-  <div class="player" id="player">
+  <div class="chhead"><div class="num">${isExam(c) ? "📄" : esc(c.number)}</div><div><h2>${esc(c.title)}${subT(c)}</h2><div class="s">${isExam(c) ? "परीक्षा की तैयारी" : "अध्याय " + esc(c.number)}${c.minutes ? ` · ${esc(c.minutes)} मिनट` : ""}</div></div><span id="pring" class="pwater">${water(p0)}</span></div>
+  <div class="player${isExam(c) ? " nopl" : ""}" id="player">
     ${c.video
       ? `<video src="${esc(c.video)}" controls controlsList="nodownload nofullscreen noremoteplayback" disableRemotePlayback disablepictureinpicture playsinline preload="metadata" oncontextmenu="return false"></video>`
       : c.youtubeId
@@ -675,7 +708,7 @@ async function chapterView(cls, stream, sid, id) {
   <div class="tools">${p0 >= 100 || c.video ? "" : `<button class="btn okb" id="markdone">✓ पूरा हुआ</button>`}<button class="btn quizb" id="quizbtn" ${p0 >= 100 ? "" : "hidden"}>📝 Quiz${qScore(c.id) != null ? ` · ⭐ ${qScore(c.id)}/5` : ""}</button></div>
   ${next ? `<div class="upnext" style="${cvars(sid)}"><div class="un-l"><small>UP NEXT · Chapter ${esc(next.number)}</small><b>${esc(next.title)}</b>${subT(next)}</div>
     <button class="un-btn" data-swap="${esc(base + encodeURIComponent(next.id))}">▶ Play Next Chapter</button></div>`
-    : `<div class="upnext last" style="${cvars(sid)}"><div class="un-l"><small>🎉 WELL DONE!</small><b>This was the last chapter of ${esc(sub ? sub.en || subjLabel(sub) : "this subject")}</b></div>
+    : isExam(c) ? "" : `<div class="upnext last" style="${cvars(sid)}"><div class="un-l"><small>🎉 WELL DONE!</small><b>This was the last chapter of ${esc(sub ? sub.en || subjLabel(sub) : "this subject")}</b></div>
     <a class="un-btn" href="#home">🏠 Back to Subjects</a></div>`}
   <div class="pager">
     ${prev ? `<button class="btn" data-swap="${esc(base + encodeURIComponent(prev.id))}">← पिछला चैप्टर</button>` : "<span></span>"}
@@ -876,6 +909,8 @@ function route() {
   // होम से पीछे जाने की कोशिश: वहीं रोक दो (login पर वापस नहीं)
   if (h === "#root" || h === "#login" || h === "") { history.pushState(null, "", "#home"); return homeView(); }
   // #c10-all-science | #c11-arts | #c11-arts-history | #c11-arts-history-ID  (सिर्फ अपनी कक्षा)
+  const ex = h.match(/^#exam(?:-(model|pyq|notes)(?:-([a-z]+))?)?$/);
+  if (ex) { const sm = myStream(); if (sm) return examView(me.class, sm, ex[1], ex[2]); }
   const m = h.match(/^#c(\d+)-(all|science|arts|commerce)(?:-([a-z]+)(?:-([A-Za-z0-9_]+))?)?$/);
   if (m && m[1] === me.class) {
     const [, cls, stream, sid, id] = m;
