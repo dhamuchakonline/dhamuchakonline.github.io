@@ -395,6 +395,7 @@ function actrow(showBack) {
 async function doLogout() {
   if (!(await ask("Logout करने के बाद दोबारा खोलने के लिए फिर से नाम, कक्षा और स्कूल का UDISE कोड डालना होगा। Logout करें?", "हाँ, Logout", "नहीं"))) return;
   await S.logout();
+  try { sessionStorage.removeItem("uhs_wn_seen"); } catch (e) {}
   me = null;
   Object.keys(cache).forEach((k) => delete cache[k]);
   history.replaceState(null, "", "#login");
@@ -625,6 +626,29 @@ function streamsView(cls) {
   <div class="logout-row"><button class="btn red" data-logout>Logout करें</button></div>`, false);
 }
 
+
+const WN_ITEMS = [
+  ["🎯", "Exam Preparation — नया बॉक्स", "होम पेज पर English सीखें के नीचे। इसमें <b>Model Paper</b> और <b>Notes</b> दोनों हैं।", "#6366f1"],
+  ["📝", "Model Papers (हल सहित)", "कक्षा 10 (गणित, विज्ञान, अंग्रेज़ी) और कक्षा 9 (गणित, विज्ञान) के <b>15-15 रंगीन मॉडल पेपर</b>। हर प्रश्न का पूरा हल और टिप।", "#8b5cf6"],
+  ["📒", "Notes PDF", "कक्षा 10 के गणित, विज्ञान और अंग्रेज़ी के <b>परीक्षा-नोट्स</b>: सूत्र, परिभाषाएँ और परीक्षा टिप।", "#06b6d4"],
+  ["📄", "PDF अब सीधे पेज पर देखें", "▲ ▼ बटन से पेज धीरे-धीरे ऊपर-नीचे। नीचे <b>Download PDF</b> और <b>Share PDF</b> (WhatsApp पर सिर्फ़ PDF जाती है)।", "#ef4444"],
+  ["🔬", "Practical वीडियो", "प्रैक्टिकल वाले चैप्टर अलग सेक्शन में, वीडियो के साथ।", "#16a34a"],
+  ["🧠", "Grammar और Revision वीडियो", "अंग्रेज़ी, हिंदी, संस्कृत व्याकरण और गणित-विज्ञान रिवीज़न, कक्षा वार अलग बॉक्स में।", "#f59e0b"],
+  ["🏠", "Home बटन", "ऊपर Logout के बाईं ओर, एक क्लिक में होम पेज।", "#0ea5e9"],
+];
+function showWhatsNew() {
+  try { if (sessionStorage.getItem("uhs_wn_seen") === "1") return; sessionStorage.setItem("uhs_wn_seen", "1"); } catch (e) {}
+  if (document.getElementById("wnov")) return;
+  const ov = document.createElement("div"); ov.id = "wnov"; ov.className = "wnov";
+  ov.innerHTML = `<div class="wn" role="dialog" aria-label="नए अपडेट्स"><button class="wn-x" aria-label="बंद करें">✕</button>
+    <div class="wn-h"><span class="wn-new">NEW</span><h2>🆕 न्यू अपडेट्स</h2><p>साइट पर नया क्या जुड़ा है</p></div>
+    <div class="wn-b">${WN_ITEMS.map((x) => `<div class="wn-i" style="--wc:${x[3]}"><span class="wn-ic">${x[0]}</span><div><b>${x[1]}</b><small>${x[2]}</small></div></div>`).join("")}</div>
+    <div class="wn-f"><a class="wn-go" href="#exam">🎯 Exam Preparation देखें</a><button class="wn-cl">बाद में देखें</button></div></div>`;
+  const close = () => ov.remove();
+  ov.addEventListener("click", (e) => { if (e.target === ov) close(); });
+  ov.querySelector(".wn-x").onclick = close; ov.querySelector(".wn-cl").onclick = close; ov.querySelector(".wn-go").onclick = close;
+  document.body.appendChild(ov);
+}
 async function subjectsView(cls, stream, isHome = false) {
   render(`<div class="loading"><span class="dspin"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><i style="--k:7"></i></span>विषय लोड हो रहे हैं…</div>`, !isHome);
   let list;
@@ -641,7 +665,7 @@ async function subjectsView(cls, stream, isHome = false) {
   ${subjectGroups(cls, stream).map((g) => `<h3 class="gtitle">${esc(g.title)}</h3>
     <div class="grid">${g.items.map(tile).join("")}</div>`).join("")}
   ${isHome ? `${schoolPic(true)}${devCard()}<div class="logout-row"><button class="btn red" data-logout>Logout करें</button></div>` : ""}`, !isHome);
-  if (isHome) { wireSearch(list, cls, stream); festRain(); }
+  if (isHome) { wireSearch(list, cls, stream); festRain(); showWhatsNew(); }
 }
 
 async function chapterListView(cls, stream, sid) {
