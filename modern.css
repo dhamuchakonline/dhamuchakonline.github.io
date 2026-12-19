@@ -46,7 +46,8 @@ html body.stu.dark #themebtn{background:#e6eaf5 !important;color:#0f172a !import
 html body.stu .wrap,html body.stu .top-in{max-width:1480px !important}
 @media (min-width:1100px){html body.stu .wrap{padding-left:32px !important;padding-right:32px !important}
   html body.stu .grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr)) !important}
-  html body.stu .chlist{grid-template-columns:1fr 1fr 1fr !important}}
+  html body.stu .chlist{grid-template-columns:1fr 1fr 1fr !important}
+  html body.stu .chlist .grgrid{grid-template-columns:1fr 1fr 1fr !important}}
 html body.stu .top-in{display:flex !important;align-items:center;gap:10px;padding:8px 12px !important}
 html body.stu .top-in .brand{flex:1;min-width:0;align-items:flex-start !important;text-align:left !important}
 html body.stu .brand-row{justify-content:flex-start !important;gap:10px !important}
