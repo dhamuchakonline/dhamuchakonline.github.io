@@ -389,7 +389,7 @@ function header(showBack) {
   ${DEMO ? `<div class="demo">डेमो मोड — Firebase जोड़ने पर असली साइट चालू होगी</div>` : ""}`;
 }
 function actrow(showBack) {
-  return `<div class="actrow">${showBack ? `<button class="back" id="backbtn" aria-label="पीछे">← पीछे</button>` : "<span></span>"}${me ? `<button class="logoutbtn" id="logout" aria-label="Logout">Logout</button>` : ""}</div>`;
+  return `<div class="actrow">${showBack ? `<button class="back" id="backbtn" aria-label="पीछे">← पीछे</button>` : "<span></span>"}${me ? `<span class="actr"><a class="homebtn" href="#home" aria-label="होम पेज">🏠 होम</a><button class="logoutbtn" id="logout" aria-label="Logout">Logout</button></span>` : ""}</div>`;
 }
 
 async function doLogout() {
@@ -670,6 +670,42 @@ async function chapterListView(cls, stream, sid) {
   </div>`);
 }
 
+
+function loadPdfJs() {
+  if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+  return new Promise((ok, bad) => {
+    const sc = document.createElement("script"); sc.src = "vendor/pdfjs/pdf.min.js";
+    sc.onload = () => { window.pdfjsLib.GlobalWorkerOptions.workerSrc = "vendor/pdfjs/pdf.worker.min.js"; ok(window.pdfjsLib); };
+    sc.onerror = bad; document.head.appendChild(sc);
+  });
+}
+async function initPdfViewer() {
+  const box = document.getElementById("pdfv"); if (!box) return;
+  const sc = document.getElementById("pvs"), info = document.getElementById("pvinfo");
+  try {
+    const lib = await loadPdfJs();
+    const pdf = await lib.getDocument(box.dataset.src).promise;
+    sc.innerHTML = "";
+    const pages = [];
+    for (let n = 1; n <= pdf.numPages; n++) { const d = document.createElement("div"); d.className = "pdfpg"; d.innerHTML = '<span class="pdfpg-n">' + n + "</span>"; sc.appendChild(d); pages.push(d); }
+    const upd = () => { let k = 0; const y = sc.scrollTop + sc.clientHeight * 0.35; pages.forEach((p, i) => { if (p.offsetTop <= y) k = i; }); info.textContent = "पेज " + (k + 1) + " / " + pdf.numPages; return k; };
+    upd(); sc.addEventListener("scroll", upd, { passive: true });
+    const go = (d) => { const k = upd(); const t = pages[Math.max(0, Math.min(pages.length - 1, k + d))]; sc.scrollTo({ top: t.offsetTop - 6, behavior: "smooth" }); };
+    document.getElementById("pvup").onclick = () => go(-1);
+    document.getElementById("pvdn").onclick = () => go(1);
+    sc.tabIndex = 0; sc.addEventListener("keydown", (e) => { if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); go(1); } else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); go(-1); } });
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    for (let n = 1; n <= pdf.numPages; n++) {
+      if (!document.body.contains(sc)) return;
+      const page = await pdf.getPage(n);
+      const w = pages[n - 1].clientWidth || sc.clientWidth;
+      const v0 = page.getViewport({ scale: 1 }); const sc1 = (w / v0.width) * dpr; const vp = page.getViewport({ scale: sc1 });
+      const cv = document.createElement("canvas"); cv.width = vp.width; cv.height = vp.height; cv.style.width = "100%"; cv.style.height = "auto";
+      pages[n - 1].appendChild(cv); pages[n - 1].style.aspectRatio = "auto";
+      await page.render({ canvasContext: cv.getContext("2d"), viewport: vp }).promise; upd();
+    }
+  } catch (e) { sc.innerHTML = '<div class="pdfv-load">PDF यहाँ नहीं खुल पाया। नीचे के बटन से डाउनलोड कीजिए।</div>'; }
+}
 async function chapterView(cls, stream, sid, id) {
   const sub = subjectById(cls, sid);
   render(`<div class="loading"><span class="dspin"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><i style="--k:7"></i></span>लोड हो रहा है…</div>`);
@@ -684,7 +720,7 @@ async function chapterView(cls, stream, sid, id) {
   const st = streamOf(stream);
   // अगला/पिछला चैप्टर history में नया पन्ना नहीं जोड़ता, ताकि Back सीधे चैप्टर लिस्ट पर जाए
   const p0 = pctOf(c.id);
-  render(`<div style="${cvars(sid)}"><div class="crumb">कक्षा ${esc(cls)}${st ? " › " + st.name : ""} › ${esc(sub ? subjLabel(sub) : sid)}</div>
+  render(`<div class="${isExam(c) && c.pdf ? "pdfmode" : ""}" style="${cvars(sid)}"><div class="crumb">कक्षा ${esc(cls)}${st ? " › " + st.name : ""} › ${esc(sub ? subjLabel(sub) : sid)}</div>
   <div class="chhead"><div class="num">${isExam(c) ? "📄" : esc(c.number)}</div><div><h2>${esc(c.title)}${subT(c)}</h2><div class="s">${isExam(c) ? "परीक्षा की तैयारी" : "अध्याय " + esc(c.number)}${c.minutes ? ` · ${esc(c.minutes)} मिनट` : ""}</div></div><span id="pring" class="pwater">${water(p0)}</span></div>
   <div class="player${isExam(c) ? " nopl" : ""}" id="player">
     ${c.video
@@ -703,15 +739,15 @@ async function chapterView(cls, stream, sid, id) {
   </div>
   ${c.video ? `<div class="speeds" id="speeds"><span>⚡ Speed</span>${[0.5,0.75,1,1.25,1.5,2,3].map((x) => `<button class="sp${x === 1 ? " on" : ""}" data-r="${x}">${x}×</button>`).join("")}</div>` : ""}
   ${c.extra ? `<div class="extra" style="margin:14px 0"><h4>⚡ ${esc(c.extra.title)}</h4><video src="${esc(c.extra.video)}" controls controlsList="nodownload noremoteplayback" disableRemotePlayback disablepictureinpicture playsinline preload="metadata" oncontextmenu="return false" onplay="document.querySelector('#player video')?.pause()" style="width:100%;border-radius:12px"></video></div>` : ""}
-  ${c.pdf ? `<a class="pdfbar" id="pdflink" href="${esc(c.pdf)}" target="_blank" rel="noopener" download style="--pp:100%;text-decoration:none;display:block"><span class="pf"></span><span class="pt">📄 PDF खोलें / डाउनलोड करें</span></a>` : ""}
+  ${c.pdf ? `<div class="pdfv" id="pdfv" data-src="${esc(c.pdf)}"><div class="pdfv-bar"><span id="pvinfo">पेज …</span><span class="pdfv-h">▲▼ से पेज बदलें</span></div><div class="pdfv-scroll" id="pvs"><div class="pdfv-load">PDF लोड हो रहा है…</div></div><button class="pvb up" id="pvup" aria-label="ऊपर का पेज">▲</button><button class="pvb dn" id="pvdn" aria-label="अगला पेज">▼</button></div><div class="pdfacts"><a class="pdfdl" href="${esc(c.pdf)}" download>📥 Download PDF</a><button class="pdfsh" id="pdfshare" data-src="${esc(c.pdf)}">📤 Share PDF</button></div>` : ""}
   ${notes ? `<button class="pdfbar${c.video && p0 < 100 ? " lock" : ""}" id="pdfbtn" style="--pp:${c.video ? p0 : 100}%"><span class="pf"></span><span class="pt" id="pdft">${pdfLabel(c, p0)}</span></button>` : ""}
-  <div class="tools">${p0 >= 100 || c.video ? "" : `<button class="btn okb" id="markdone">✓ पूरा हुआ</button>`}<button class="btn quizb" id="quizbtn" ${p0 >= 100 ? "" : "hidden"}>📝 Quiz${qScore(c.id) != null ? ` · ⭐ ${qScore(c.id)}/5` : ""}</button></div>
-  ${next ? `<div class="upnext" style="${cvars(sid)}"><div class="un-l"><small>UP NEXT · Chapter ${esc(next.number)}</small><b>${esc(next.title)}</b>${subT(next)}</div>
+  <div class="tools" ${isExam(c) ? "hidden" : ""}>${p0 >= 100 || c.video ? "" : `<button class="btn okb" id="markdone">✓ पूरा हुआ</button>`}<button class="btn quizb" id="quizbtn" ${p0 >= 100 ? "" : "hidden"}>📝 Quiz${qScore(c.id) != null ? ` · ⭐ ${qScore(c.id)}/5` : ""}</button></div>
+  ${isExam(c) ? "" : next ? `<div class="upnext" style="${cvars(sid)}"><div class="un-l"><small>UP NEXT · Chapter ${esc(next.number)}</small><b>${esc(next.title)}</b>${subT(next)}</div>
     <button class="un-btn" data-swap="${esc(base + encodeURIComponent(next.id))}">▶ Play Next Chapter</button></div>`
     : isExam(c) ? "" : `<div class="upnext last" style="${cvars(sid)}"><div class="un-l"><small>🎉 WELL DONE!</small><b>This was the last chapter of ${esc(sub ? sub.en || subjLabel(sub) : "this subject")}</b></div>
     <a class="un-btn" href="#home">🏠 Back to Subjects</a></div>`}
   <div class="pager">
-    ${prev ? `<button class="btn" data-swap="${esc(base + encodeURIComponent(prev.id))}">← पिछला चैप्टर</button>` : "<span></span>"}
+    ${prev && !isExam(c) ? `<button class="btn" data-swap="${esc(base + encodeURIComponent(prev.id))}">← पिछला चैप्टर</button>` : "<span></span>"}
     <span></span>
   </div></div>`);
   saveLast({ h: base + encodeURIComponent(c.id), id: c.id, s: sub ? subjLabel(sub) : "" });
@@ -794,6 +830,18 @@ async function chapterView(cls, stream, sid, id) {
     cvid.addEventListener("play", () => { if (cov.isConnected) { cov.classList.add("gone"); setTimeout(() => cov.remove(), 450); } }, { once: true });
   }
   const goNext = () => { if (next) { history.replaceState(null, "", base + encodeURIComponent(next.id)); route(); } };
+  initPdfViewer();
+  const shb = document.getElementById("pdfshare");
+  if (shb) shb.onclick = async () => {
+    const src = shb.dataset.src, name = src.split("/").pop();
+    const dl = () => { const a = document.createElement("a"); a.href = src; a.download = name; document.body.appendChild(a); a.click(); a.remove(); };
+    try {
+      const b = await (await fetch(src)).blob();
+      const f = new File([b], name, { type: "application/pdf" });
+      if (navigator.canShare && navigator.canShare({ files: [f] })) await navigator.share({ files: [f] });
+      else { dl(); alert("इस ब्राउज़र में सीधा शेयर नहीं हो सकता, इसलिए PDF डाउनलोड हो गई है। उसे WhatsApp से भेज दीजिए।"); }
+    } catch (e) { if (e && e.name !== "AbortError") dl(); }
+  };
   const openQuiz = () => startQuiz({ cls, c, next, onNext: goNext });
   const qbtn = document.getElementById("quizbtn"); if (qbtn) qbtn.onclick = openQuiz;
   const md = document.getElementById("markdone");
