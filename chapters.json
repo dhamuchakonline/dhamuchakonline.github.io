@@ -17280,5 +17280,19 @@
   "speed": "1",
   "group": "papers",
   "pdf": "/exam/c9_science_model1.pdf"
+ },
+ {
+  "id": "c10_english_p01",
+  "class": "10",
+  "subject": "english",
+  "number": 9001,
+  "title": "मॉडल पेपर 1 (हल सहित)",
+  "title_en": "Model Paper 1 · Bihar Board Pattern · Solved · PDF",
+  "video": "",
+  "minutes": "",
+  "notes": "",
+  "speed": "1",
+  "group": "papers",
+  "pdf": "/exam/c10_english_model1.pdf"
  }
 ]
