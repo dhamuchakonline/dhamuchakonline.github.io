@@ -213,3 +213,8 @@
 - job नाम: `c9_hin_ch51 hin 51`, `c9_san_ch51 san 51`, `c9_math_ch51 math 51`, `c9_sci_ch51 sci 51`।
 - student.js header subject के अनुसार; cache-bust v=20261218f।
 - Question/model paper नहीं जोड़ने (सर ने मना किया)।
+
+## 19 दिसंबर — Exam Preparation
+- होम पर "🎯 Exam Preparation" बैनर → #exam (Model Paper / Previous Year Questions / Notes) → विषय → PDF सूची। chapters.json में group: papers / pyq / examnotes (number 9000+ रखो, ताकि टीचर पैनल के चैप्टर से न मिले); PDF फ़ील्ड `pdf` = /exam/<नाम>.pdf।
+- PDF बनाने का कोड: _pipeline/papers/pdfgen.py (HTML→Chromium PDF, रंगीन कवर, हल-बॉक्स, टिप-बॉक्स, फ़ुटर में "Created by Ankush Sir / by UHS Dhamuchak"), उदाहरण m10pdf.py।
+- सिर्फ़ अपने बनाए अभ्यास पेपर; असली बोर्ड पेपर तभी जब सर PDF दें (हर साल का बड़ा बैनर, नया साल नए पेज से)। बाहरी साइट का नाम/सामग्री कभी नहीं।
