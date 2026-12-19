@@ -2803,6 +2803,20 @@
   "pdf": "/exam/c9_maths_model20.pdf"
  },
  {
+  "id": "c9_maths_n01",
+  "class": "9",
+  "subject": "maths",
+  "number": 9501,
+  "title": "परीक्षा नोट्स (रंगीन PDF)",
+  "title_en": "Exam Notes · Quick Revision · PDF",
+  "video": "",
+  "minutes": "",
+  "notes": "",
+  "speed": "1",
+  "group": "examnotes",
+  "pdf": "/exam/c9_maths_notes.pdf"
+ },
+ {
   "id": "c9_music_01",
   "class": "9",
   "subject": "music",
@@ -4260,6 +4274,20 @@
   "pdf": "/exam/c9_science_model20.pdf"
  },
  {
+  "id": "c9_science_n01",
+  "class": "9",
+  "subject": "science",
+  "number": 9501,
+  "title": "परीक्षा नोट्स (रंगीन PDF)",
+  "title_en": "Exam Notes · Quick Revision · PDF",
+  "video": "",
+  "minutes": "",
+  "notes": "",
+  "speed": "1",
+  "group": "examnotes",
+  "pdf": "/exam/c9_science_notes.pdf"
+ },
+ {
   "id": "c9_social_01",
   "class": "9",
   "subject": "social",
@@ -5080,6 +5108,20 @@
   "notes": "",
   "group": "papers",
   "pdf": "/exam/c9_social_model20.pdf"
+ },
+ {
+  "id": "c9_social_n01",
+  "class": "9",
+  "subject": "social",
+  "number": 9501,
+  "title": "परीक्षा नोट्स (रंगीन PDF)",
+  "title_en": "Exam Notes · Quick Revision · PDF",
+  "video": "",
+  "minutes": "",
+  "notes": "",
+  "speed": "1",
+  "group": "examnotes",
+  "pdf": "/exam/c9_social_notes.pdf"
  },
  {
   "id": "c9_urdu_02",
@@ -6019,7 +6061,7 @@
   "title": "Prepositions: Advanced Use",
   "title_en": "प्रीपोज़िशन · सही प्रयोग और Word plus Preposition",
   "video": "/class-10-b/english/ch55.mp4",
-  "minutes": 6,
+  "minutes": 7,
   "notes": "कहानी: रास्ते का नक्शा:\n• गाँव से शहर का रास्ता: from the village, through the field, across the river, to the city.\n• हर प्रीपोज़िशन रास्ते का एक मोड़ बताता है।\n• ग़लत मोड़ लिया तो मंज़िल बदल जाती है।\n• इसलिए सही प्रीपोज़िशन चुनना ज़रूरी है।\n\nगति और दिशा के Prepositions:\nकहाँ से, कहाँ तक\nPreposition | अर्थ | उदाहरण\nto | की ओर, तक | He went to Patna.\nfrom | से | She came from Gaya.\ninto | अंदर की ओर | The boy jumped into the pond.\nout of | बाहर की ओर | He came out of the room.\nacross | पार | They walked across the bridge.\nthrough | बीच से होकर | The train passed through a tunnel.\ntowards | की दिशा में | He ran towards the gate.\n\nऊपर और नीचे:\nस्थिति बताने वाले Prepositions\nPreposition | अर्थ | उदाहरण\non | ऊपर, छूता हुआ | The book is on the table.\nover | ऊपर, बिना छुए | The plane flew over the city.\nabove | से ऊपर | The fan is above my head.\nunder | ठीक नीचे | The cat is under the bed.\nbelow | से नीचे | The temperature is below zero.\nbeneath | बहुत नीचे | A river flows beneath the bridge.\n\nAdjective plus Preposition:\n• afraid of, proud of, fond of, full of, jealous of\n• good at, bad at, quick at, clever at\n• interested in, weak in, rich in, successful in\n• angry with a person, angry at a thing\n• different from, similar to, kind to, polite to\n\nVerb plus Preposition:\n• depend on, rely on, insist on, agree to, agree with\n• listen to, look at, look after, look for, look into\n• wait for, search for, ask for, apply for\n• laugh at, smile at, shout at, throw at\n• suffer from, die of, escape from, divide into\n\nNoun plus Preposition:\n• reason for, cause of, solution to\n• love for, respect for, hatred of\n• effect on, influence on, attack on\n• need for, demand for, interest in\n• fear of, key to, answer to, reply to\n\nWith और By में फ़र्क:\n• with: साधन या औज़ार: He cut the apple with a knife. उसने चाकू से सेब काटा।\n• by: करने वाला या माध्यम: The poem was written by Tagore. He goes to school by bus.\n\nग़लती सुधारिए:\n• ग़लत: He is good in Maths. She is angry on me. I am fond for music.\n• सही: He is good at Maths. She is angry with me. I am fond of music.\n\nउदाहरण से समझिए:\n• He is afraid of dogs.\n• She is good at Maths.\n• I am fond of music.\n• The train passed through a tunnel.\n• He insisted on going.\n\nFill in the Blanks:\nFill in the blank: She is proud ____ her son. (of या at) → of\n\nFill in the Blanks:\nFill in the blank: He is good ____ drawing. (in या at) → at\n\nFill in the Blanks:\nFill in the blank: I am waiting ____ you. (for या to) → for\n\nसार (Summary):\n• गति: to, from, into, out of, across, through, towards.\n• स्थिति: on, over, above, under, below.\n• Adjective, Verb और Noun के साथ प्रीपोज़िशन की जोड़ियाँ याद करें।\n• with साधन के लिए, by करने वाले या माध्यम के लिए।\n\nअभ्यास प्रश्न:\n1. Fill in the blank: He is afraid ____ snakes. → of\n2. Fill in the blank: The train passed ____ a long tunnel. → through\n3. Fill in the blank: She insisted ____ going home. → on",
   "group": "grammar"
  },
@@ -10701,6 +10743,20 @@
   "speed": "1",
   "group": "papers",
   "pdf": "/exam/c10_social_model20.pdf"
+ },
+ {
+  "id": "c10_social_n01",
+  "class": "10",
+  "subject": "social",
+  "number": 9501,
+  "title": "परीक्षा नोट्स (रंगीन PDF)",
+  "title_en": "Exam Notes · Quick Revision · PDF",
+  "video": "",
+  "minutes": "",
+  "notes": "",
+  "speed": "1",
+  "group": "examnotes",
+  "pdf": "/exam/c10_social_notes.pdf"
  },
  {
   "id": "c10_urdu_09",
@@ -20866,61 +20922,5 @@
   "video": "/class-12-b/yoga/ch05.mp4",
   "minutes": 6,
   "notes": "कहानी: मोहित का सपना:\n• मोहित को खेल पसंद था पर पढ़ाई भी करनी थी\n• उसने बी.पी.एड. की जानकारी ली\n• आज वह स्कूल में शारीरिक शिक्षक है\n• बच्चों को खेल सिखाता है\n\nखेलों में करियर:\n• खिलाड़ी (पेशेवर)\n• प्रशिक्षक/कोच\n• शारीरिक शिक्षा शिक्षक\n• खेल पत्रकार, कमेंटेटर, आयोजक\n\nखेल से जुड़े चिकित्सा करियर:\n• खेल चिकित्सक\n• फ़िज़ियोथेरेपिस्ट\n• खेल पोषण विशेषज्ञ\n• खेल मनोवैज्ञानिक\n\nसोचिए:\nखेल की चोट के उपचार में कौन विशेषज्ञ काम आते हैं? → खेल चिकित्सक और फ़िज़ियोथेरेपिस्ट\n\nयोग में करियर:\n• योग शिक्षक/प्रशिक्षक\n• योग चिकित्सक, वेलनेस सलाहकार\n• योग संस्थान, आयुष क्षेत्र\n• पर्यटन में योग रिसॉर्ट\n\nपढ़ाई के रास्ते:\nकोर्स\nकोर्स | पात्रता | आगे\nB.P.Ed. | स्नातक के बाद | शारीरिक शिक्षा शिक्षक\nM.P.Ed. | B.P.Ed. के बाद | कॉलेज, कोच\nयोग डिप्लोमा/B.Sc. योग | 12वीं के बाद | योग शिक्षक\nखेल विज्ञान | 12वीं/स्नातक | विश्लेषक, वैज्ञानिक\n\nखेल संस्थान और अकादमियाँ:\n• SAI और उसके प्रशिक्षण केंद्र\n• राष्ट्रीय खेल विश्वविद्यालय (मणिपुर)\n• लक्ष्मीबाई राष्ट्रीय शारीरिक शिक्षा संस्थान (ग्वालियर)\n• राज्य खेल अकादमियाँ, खेलो इंडिया केंद्र\n\nबिहार में खेल की संभावनाएँ:\n• मुख्यमंत्री खेल विकास योजनाएँ (राज्य)\n• राजगीर में खेल परिसर (अंतरराष्ट्रीय स्तर की सुविधाएँ)\n• ज़िला खेल पदाधिकारी, खेल प्रतियोगिताएँ\n• बिहार के खिलाड़ी राष्ट्रीय स्तर पर\n\nअपनी राह चुनें:\n• रुचि और क्षमता पहचानें\n• खेल + पढ़ाई का संतुलन\n• बैकअप योजना\n• मार्गदर्शक से सलाह\n\nइस किताब का सार:\n• शारीरिक शिक्षा, योग, पोषण, प्रशिक्षण\n• चोट और प्राथमिक उपचार\n• बायोमैकेनिक्स, दिव्यांग खेल, जीवनशैली रोग\n• खेल प्रबंधन, नैतिकता और करियर\n\nआगे की योजना:\n• रोज़ खेलें/योग करें\n• साल में एक प्रतियोगिता में भाग\n• स्कूल की टीम/आयोजन में योगदान\n• स्वस्थ आदतें जीवन भर\n\nसार:\n• खिलाड़ी, कोच, शारीरिक शिक्षा शिक्षक\n• बैचलर ऑफ़ फ़िज़िकल एजुकेशन\n• योग शिक्षक; वेलनेस सलाहकार\n• खेल प्रतिभा खोज, प्रशिक्षण और सुविधाएँ देना\n\nपरीक्षा के लिए तैयारी:\n• मुख्य परिभाषाएँ याद करें\n• सूची और उदाहरण लिखकर देखें\n• अभ्यास प्रश्न दोहराएँ\n• रोज़ के जीवन से जोड़ें\n\nकहानी का समापन:\n• कहानी की सीख याद रखें\n• सीखी बात घर में अपनाएँ\n• परिवार को भी बताएँ\n• रोज़ थोड़ा-थोड़ा दोहराएँ\n\nघर का काम:\n• आज के अध्याय के मुख्य बिंदु लिखिए\n• मोहित की सीख घर पर बताइए\n• अपने घर में एक बात आज़माइए\n• अभ्यास प्रश्न बिना देखे दोबारा कीजिए\n\nअभ्यास प्रश्न:\n1. खेल में करियर के तीन अवसर लिखिए। → खिलाड़ी, कोच, शारीरिक शिक्षा शिक्षक\n2. B.P.Ed. का पूरा नाम लिखिए। → बैचलर ऑफ़ फ़िज़िकल एजुकेशन\n3. योग में दो करियर लिखिए। → योग शिक्षक; वेलनेस सलाहकार\n4. SAI का क्या काम है? → खेल प्रतिभा खोज, प्रशिक्षण और सुविधाएँ देना\n5. ग्वालियर के संस्थान का नाम लिखिए। → लक्ष्मीबाई राष्ट्रीय शारीरिक शिक्षा संस्थान\n6. राजगीर में क्या बना है? → खेल परिसर"
- },
- {
-  "id": "c10_social_n01",
-  "class": "10",
-  "subject": "social",
-  "number": 9501,
-  "title": "परीक्षा नोट्स (रंगीन PDF)",
-  "title_en": "Exam Notes · Quick Revision · PDF",
-  "video": "",
-  "minutes": "",
-  "notes": "",
-  "speed": "1",
-  "group": "examnotes",
-  "pdf": "/exam/c10_social_notes.pdf"
- },
- {
-  "id": "c9_maths_n01",
-  "class": "9",
-  "subject": "maths",
-  "number": 9501,
-  "title": "परीक्षा नोट्स (रंगीन PDF)",
-  "title_en": "Exam Notes · Quick Revision · PDF",
-  "video": "",
-  "minutes": "",
-  "notes": "",
-  "speed": "1",
-  "group": "examnotes",
-  "pdf": "/exam/c9_maths_notes.pdf"
- },
- {
-  "id": "c9_science_n01",
-  "class": "9",
-  "subject": "science",
-  "number": 9501,
-  "title": "परीक्षा नोट्स (रंगीन PDF)",
-  "title_en": "Exam Notes · Quick Revision · PDF",
-  "video": "",
-  "minutes": "",
-  "notes": "",
-  "speed": "1",
-  "group": "examnotes",
-  "pdf": "/exam/c9_science_notes.pdf"
- },
- {
-  "id": "c9_social_n01",
-  "class": "9",
-  "subject": "social",
-  "number": 9501,
-  "title": "परीक्षा नोट्स (रंगीन PDF)",
-  "title_en": "Exam Notes · Quick Revision · PDF",
-  "video": "",
-  "minutes": "",
-  "notes": "",
-  "speed": "1",
-  "group": "examnotes",
-  "pdf": "/exam/c9_social_notes.pdf"
  }
 ]
