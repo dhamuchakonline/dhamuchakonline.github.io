@@ -48,7 +48,11 @@ function buildPdfDoc(c, cls, subName) {
   let pj = 0, body = "";
   paras.forEach((p, i) => {
     const lines = p.split("\n"), head = lines.shift().replace(/:\s*$/, ""), [bg, ac] = PD_COL[i % PD_COL.length];
-    const li = lines.filter((l) => l.trim()).map((l) => `<li>${esc(l.replace(/^\s*[•·\-]\s*/, ""))}</li>`).join("");
+    const ls = lines.filter((l) => l.trim()); let li = "", k = 0;
+    while (k < ls.length) {
+      if (ls[k].includes(" | ")) { let rows = ""; let first = true; while (k < ls.length && ls[k].includes(" | ")) { rows += "<tr>" + ls[k].split(" | ").map((x) => `<${first ? "th" : "td"} style="border:1px solid #c7d2fe;padding:4px 8px;text-align:left">${esc(x.trim())}</${first ? "th" : "td"}>`).join("") + "</tr>"; first = false; k++; } li += `<table style="border-collapse:collapse;width:100%;margin:6px 0;font-size:.95em">${rows}</table>`; }
+      else { li += `<li>${esc(ls[k].replace(/^\s*[•·\-]\s*/, ""))}</li>`; k++; }
+    }
     body += `<section class="pd-sec" style="--bg:${bg};--ac:${ac}"><h4>${esc(head)}</h4><ul>${li}</ul></section>`;
     if (at.has(i) && pics[pj]) { const q = pics[pj++]; body += `<figure class="pd-fig"><img src="${esc(q.u)}" alt=""><figcaption>${esc(q.c || "")}</figcaption></figure>`; }
   });
@@ -629,7 +633,7 @@ async function chapterListView(cls, stream, sid) {
   <section class="subhead" style="${cvars(sid)}"><div class="ic"><span class="ai" data-s="${sid}">${sub.icon}</span></div>
     <div class="tx"><div class="t">${esc(subjLabel(sub))}</div><div class="s">${list.length} चैप्टर · ${sd} पूरे</div></div>${list.length ? ring(sp, 62, 7) : ""}</section>
   <div class="chlist" style="${cvars(sid)}">
-  ${list.length ? (() => { const g = list.filter((c) => !c.group), h = list.filter((c) => c.group === "practical"), gr = list.filter((c) => c.group === "grammar"); return g.map(row).join("") + (gr.length ? `<div class="grsec"><div class="grphead">${gr[0].subject === "hindi" ? "✍️ व्याकरण और लेखन (Hindi Grammar)" : gr[0].subject === "sanskrit" ? "✍️ संस्कृत व्याकरण" : gr[0].subject === "maths" ? "📐 सूत्र और Revision" : gr[0].subject === "science" ? "🔬 सूत्र और Revision" : "✍️ Grammar और Writing (व्याकरण और लेखन)"}</div><div class="grgrid">` + gr.map(row).join("") + `</div></div>` : "") + (h.length ? `<div class="grsec"><div class="grphead">🧪 प्रैक्टिकल</div><div class="grgrid">` + h.map(row).join("") + `</div></div>` : ""); })()
+  ${list.length ? (() => { const g = list.filter((c) => !c.group), h = list.filter((c) => c.group === "practical"), gr = list.filter((c) => c.group === "grammar"), pp = list.filter((c) => c.group === "papers"); return g.map(row).join("") + (gr.length ? `<div class="grsec"><div class="grphead">${gr[0].subject === "hindi" ? "✍️ व्याकरण और लेखन (Hindi Grammar)" : gr[0].subject === "sanskrit" ? "✍️ संस्कृत व्याकरण" : gr[0].subject === "maths" ? "📐 सूत्र और Revision" : gr[0].subject === "science" ? "🔬 सूत्र और Revision" : "✍️ Grammar और Writing (व्याकरण और लेखन)"}</div><div class="grgrid">` + gr.map(row).join("") + `</div></div>` : "") + (pp.length ? `<div class="grsec"><div class="grphead">📝 Model Paper और Practice Paper (हल सहित)</div><div class="grgrid">` + pp.map(row).join("") + `</div></div>` : "") + (h.length ? `<div class="grsec"><div class="grphead">🧪 प्रैक्टिकल</div><div class="grgrid">` + h.map(row).join("") + `</div></div>` : ""); })()
     : `<div class="empty">इस विषय के चैप्टर अभी नहीं जुड़े हैं।<br>टीचर जल्द ही जोड़ेंगे।</div>`}
   </div>`);
 }
