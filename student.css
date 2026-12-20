@@ -889,3 +889,7 @@ html body.stu .card.login,html body.stu.dark .card.login{background:linear-gradi
 .tsfin{text-align:center;margin:14px 0}.tsfin button{padding:11px 22px;border:0;border-radius:12px;background:#16a34a;color:#fff;font-weight:800}
 .tsres{text-align:center;background:#fff;border-radius:16px;padding:18px;box-shadow:0 4px 14px rgba(0,0,0,.08)}.tsres .big{font-size:44px;font-weight:900;color:#4f46e5}
 .tsrv{background:#fff;border-left:5px solid #9ca3af;border-radius:10px;padding:10px 12px;margin:8px 0;font-size:14px}.tsrv.ok{border-color:#22c55e}.tsrv.no{border-color:#ef4444}.tsrv .ca{color:#166534;font-weight:800}.tsrv small{color:#64748b}
+.tsq,.tsq .tqq,.tso,.tsrv,.tsres{color:#111827 !important}.tsq small,.tsrv small{color:#4f46e5 !important}.tsrv .ca{color:#166534 !important}
+.tso{font-family:inherit}.tsn button:not(.pri){color:#111827}.tsres .big{color:#4f46e5 !important}
+.stu .tstrow .tbtn{font-size:13px !important;padding:8px 10px !important;line-height:1.2;flex:none}.tstrow .t{font-size:14px}
+.tsmap a{color:#111827}
