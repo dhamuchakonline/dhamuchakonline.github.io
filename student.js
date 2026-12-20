@@ -603,18 +603,18 @@ async function examView(cls, stream, kind, sid) {
 // ---------- टेस्ट सीरीज़: बच्चा खुद अटेम्प्ट करे ----------
 async function testView(id) {
   const meta = (await chaptersFor(me.class)).find((c) => c.id === id) || {};
-  render(`<div class="crumb"><a href="#exam-test">📊 Test Series</a></div><div class="pdfv-load">टेस्ट लोड हो रहा है…</div>`, true);
+  render(`<div class="crumb"><a href="#exam-test">📊 Test Series</a></div><div class="pdfv-load">Loading test…</div>`, true);
   let D; try { D = await (await fetch("/tests/" + id + ".json?v=1")).json(); } catch (e) { return render(`<div class="empty">यह टेस्ट अभी नहीं खुल पाया।<br><a href="#exam-test">← वापस</a></div>`, true); }
   const Q = D.q, N = Q.length, ans = new Array(N).fill(-1); let i = 0, left = D.m * 60, tmr = null, done = false;
-  const back = `<a href="#exam-test-${esc(meta.subject || "")}">← टेस्ट सूची</a>`;
+  const back = `<a href="#exam-test-${esc(meta.subject || "")}">← Test List</a>`;
   const fmt = (t) => String(Math.floor(t / 60)).padStart(2, "0") + ":" + String(t % 60).padStart(2, "0");
   const paint = () => {
     const q = Q[i];
     render(`<div class="crumb">${back}</div><div class="tst"><div class="tsth"><b>${esc(D.t)}</b><span id="tmr">⏱ ${fmt(left)}</span></div>
       <div class="tsbar"><i style="width:${Math.round((ans.filter((x) => x >= 0).length / N) * 100)}%"></i></div>
-      <div class="tsq"><small>प्रश्न ${i + 1} / ${N}</small><div class="tqq">${esc(q.q)}</div>
+      <div class="tsq"><small>Question ${i + 1} / ${N}</small><div class="tqq">${esc(q.q)}</div>
       ${q.o.map((o, k) => `<button class="tso${ans[i] === k ? " on" : ""}" data-k="${k}"><b>${"ABCD"[k]}</b> ${esc(o)}</button>`).join("")}</div>
-      <div class="tsn"><button id="tp" ${i ? "" : "disabled"}>◀ पिछला</button>${i < N - 1 ? `<button id="tn" class="pri">अगला ▶</button>` : `<button id="ts" class="pri">✔ जमा करें</button>`}</div>
+      <div class="tsn"><button id="tp" ${i ? "" : "disabled"}>◀ Previous</button>${i < N - 1 ? `<button id="tn" class="pri">Next ▶</button>` : `<button id="ts" class="pri">✔ Submit Test</button>`}</div>
       </div>`, true);
     document.querySelectorAll(".tso").forEach((b) => (b.onclick = () => { ans[i] = +b.dataset.k; paint(); }));
         const g = (x) => document.getElementById(x);
@@ -624,13 +624,13 @@ async function testView(id) {
   };
   const finish = () => {
     if (done) return; const un = ans.filter((x) => x < 0).length;
-    if (un && left > 0 && !confirm(un + " प्रश्न छूटे हैं। फिर भी जमा करें?")) return;
+    if (un && left > 0 && !confirm(un + " questions are unanswered. Submit anyway?")) return;
     done = true; clearInterval(tmr);
     const ok = Q.reduce((n, q, k) => n + (ans[k] + 1 === q.a ? 1 : 0), 0), wr = Q.reduce((n, q, k) => n + (ans[k] >= 0 && ans[k] + 1 !== q.a ? 1 : 0), 0);
-    render(`<div class="crumb">${back}</div><div class="tst"><div class="tsres"><div class="big">${ok} / ${N}</div><div>सही: ${ok} · गलत: ${wr} · छोड़े: ${N - ok - wr}</div>
-      <div class="tsn"><button class="pri" onclick="location.reload()">🔁 फिर से दें</button><a class="tbtn dl" href="${esc(meta.pdf || "#")}" download>📥 PDF</a></div></div>
-      <h3 class="gtitle">उत्तर देखें</h3>${Q.map((q, k) => { const r = ans[k] + 1 === q.a; return `<div class="tsrv ${ans[k] < 0 ? "sk" : r ? "ok" : "no"}"><small>${k + 1}. ${esc(q.c)}</small><div class="tqq">${esc(q.q)}</div>
-        <div>आपका उत्तर: ${ans[k] < 0 ? "—" : esc(q.o[ans[k]])}</div><div class="ca">सही उत्तर: ${esc(q.o[q.a - 1])}</div></div>`; }).join("")}</div>`, true);
+    render(`<div class="crumb">${back}</div><div class="tst"><div class="tsres"><div class="big">${ok} / ${N}</div><div>Correct: ${ok} · Wrong: ${wr} · Skipped: ${N - ok - wr}</div>
+      <div class="tsn"><button class="pri" onclick="location.reload()">🔁 Try Again</button><a class="tbtn dl" href="${esc(meta.pdf || "#")}" download>📥 PDF</a></div></div>
+      <h3 class="gtitle">Review Answers</h3>${Q.map((q, k) => { const r = ans[k] + 1 === q.a; return `<div class="tsrv ${ans[k] < 0 ? "sk" : r ? "ok" : "no"}"><small>${k + 1}. ${esc(q.c)}</small><div class="tqq">${esc(q.q)}</div>
+        <div>Your answer: ${ans[k] < 0 ? "—" : esc(q.o[ans[k]])}</div><div class="ca">Correct answer: ${esc(q.o[q.a - 1])}</div></div>`; }).join("")}</div>`, true);
     window.scrollTo(0, 0);
   };
   tmr = setInterval(() => { if (!location.hash.startsWith("#test-")) return clearInterval(tmr); left--; const t = document.getElementById("tmr"); if (t) t.textContent = "⏱ " + fmt(left); if (left <= 0) finish(); }, 1000);
