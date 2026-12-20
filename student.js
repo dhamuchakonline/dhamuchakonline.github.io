@@ -615,14 +615,12 @@ async function testView(id) {
       <div class="tsq"><small>प्रश्न ${i + 1} / ${N}</small><div class="tqq">${esc(q.q)}</div>
       ${q.o.map((o, k) => `<button class="tso${ans[i] === k ? " on" : ""}" data-k="${k}"><b>${"ABCD"[k]}</b> ${esc(o)}</button>`).join("")}</div>
       <div class="tsn"><button id="tp" ${i ? "" : "disabled"}>◀ पिछला</button>${i < N - 1 ? `<button id="tn" class="pri">अगला ▶</button>` : `<button id="ts" class="pri">✔ जमा करें</button>`}</div>
-      <div class="tsmap">${Q.map((_, k) => `<a data-j="${k}" class="${ans[k] >= 0 ? "a" : ""}${k === i ? " c" : ""}">${k + 1}</a>`).join("")}</div>
-      <div class="tsfin"><button id="ts2">टेस्ट जमा करें</button></div></div>`, true);
+      </div>`, true);
     document.querySelectorAll(".tso").forEach((b) => (b.onclick = () => { ans[i] = +b.dataset.k; paint(); }));
-    document.querySelectorAll(".tsmap a").forEach((a) => (a.onclick = () => { i = +a.dataset.j; paint(); }));
-    const g = (x) => document.getElementById(x);
+        const g = (x) => document.getElementById(x);
     if (g("tp")) g("tp").onclick = () => { if (i) { i--; paint(); } };
     if (g("tn")) g("tn").onclick = () => { i++; paint(); };
-    if (g("ts")) g("ts").onclick = finish; if (g("ts2")) g("ts2").onclick = finish;
+    if (g("ts")) g("ts").onclick = finish;
   };
   const finish = () => {
     if (done) return; const un = ans.filter((x) => x < 0).length;
