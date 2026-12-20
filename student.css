@@ -876,3 +876,5 @@ html body.stu .card.login,html body.stu.dark .card.login{background:linear-gradi
 
 .player.nopl{display:none !important}
 .player.nopl + .speeds{display:none}
+
+.stu .grid.exsq{margin:6px 0 16px;grid-template-columns:1fr 1fr}.stu .grid.exsq .tile{min-height:0}

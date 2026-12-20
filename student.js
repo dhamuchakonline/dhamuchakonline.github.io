@@ -568,10 +568,11 @@ const countLabel = (n) => (n ? `${n} चैप्टर` : "जल्द आ र
 const myStream = () => (hasStreams(me.class) ? (streamOf(me.stream) ? me.stream : "") : "all");
 
 // ---------- Exam Preparation ----------
-const isExam = (c) => c.group === "papers" || c.group === "pyq" || c.group === "examnotes";
+const isExam = (c) => c.group === "papers" || c.group === "pyq" || c.group === "examnotes" || c.group === "tests";
 const EXAM_KINDS = [
   { k: "model", g: "papers", ic: "📝", t: "Model Paper", en: "अभ्यास मॉडल पेपर · हल सहित", c: "#6366f1,#8b5cf6" },
   { k: "notes", g: "examnotes", ic: "📒", t: "Notes", en: "परीक्षा के लिए नोट्स", c: "#06b6d4,#16a34a" },
+  { k: "test", g: "tests", ic: "📊", t: "Test Series", en: "50 MCQ के टेस्ट सेट", c: "#0ea5e9,#6366f1" },
 ];
 async function examView(cls, stream, kind, sid) {
   render(`<div class="loading"><span class="dspin"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><i style="--k:7"></i></span>लोड हो रहा है…</div>`);
@@ -658,10 +659,10 @@ async function subjectsView(cls, stream, isHome = false) {
       <div class="t">${esc(s.name)}</div><div class="en">${esc(s.en)}</div><div class="c">${countLabel(n)}</div>
       ${n ? `<div class="bar"><i style="width:${p}%"></i></div><div class="pc"><span>${d}/${n} पूरे</span><span>${p >= 100 ? "✓ पूरा" : p + "%"}</span></div>` : ""}</a>`;
   };
-  render(`${isHome ? (FEST ? `<div class="festban">${FEST.ic} ${esc(FEST.txt)} ${FEST.ic}</div>` : "") + continueCard(list) + greet(list) + dailyCard() + searchBox() + engPromo() + `<a class="exambox" href="#exam"><span class="ei">🎯</span><span class="et"><b>Exam Preparation</b><small>Model Paper · Notes — हर विषय के</small></span><span class="ea">खोलें ›</span></a>` : `<div class="crumb">कक्षा ${esc(cls)}${st ? " › " + st.name + " (" + st.en + ")" : ""}</div>`}
-  <h2>🎬 वीडियो क्लास <span class="h2s">— विषय चुनें और वीडियो देखें</span></h2>
+  render(`${isHome ? (FEST ? `<div class="festban">${FEST.ic} ${esc(FEST.txt)} ${FEST.ic}</div>` : "") + continueCard(list) + greet(list) + dailyCard() + searchBox() + engPromo() + `<div class="grid exsq"><a class="tile" style="--c1:#f59e0b;--c2:#ef4444" href="#exam"><div class="ic"><span class="ai">🎯</span></div><div class="t">Exam Preparation</div><div class="en">Model Paper · Notes · Test Series</div></a><a class="tile" style="--c1:#4f46e5;--c2:#0ea5e9" href="#vc"><div class="ic"><span class="ai">🎬</span></div><div class="t">Video Class</div><div class="en">सभी विषयों की वीडियो क्लास</div></a></div>` : `<div class="crumb">कक्षा ${esc(cls)}${st ? " › " + st.name + " (" + st.en + ")" : ""}</div>`}
+  ${isHome ? "" : `<h2>🎬 वीडियो क्लास <span class="h2s">— विषय चुनें और वीडियो देखें</span></h2>
   ${subjectGroups(cls, stream).map((g) => `<h3 class="gtitle">${esc(g.title)}</h3>
-    <div class="grid">${g.items.map(tile).join("")}</div>`).join("")}
+    <div class="grid">${g.items.map(tile).join("")}</div>`).join("")}`}
   ${isHome ? `${schoolPic(true)}${devCard()}<div class="logout-row"><button class="btn red" data-logout>Logout करें</button></div>` : ""}`, !isHome);
   if (isHome) { wireSearch(list, cls, stream); festRain(); showWhatsNew(); }
 }
@@ -981,8 +982,9 @@ function route() {
   // होम से पीछे जाने की कोशिश: वहीं रोक दो (login पर वापस नहीं)
   if (h === "#root" || h === "#login" || h === "") { history.pushState(null, "", "#home"); return homeView(); }
   // #c10-all-science | #c11-arts | #c11-arts-history | #c11-arts-history-ID  (सिर्फ अपनी कक्षा)
-  const ex = h.match(/^#exam(?:-(model|pyq|notes)(?:-([a-z]+))?)?$/);
+  const ex = h.match(/^#exam(?:-(model|pyq|notes|test)(?:-([a-z]+))?)?$/);
   if (ex) { const sm = myStream(); if (sm) return examView(me.class, sm, ex[1], ex[2]); }
+  if (h === "#vc") { const sm = myStream(); if (sm) return subjectsView(me.class, sm, false); }
   const m = h.match(/^#c(\d+)-(all|science|arts|commerce)(?:-([a-z]+)(?:-([A-Za-z0-9_]+))?)?$/);
   if (m && m[1] === me.class) {
     const [, cls, stream, sid, id] = m;
