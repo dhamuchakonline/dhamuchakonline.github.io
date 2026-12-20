@@ -596,7 +596,47 @@ async function examView(cls, stream, kind, sid) {
   const sub = subs.find((x) => x.id === sid);
   render(`${crumb}<h2>${K.ic} ${esc(sub ? sub.name : "")} <span class="h2s">— ${K.t}</span></h2>
   <div class="chlist" style="${cvars(sid)}">${items.length ? items.map((c, i) => { const p = pctOf(c.id);
+    if (c.group === "tests") return `<div class="row tstrow"><div class="num">${i + 1}</div><div style="min-width:0;flex:1"><div class="t">${esc(c.title)}</div></div><a class="tbtn go" href="#test-${encodeURIComponent(c.id)}">▶ Start Test</a><a class="tbtn dl" href="${esc(c.pdf)}" download>📥 PDF</a></div>`;
     return `<a class="row${p >= 100 ? " done" : ""}" href="#c${cls}-${stream}-${sid}-${encodeURIComponent(c.id)}"><div class="num">${i + 1}</div><div style="min-width:0"><div class="t">${esc(c.title)}${subT(c)}</div><div class="meta"><span class="chip">📄 PDF</span></div></div><div class="rcol"></div></a>`; }).join("") : `<div class="empty">अभी यहाँ कुछ नहीं जुड़ा है।<br>जल्द आ रहा है।</div>`}</div>`, true);
+}
+
+// ---------- टेस्ट सीरीज़: बच्चा खुद अटेम्प्ट करे ----------
+async function testView(id) {
+  const meta = (await chaptersFor(me.class)).find((c) => c.id === id) || {};
+  render(`<div class="crumb"><a href="#exam-test">📊 Test Series</a></div><div class="pdfv-load">टेस्ट लोड हो रहा है…</div>`, true);
+  let D; try { D = await (await fetch("/tests/" + id + ".json?v=1")).json(); } catch (e) { return render(`<div class="empty">यह टेस्ट अभी नहीं खुल पाया।<br><a href="#exam-test">← वापस</a></div>`, true); }
+  const Q = D.q, N = Q.length, ans = new Array(N).fill(-1); let i = 0, left = D.m * 60, tmr = null, done = false;
+  const back = `<a href="#exam-test-${esc(meta.subject || "")}">← टेस्ट सूची</a>`;
+  const fmt = (t) => String(Math.floor(t / 60)).padStart(2, "0") + ":" + String(t % 60).padStart(2, "0");
+  const paint = () => {
+    const q = Q[i];
+    render(`<div class="crumb">${back}</div><div class="tst"><div class="tsth"><b>${esc(D.t)}</b><span id="tmr">⏱ ${fmt(left)}</span></div>
+      <div class="tsbar"><i style="width:${Math.round((ans.filter((x) => x >= 0).length / N) * 100)}%"></i></div>
+      <div class="tsq"><small>प्रश्न ${i + 1} / ${N}</small><div class="tqq">${esc(q.q)}</div>
+      ${q.o.map((o, k) => `<button class="tso${ans[i] === k ? " on" : ""}" data-k="${k}"><b>${"ABCD"[k]}</b> ${esc(o)}</button>`).join("")}</div>
+      <div class="tsn"><button id="tp" ${i ? "" : "disabled"}>◀ पिछला</button>${i < N - 1 ? `<button id="tn" class="pri">अगला ▶</button>` : `<button id="ts" class="pri">✔ जमा करें</button>`}</div>
+      <div class="tsmap">${Q.map((_, k) => `<a data-j="${k}" class="${ans[k] >= 0 ? "a" : ""}${k === i ? " c" : ""}">${k + 1}</a>`).join("")}</div>
+      <div class="tsfin"><button id="ts2">टेस्ट जमा करें</button></div></div>`, true);
+    document.querySelectorAll(".tso").forEach((b) => (b.onclick = () => { ans[i] = +b.dataset.k; paint(); }));
+    document.querySelectorAll(".tsmap a").forEach((a) => (a.onclick = () => { i = +a.dataset.j; paint(); }));
+    const g = (x) => document.getElementById(x);
+    if (g("tp")) g("tp").onclick = () => { if (i) { i--; paint(); } };
+    if (g("tn")) g("tn").onclick = () => { i++; paint(); };
+    if (g("ts")) g("ts").onclick = finish; if (g("ts2")) g("ts2").onclick = finish;
+  };
+  const finish = () => {
+    if (done) return; const un = ans.filter((x) => x < 0).length;
+    if (un && left > 0 && !confirm(un + " प्रश्न छूटे हैं। फिर भी जमा करें?")) return;
+    done = true; clearInterval(tmr);
+    const ok = Q.reduce((n, q, k) => n + (ans[k] + 1 === q.a ? 1 : 0), 0), wr = Q.reduce((n, q, k) => n + (ans[k] >= 0 && ans[k] + 1 !== q.a ? 1 : 0), 0);
+    render(`<div class="crumb">${back}</div><div class="tst"><div class="tsres"><div class="big">${ok} / ${N}</div><div>सही: ${ok} · गलत: ${wr} · छोड़े: ${N - ok - wr}</div>
+      <div class="tsn"><button class="pri" onclick="location.reload()">🔁 फिर से दें</button><a class="tbtn dl" href="${esc(meta.pdf || "#")}" download>📥 PDF</a></div></div>
+      <h3 class="gtitle">उत्तर देखें</h3>${Q.map((q, k) => { const r = ans[k] + 1 === q.a; return `<div class="tsrv ${ans[k] < 0 ? "sk" : r ? "ok" : "no"}"><small>${k + 1}. ${esc(q.c)}</small><div class="tqq">${esc(q.q)}</div>
+        <div>आपका उत्तर: ${ans[k] < 0 ? "—" : esc(q.o[ans[k]])}</div><div class="ca">सही उत्तर: ${esc(q.o[q.a - 1])}</div></div>`; }).join("")}</div>`, true);
+    window.scrollTo(0, 0);
+  };
+  tmr = setInterval(() => { if (!location.hash.startsWith("#test-")) return clearInterval(tmr); left--; const t = document.getElementById("tmr"); if (t) t.textContent = "⏱ " + fmt(left); if (left <= 0) finish(); }, 1000);
+  paint();
 }
 
 function homeView() {
@@ -985,6 +1025,8 @@ function route() {
   // #c10-all-science | #c11-arts | #c11-arts-history | #c11-arts-history-ID  (सिर्फ अपनी कक्षा)
   const ex = h.match(/^#exam(?:-(model|pyq|notes|test)(?:-([a-z]+))?)?$/);
   if (ex) { const sm = myStream(); if (sm) return examView(me.class, sm, ex[1], ex[2]); }
+  const tm = h.match(/^#test-([A-Za-z0-9_]+)$/);
+  if (tm) return testView(tm[1]);
   if (h === "#vc") { const sm = myStream(); if (sm) return subjectsView(me.class, sm, false); }
   const m = h.match(/^#c(\d+)-(all|science|arts|commerce)(?:-([a-z]+)(?:-([A-Za-z0-9_]+))?)?$/);
   if (m && m[1] === me.class) {
