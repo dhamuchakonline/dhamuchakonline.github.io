@@ -568,7 +568,7 @@ const countLabel = (n) => (n ? "" : "जल्द आ रहा है");
 const myStream = () => (hasStreams(me.class) ? (streamOf(me.stream) ? me.stream : "") : "all");
 
 // ---------- Exam Preparation ----------
-const isExam = (c) => c.group === "papers" || c.group === "pyq" || c.group === "examnotes" || c.group === "tests";
+const isExam = (c) => c.group === "papers" || c.group === "pyq" || c.group === "examnotes" || c.group === "tests" || c.group === "gtests";
 const EXAM_KINDS = [
   { k: "model", g: "papers", ic: "📝", t: "Model Paper", en: "अभ्यास मॉडल पेपर · हल सहित", c: "#6366f1,#8b5cf6" },
   { k: "notes", g: "examnotes", ic: "📒", t: "Notes", en: "परीक्षा के लिए नोट्स", c: "#06b6d4,#16a34a" },
@@ -587,17 +587,18 @@ async function examView(cls, stream, kind, sid) {
     <div class="exgrid">${EXAM_KINDS.map((x) => { const n = all.filter((c) => c.group === x.g).length; return `<a class="exk" style="--e1:${x.c.split(",")[0]};--e2:${x.c.split(",")[1]}" href="#exam-${x.k}"><span class="ei">${x.ic}</span><b>${x.t}</b><small>${x.en}</small></a>`; }).join("")}</div>`, true);
   }
   const mine = all.filter((c) => c.group === K.g);
+  const gts = kind === "test" ? all.filter((c) => c.group === "gtests") : [];
   if (!sid) {
-    const tile = (s) => { const n = mine.filter((c) => c.subject === s.id).length;
+    const tile = (s) => { const n = mine.filter((c) => c.subject === s.id).length + gts.filter((c) => c.subject === s.id).length;
       return `<a class="tile${n ? "" : " soon"}" style="${cvars(s.id)}" href="#exam-${kind}-${s.id}"><div class="ic"><span class="ai" data-s="${s.id}">${s.icon}</span></div><div class="t">${esc(s.name)}</div><div class="en">${esc(s.en)}</div><div class="c">${n ? "" : "जल्द आ रहा है"}</div></a>`; };
     return render(`${crumb}<h2>${K.ic} ${K.t} <span class="h2s">— विषय चुनें</span></h2>${subjectGroups(cls, stream).map((g) => `<h3 class="gtitle">${esc(g.title)}</h3><div class="grid">${g.items.map(tile).join("")}</div>`).join("")}`, true);
   }
-  const items = mine.filter((c) => c.subject === sid);
+  const items = mine.filter((c) => c.subject === sid), gi = gts.filter((c) => c.subject === sid);
   const sub = subs.find((x) => x.id === sid);
   render(`${crumb}<h2>${K.ic} ${esc(sub ? sub.name : "")} <span class="h2s">— ${K.t}</span></h2>
   <div class="chlist" style="${cvars(sid)}">${items.length ? items.map((c, i) => { const p = pctOf(c.id);
     if (c.group === "tests") return `<div class="row tstrow"><div class="num">${i + 1}</div><div style="min-width:0;flex:1"><div class="t">${esc(c.title)}</div></div><a class="tbtn go" href="#test-${encodeURIComponent(c.id)}">▶ Start Test</a><a class="tbtn dl" href="${esc(c.pdf)}" download>📥 PDF</a></div>`;
-    return `<a class="row${p >= 100 ? " done" : ""}" href="#c${cls}-${stream}-${sid}-${encodeURIComponent(c.id)}"><div class="num">${i + 1}</div><div style="min-width:0"><div class="t">${esc(c.title)}${subT(c)}</div><div class="meta"><span class="chip">📄 PDF</span></div></div><div class="rcol"></div></a>`; }).join("") : `<div class="empty">अभी यहाँ कुछ नहीं जुड़ा है।<br>जल्द आ रहा है।</div>`}</div>`, true);
+    return `<a class="row${p >= 100 ? " done" : ""}" href="#c${cls}-${stream}-${sid}-${encodeURIComponent(c.id)}"><div class="num">${i + 1}</div><div style="min-width:0"><div class="t">${esc(c.title)}${subT(c)}</div><div class="meta"><span class="chip">📄 PDF</span></div></div><div class="rcol"></div></a>`; }).join("") : `<div class="empty">अभी यहाँ कुछ नहीं जुड़ा है।<br>जल्द आ रहा है।</div>`}${gi.length ? `<div class="grsec"><div class="grphead">✍️ Grammar Tests</div>` + gi.map((c, i) => `<div class="row tstrow"><div class="num">${i + 1}</div><div style="min-width:0;flex:1"><div class="t">${esc(c.title)}</div></div><a class="tbtn go" href="#test-${encodeURIComponent(c.id)}">▶ Start Test</a><a class="tbtn dl" href="${esc(c.pdf)}" download>📥 PDF</a></div>`).join("") + `</div>` : ""}</div>`, true);
 }
 
 // ---------- टेस्ट सीरीज़: बच्चा खुद अटेम्प्ट करे ----------
@@ -615,6 +616,7 @@ async function testView(id) {
       <div class="tsq"><small>Question ${i + 1} / ${N}</small><div class="tqq">${esc(q.q)}</div>
       ${q.o.map((o, k) => `<button class="tso${ans[i] === k ? " on" : ""}" data-k="${k}"><b>${"ABCD"[k]}</b> ${esc(o)}</button>`).join("")}</div>
       <div class="tsn"><button id="tp" ${i ? "" : "disabled"}>◀ Previous</button>${i < N - 1 ? `<button id="tn" class="pri">Next ▶</button>` : `<button id="ts" class="pri">✔ Submit Test</button>`}</div>
+      ${i < N - 1 ? `<div class="tsfin"><button id="ts">✔ Submit Test</button></div>` : ""}
       </div>`, true);
     document.querySelectorAll(".tso").forEach((b) => (b.onclick = () => { ans[i] = +b.dataset.k; paint(); }));
         const g = (x) => document.getElementById(x);
