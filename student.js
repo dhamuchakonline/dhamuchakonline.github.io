@@ -561,7 +561,7 @@ async function chaptersFor(cls) {
 }
 
 const subT = (c) => { const e = String(c.title_en || "").split(" · ")[0].trim(); return e && e !== c.title ? `<small style="display:block;font-weight:500;opacity:.7;font-size:.85em">${esc(e)}</small>` : ""; };
-const countLabel = (n) => (n ? `${n} चैप्टर` : "जल्द आ रहा है");
+const countLabel = (n) => (n ? "" : "जल्द आ रहा है");
 
 // ---------- पन्ने ----------
 // बच्चे को सिर्फ उसकी अपनी कक्षा (और 11–12 में अपना संकाय) दिखता है
@@ -589,7 +589,7 @@ async function examView(cls, stream, kind, sid) {
   const mine = all.filter((c) => c.group === K.g);
   if (!sid) {
     const tile = (s) => { const n = mine.filter((c) => c.subject === s.id).length;
-      return `<a class="tile${n ? "" : " soon"}" style="${cvars(s.id)}" href="#exam-${kind}-${s.id}"><div class="ic"><span class="ai" data-s="${s.id}">${s.icon}</span></div><div class="t">${esc(s.name)}</div><div class="en">${esc(s.en)}</div><div class="c">${n ? n + " PDF" : "जल्द आ रहा है"}</div></a>`; };
+      return `<a class="tile${n ? "" : " soon"}" style="${cvars(s.id)}" href="#exam-${kind}-${s.id}"><div class="ic"><span class="ai" data-s="${s.id}">${s.icon}</span></div><div class="t">${esc(s.name)}</div><div class="en">${esc(s.en)}</div><div class="c">${n ? "" : "जल्द आ रहा है"}</div></a>`; };
     return render(`${crumb}<h2>${K.ic} ${K.t} <span class="h2s">— विषय चुनें</span></h2>${subjectGroups(cls, stream).map((g) => `<h3 class="gtitle">${esc(g.title)}</h3><div class="grid">${g.items.map(tile).join("")}</div>`).join("")}`, true);
   }
   const items = mine.filter((c) => c.subject === sid);
