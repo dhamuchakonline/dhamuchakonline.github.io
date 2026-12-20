@@ -584,7 +584,7 @@ async function examView(cls, stream, kind, sid) {
   if (!K) {
     return render(`<div class="crumb">कक्षा ${esc(cls)} › 🎯 Exam Preparation</div>
     <h2>🎯 Exam Preparation <span class="h2s">— परीक्षा की पूरी तैयारी</span></h2>
-    <div class="exgrid">${EXAM_KINDS.map((x) => { const n = all.filter((c) => c.group === x.g).length; return `<a class="exk" style="--e1:${x.c.split(",")[0]};--e2:${x.c.split(",")[1]}" href="#exam-${x.k}"><span class="ei">${x.ic}</span><b>${x.t}</b><small>${x.en}</small><i>${n ? n + " PDF" : "जल्द आ रहा है"}</i></a>`; }).join("")}</div>`, true);
+    <div class="exgrid">${EXAM_KINDS.map((x) => { const n = all.filter((c) => c.group === x.g).length; return `<a class="exk" style="--e1:${x.c.split(",")[0]};--e2:${x.c.split(",")[1]}" href="#exam-${x.k}"><span class="ei">${x.ic}</span><b>${x.t}</b><small>${x.en}</small></a>`; }).join("")}</div>`, true);
   }
   const mine = all.filter((c) => c.group === K.g);
   if (!sid) {
