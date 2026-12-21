@@ -776,7 +776,7 @@ async function chapterView(cls, stream, sid, id) {
   const sub = subjectById(cls, sid);
   render(`<div class="loading"><span class="dspin"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><i style="--k:7"></i></span>लोड हो रहा है…</div>`);
   let list;
-  try { list = (await chaptersFor(cls)).filter((c) => c.subject === sid); const c0 = list.find((c) => c.id === id); list = list.filter((c) => (c0 && isExam(c0) ? c.group === c0.group : !isExam(c))); } catch (e) { return errorView(e); }
+  try { list = (await chaptersFor(cls)).filter((c) => c.subject === sid); const c0 = list.find((c) => c.id === id); list = list.filter((c) => (c0 && isExam(c0) ? c.group === c0.group : !isExam(c) && (c.group || "") === ((c0 && c0.group) || ""))); } catch (e) { return errorView(e); }
   const i = list.findIndex((c) => c.id === id);
   if (i < 0) return go(`#c${cls}-${stream}-${sid}`);
   const c = list[i], prev = list[i - 1], next = list[i + 1];
