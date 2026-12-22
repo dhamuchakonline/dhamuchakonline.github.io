@@ -393,8 +393,8 @@ function actrow(showBack) {
   return `<div class="actrow"><span class="actl">${me ? `<a class="homebtn" href="#home" aria-label="Home Page">🏠 Home Page</a>` : ""}${showBack ? `<button class="back" id="backbtn" aria-label="पीछे">← पीछे</button>` : ""}</span>${me ? `<span class="actr"><button class="logoutbtn" id="logout" aria-label="Logout">Logout</button></span>` : ""}</div>`;
 }
 
-async function doLogout() {
-  if (!(await ask("Logout करने के बाद दोबारा खोलने के लिए फिर से नाम, कक्षा और स्कूल का UDISE कोड डालना होगा। Logout करें?", "हाँ, Logout", "नहीं"))) return;
+async function doLogout(skipAsk) {
+  if (!skipAsk && !(await ask("Logout करें?", "हाँ", "नहीं"))) return;
   await S.logout();
   me = null;
   Object.keys(cache).forEach((k) => delete cache[k]);
@@ -426,8 +426,8 @@ function render(html, showBack = true) {
   clearInterval(wmTimer);
   app.innerHTML = header(showBack) + `<main class="wrap">${actrow(showBack)}${html}</main>${showBack ? `<footer class="sitefoot">${engPromo()}${devCard()}<div class="copyr"><span>©</span> कॉपीराइट उत्क्रमित उच्च माध्यमिक विद्यालय, धामुचक <i>•</i> सर्वाधिकार सुरक्षित</div></footer>` : ""}`;
   const lo = document.getElementById("logout");
-  if (lo) lo.onclick = doLogout;
-  app.querySelectorAll("[data-logout]").forEach((b) => (b.onclick = doLogout));
+  if (lo) lo.onclick = () => doLogout();
+  app.querySelectorAll("[data-logout]").forEach((b) => (b.onclick = () => doLogout()));
   const bb = document.getElementById("backbtn");
   if (bb) bb.onclick = back;
   ensureStars();
@@ -482,7 +482,6 @@ function loginView(msg = "") {
   ${FEST ? `<div class="festban">${FEST.ic} ${esc(FEST.txt)} ${FEST.ic}</div>` : ""}
   <section class="card login">
     <h2>Hello Student 👋🏻</h2>
-    <div class="fillbadge">✍️ यहाँ भरें 👇</div>
     <form id="f">
       <label>👤 Your Name<input name="sname" required autocomplete="name" autocapitalize="words" placeholder="Ex: Rahul Kumar" maxlength="50"></label>
       <div class="fld"><span class="fl">🎒 Click on your Class</span>
@@ -1021,7 +1020,8 @@ function route() {
   if (!me) return loginView();
   const h = location.hash;
   // होम से पीछे जाने की कोशिश: वहीं रोक दो (login पर वापस नहीं)
-  if (h === "#root" || h === "#login" || h === "") { history.pushState(null, "", "#home"); return homeView(); }
+  if (h === "#root") { history.pushState(null, "", "#home"); homeView(); ask("Logout करें?", "हाँ", "नहीं").then((y) => { if (y) doLogout(true); }); return; }
+  if (h === "#login" || h === "") { history.pushState(null, "", "#home"); return homeView(); }
   // #c10-all-science | #c11-arts | #c11-arts-history | #c11-arts-history-ID  (सिर्फ अपनी कक्षा)
   const ex = h.match(/^#exam(?:-(model|pyq|notes|test)(?:-([a-z]+))?)?$/);
   if (ex) { const sm = myStream(); if (sm) return examView(me.class, sm, ex[1], ex[2]); }
