@@ -556,7 +556,7 @@ function loginView(msg = "") {
 }
 
 async function chaptersFor(cls) {
-  if (!cache[cls]) cache[cls] = (await S.getClassChapters(cls)).filter((c) => c.group !== "grammar"); // ग्रामर वीडियो फ़िलहाल साइट से छिपे (फ़ाइलें सुरक्षित)
+  if (!cache[cls]) cache[cls] = (await S.getClassChapters(cls)).filter((c) => !(c.group === "grammar" && c.subject === "english")); // अंग्रेज़ी ग्रामर वीडियो फ़िलहाल छिपे (फ़ाइलें सुरक्षित)
   return cache[cls];
 }
 
