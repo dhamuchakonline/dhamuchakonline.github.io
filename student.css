@@ -900,3 +900,6 @@ html body.stu .card.login,html body.stu.dark .card.login{background:linear-gradi
 
 .stu .tile .ic img{display:none}.stu .tile .ic.cvr img{display:block}
 .stu .tile .ic.cvr{width:100%;height:116px;border-radius:12px;margin-bottom:2px}
+/* पेज का नाम साफ़ दिखे: कौन-से पेज पर हैं */
+.stu h2:has(.h2s){margin:10px 0 14px;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,#4f46e5,#0ea5e9);color:#fff;font-size:24px;line-height:1.25;box-shadow:0 8px 20px rgba(79,70,229,.35)}
+.stu h2:has(.h2s) .h2s{display:block;margin-top:3px;font-size:14px;font-weight:600;color:rgba(255,255,255,.95)!important}
