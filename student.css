@@ -894,3 +894,6 @@ html body.stu .card.login,html body.stu.dark .card.login{background:linear-gradi
 .stu .tstrow .tbtn{font-size:13px !important;padding:8px 10px !important;line-height:1.2;flex:none}.tstrow .t{font-size:14px}
 .tsmap a{color:#111827}
 .tsq{padding:18px 16px}.tqq{font-size:18px}.tso{font-size:16.5px;padding:14px}
+
+.stu .tile .ic.cvr{position:relative;width:84px;height:112px;border-radius:10px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.18);background:linear-gradient(135deg,var(--c1),var(--c2))}
+.stu .tile .ic.cvr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2}
