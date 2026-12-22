@@ -899,3 +899,4 @@ html body.stu .card.login,html body.stu.dark .card.login{background:linear-gradi
 .stu .tile .ic.cvr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2}
 
 .stu .tile .ic img{display:none}.stu .tile .ic.cvr img{display:block}
+.stu .tile .ic.cvr{width:100%;height:116px;border-radius:12px;margin-bottom:2px}
