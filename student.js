@@ -577,7 +577,7 @@ async function examView(cls, stream, kind, sid) {
   const crumb = `<div class="crumb"><a href="#exam">🎯 Exam Preparation</a>${K ? " › " + esc(K.t) : ""}${K && sid ? " › " + esc((subs.find((x) => x.id === sid) || {}).name || "") : ""}</div>`;
   if (!K) {
     return render(`<div class="crumb">कक्षा ${esc(cls)} › 🎯 Exam Preparation</div>
-    <h2>🎯 Exam Preparation <span class="h2s">— परीक्षा की पूरी तैयारी</span></h2>
+    <h2 class="pgt">🎯 Exam Preparation <span class="h2s">— परीक्षा की पूरी तैयारी</span></h2>
     <div class="exgrid">${EXAM_KINDS.map((x) => { const n = all.filter((c) => c.group === x.g).length; return `<a class="exk" style="--e1:${x.c.split(",")[0]};--e2:${x.c.split(",")[1]}" href="#exam-${x.k}"><span class="ei">${x.ic}</span><b>${x.t}</b><small>${x.en}</small></a>`; }).join("")}</div>`, true);
   }
   const mine = all.filter((c) => c.group === K.g);
@@ -585,11 +585,11 @@ async function examView(cls, stream, kind, sid) {
   if (!sid) {
     const tile = (s) => { const n = mine.filter((c) => c.subject === s.id).length + gts.filter((c) => c.subject === s.id).length;
       return `<a class="tile${n ? "" : " soon"}" style="${cvars(s.id)}" href="#exam-${kind}-${s.id}"><div class="ic"><img src="/scert/c${cls}_${s.id}.jpg?v=1" alt="" onload="this.parentNode.classList.add('cvr')" onerror="this.remove()"><span class="ai" data-s="${s.id}">${s.icon}</span></div><div class="t">${esc(s.name)}</div><div class="en">${esc(s.en)}</div><div class="c">${n ? "" : "जल्द आ रहा है"}</div></a>`; };
-    return render(`${crumb}<h2>${K.ic} ${K.t} <span class="h2s">— विषय चुनें</span></h2>${subjectGroups(cls, stream).map((g) => `<h3 class="gtitle">${esc(g.title)}</h3><div class="grid">${g.items.map(tile).join("")}</div>`).join("")}`, true);
+    return render(`${crumb}<h2 class="pgt">${K.ic} ${K.t} <span class="h2s">— विषय चुनें</span></h2>${subjectGroups(cls, stream).map((g) => `<h3 class="gtitle">${esc(g.title)}</h3><div class="grid">${g.items.map(tile).join("")}</div>`).join("")}`, true);
   }
   const items = mine.filter((c) => c.subject === sid), gi = gts.filter((c) => c.subject === sid);
   const sub = subs.find((x) => x.id === sid);
-  render(`${crumb}<h2>${K.ic} ${esc(sub ? sub.name : "")} <span class="h2s">— ${K.t}</span></h2>
+  render(`${crumb}<h2 class="pgt">${K.ic} ${esc(sub ? sub.name : "")} <span class="h2s">— ${K.t}</span></h2>
   <div class="chlist" style="${cvars(sid)}">${items.length ? items.map((c, i) => { const p = pctOf(c.id);
     if (c.group === "tests") return `<div class="row tstrow"><div class="num">${i + 1}</div><div style="min-width:0;flex:1"><div class="t">${esc(c.title)}</div></div><a class="tbtn go" href="#test-${encodeURIComponent(c.id)}">▶ Start Test</a><a class="tbtn dl" href="${esc(c.pdf)}" download>📥 PDF</a></div>`;
     return `<a class="row${p >= 100 ? " done" : ""}" href="#c${cls}-${stream}-${sid}-${encodeURIComponent(c.id)}"><div class="num">${i + 1}</div><div style="min-width:0"><div class="t">${esc(c.title)}${subT(c)}</div><div class="meta"><span class="chip">📄 PDF</span></div></div><div class="rcol"></div></a>`; }).join("") : `<div class="empty">अभी यहाँ कुछ नहीं जुड़ा है।<br>जल्द आ रहा है।</div>`}${gi.length ? `<div class="grsec"><div class="grphead">✍️ Grammar Tests</div>` + gi.map((c, i) => `<div class="row tstrow"><div class="num">${i + 1}</div><div style="min-width:0;flex:1"><div class="t">${esc(c.title)}</div></div><a class="tbtn go" href="#test-${encodeURIComponent(c.id)}">▶ Start Test</a><a class="tbtn dl" href="${esc(c.pdf)}" download>📥 PDF</a></div>`).join("") + `</div>` : ""}</div>`, true);
@@ -695,7 +695,7 @@ async function subjectsView(cls, stream, isHome = false) {
       ${n ? `<div class="bar"><i style="width:${p}%"></i></div><div class="pc"><span>${d}/${n} पूरे</span><span>${p >= 100 ? "✓ पूरा" : p + "%"}</span></div>` : ""}</a>`;
   };
   render(`${isHome ? (FEST ? `<div class="festban">${FEST.ic} ${esc(FEST.txt)} ${FEST.ic}</div>` : "") + continueCard(list) + greet(list) + dailyCard() + searchBox() + engPromo() + `<div class="grid exsq"><a class="tile" style="--c1:#f59e0b;--c2:#ef4444" href="#exam"><div class="ic"><span class="ai">🎯</span></div><div class="t">Exam Preparation</div><div class="en">Model Paper · Notes · Test Series</div></a><a class="tile" style="--c1:#4f46e5;--c2:#0ea5e9" href="#vc"><div class="ic"><span class="ai">🎬</span></div><div class="t">Video Class</div><div class="en">सभी विषयों की वीडियो क्लास</div></a></div>` : `<div class="crumb">कक्षा ${esc(cls)}${st ? " › " + st.name + " (" + st.en + ")" : ""}</div>`}
-  ${isHome ? "" : `<h2>🎬 वीडियो क्लास <span class="h2s">— विषय चुनें और वीडियो देखें</span></h2>
+  ${isHome ? "" : `<h2 class="pgt">🎬 वीडियो क्लास <span class="h2s">— विषय चुनें और वीडियो देखें</span></h2>
   ${subjectGroups(cls, stream).map((g) => `<h3 class="gtitle">${esc(g.title)}</h3>
     <div class="grid">${g.items.map(tile).join("")}</div>`).join("")}`}
   ${isHome ? `${schoolPic(true)}${devCard()}<div class="logout-row"><button class="btn red" data-logout>Logout करें</button></div>` : ""}`, !isHome);
