@@ -590,7 +590,7 @@ async function examView(cls, stream, kind, sid) {
   const gts = kind === "test" ? all.filter((c) => c.group === "gtests") : [];
   if (!sid) {
     const tile = (s) => { const n = mine.filter((c) => c.subject === s.id).length + gts.filter((c) => c.subject === s.id).length;
-      return `<a class="tile${n ? "" : " soon"}" style="${cvars(s.id)}" href="#exam-${kind}-${s.id}"><div class="ic cvr"><img src="/covers/c${cls}_${s.id}.jpg?v=1" alt="" loading="lazy" onerror="this.remove()"><span class="ai" data-s="${s.id}">${s.icon}</span></div><div class="t">${esc(s.name)}</div><div class="en">${esc(s.en)}</div><div class="c">${n ? "" : "जल्द आ रहा है"}</div></a>`; };
+      return `<a class="tile${n ? "" : " soon"}" style="${cvars(s.id)}" href="#exam-${kind}-${s.id}"><div class="ic"><img src="/scert/c${cls}_${s.id}.jpg?v=1" alt="" onload="this.parentNode.classList.add('cvr')" onerror="this.remove()"><span class="ai" data-s="${s.id}">${s.icon}</span></div><div class="t">${esc(s.name)}</div><div class="en">${esc(s.en)}</div><div class="c">${n ? "" : "जल्द आ रहा है"}</div></a>`; };
     return render(`${crumb}<h2>${K.ic} ${K.t} <span class="h2s">— विषय चुनें</span></h2>${subjectGroups(cls, stream).map((g) => `<h3 class="gtitle">${esc(g.title)}</h3><div class="grid">${g.items.map(tile).join("")}</div>`).join("")}`, true);
   }
   const items = mine.filter((c) => c.subject === sid), gi = gts.filter((c) => c.subject === sid);
@@ -663,7 +663,7 @@ function streamsView(cls) {
   render(`${greet()}<h2>अपना संकाय (Stream) चुनें</h2>
   <div class="grid streams">
     ${STREAMS.map((s) => `<a class="tile" href="#c${cls}-${s.id}">
-      <div class="ic cvr"><img src="/covers/c${cls}_${s.id}.jpg?v=1" alt="" loading="lazy" onerror="this.remove()"><span class="ai" data-s="${s.id}">${s.icon}</span></div><div class="t">${s.name}</div><div class="c">${s.en}</div></a>`).join("")}
+      <div class="ic"><img src="/scert/c${cls}_${s.id}.jpg?v=1" alt="" onload="this.parentNode.classList.add('cvr')" onerror="this.remove()"><span class="ai" data-s="${s.id}">${s.icon}</span></div><div class="t">${s.name}</div><div class="c">${s.en}</div></a>`).join("")}
   </div>
   <div class="logout-row"><button class="btn red" data-logout>Logout करें</button></div>`, false);
 }
@@ -696,7 +696,7 @@ async function subjectsView(cls, stream, isHome = false) {
   const st = streamOf(stream);
   const tile = (s) => {
     const ch = list.filter((c) => c.subject === s.id), n = ch.length, p = avg(ch), d = ch.filter((c) => pctOf(c.id) >= 100).length;
-    return `<a class="tile${n ? "" : " soon"}" style="${cvars(s.id)}" href="#c${cls}-${stream}-${s.id}"><div class="ic cvr"><img src="/covers/c${cls}_${s.id}.jpg?v=1" alt="" loading="lazy" onerror="this.remove()"><span class="ai" data-s="${s.id}">${s.icon}</span></div>
+    return `<a class="tile${n ? "" : " soon"}" style="${cvars(s.id)}" href="#c${cls}-${stream}-${s.id}"><div class="ic"><img src="/scert/c${cls}_${s.id}.jpg?v=1" alt="" onload="this.parentNode.classList.add('cvr')" onerror="this.remove()"><span class="ai" data-s="${s.id}">${s.icon}</span></div>
       <div class="t">${esc(s.name)}</div><div class="en">${esc(s.en)}</div><div class="c">${countLabel(n)}</div>
       ${n ? `<div class="bar"><i style="width:${p}%"></i></div><div class="pc"><span>${d}/${n} पूरे</span><span>${p >= 100 ? "✓ पूरा" : p + "%"}</span></div>` : ""}</a>`;
   };
